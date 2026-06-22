@@ -1,0 +1,391 @@
+<!--
+========================================
+安康邮政AI培训 · Day1 — 风格预览
+========================================
+设计系统决策：
+
+【Style A · 政务稳重】
+Primary:   #1B5E3B (邮政深绿)  Neutral:   #F5F2ED (暖白底)
+Accent:    #C8963E (金色)       Font:      思源宋体(标题) + 思源黑体(正文)
+间距: 24/32/48/64/96px  圆角: 4px  阴影: 0 2px 8px rgba(0,0,0,.08)
+
+【Style B · 科技现代】
+Primary:   #0A1628 (深蓝黑)     Neutral:   #FFFFFF (白字)
+Accent:    #00D4AA (青绿)       Font:      DM Sans(标题) + 思源黑体(正文)
+间距: 16/24/40/60/88px  圆角: 12px  阴影: 0 0 30px rgba(0,212,170,.15)
+
+【Style C · 人文温暖】
+Primary:   #8B4513 (暖棕)       Neutral:   #FFFAF0 (米白底)
+Accent:    #E8752A (暖橙)       Font:      霞鹜文楷(标题) + 思源黑体(正文)
+间距: 28/36/52/72/100px  圆角: 20px  阴影: 0 4px 12px rgba(0,0,0,.06)
+-->
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>安康邮政AI培训 · Day1 — 风格预览</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@600;700;900&family=ZCOOL+XiaoWei&display=swap" rel="stylesheet">
+
+<style>
+/* ======== 基础重置 ======== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+/* ======== 全局 CSS 变量（默认 Style B · 科技现代） ======== */
+:root {
+  --p: #00D4AA; --p-dark: #00B894; --p-light: rgba(0,212,170,.15);
+  --bg: #0A1628; --bg-alt: #0F1E38; --bg-card: rgba(255,255,255,.04);
+  --text: #FFFFFF; --text-secondary: rgba(255,255,255,.65); --text-muted: rgba(255,255,255,.35);
+  --border: rgba(255,255,255,.08); --accent: #FFD93D;
+  --ff-heading: 'DM Sans','Noto Sans SC',sans-serif;
+  --ff-body: 'Noto Sans SC',sans-serif;
+  --ff-decorative: 'Noto Serif SC',serif;
+  --radius: 12px; --radius-lg: 20px;
+  --shadow: 0 0 30px rgba(0,212,170,.15);
+  --slide-pad-x: 120px; --slide-pad-y: 90px;
+  --tag-bg: rgba(0,212,170,.12); --tag-text: #00D4AA;
+}
+
+/* ======== Style A · 政务稳重 ======== */
+body.style-a {
+  --p: #1B5E3B; --p-dark: #144D30; --p-light: rgba(27,94,59,.08);
+  --bg: #F5F2ED; --bg-alt: #EDE8E0; --bg-card: #FFFFFF;
+  --text: #1a1a1a; --text-secondary: rgba(0,0,0,.6); --text-muted: rgba(0,0,0,.35);
+  --border: rgba(0,0,0,.1); --accent: #C8963E;
+  --ff-heading: 'Noto Serif SC',serif;
+  --ff-body: 'Noto Sans SC',sans-serif;
+  --ff-decorative: 'Noto Serif SC',serif;
+  --radius: 4px; --radius-lg: 8px;
+  --shadow: 0 2px 8px rgba(0,0,0,.08);
+  --slide-pad-x: 120px; --slide-pad-y: 90px;
+  --tag-bg: rgba(27,94,59,.1); --tag-text: #1B5E3B;
+}
+body.style-a .hero-badge{display:none}
+body.style-a .glow-dot{display:none}
+
+/* ======== Style B · 科技现代 ======== */
+body.style-b {
+  --p: #00D4AA; --p-dark: #00B894; --p-light: rgba(0,212,170,.15);
+  --bg: #0A1628; --bg-alt: #0F1E38; --bg-card: rgba(255,255,255,.04);
+  --text: #FFFFFF; --text-secondary: rgba(255,255,255,.65); --text-muted: rgba(255,255,255,.35);
+  --border: rgba(255,255,255,.08); --accent: #FFD93D;
+  --ff-heading: 'DM Sans','Noto Sans SC',sans-serif;
+  --ff-body: 'Noto Sans SC',sans-serif;
+  --ff-decorative: 'Noto Serif SC',serif;
+  --radius: 12px; --radius-lg: 20px;
+  --shadow: 0 0 30px rgba(0,212,170,.15);
+  --slide-pad-x: 120px; --slide-pad-y: 90px;
+  --tag-bg: rgba(0,212,170,.12); --tag-text: #00D4AA;
+}
+
+/* ======== Style C · 人文温暖 ======== */
+body.style-c {
+  --p: #8B4513; --p-dark: #6B3410; --p-light: rgba(139,69,19,.08);
+  --bg: #FFFAF0; --bg-alt: #F5EDDF; --bg-card: #FFFFFF;
+  --text: #2a1a08; --text-secondary: rgba(42,26,8,.6); --text-muted: rgba(42,26,8,.35);
+  --border: rgba(139,69,19,.12); --accent: #E8752A;
+  --ff-heading: 'ZCOOL XiaoWei','Noto Serif SC',serif;
+  --ff-body: 'Noto Sans SC',sans-serif;
+  --ff-decorative: 'ZCOOL XiaoWei',serif;
+  --radius: 20px; --radius-lg: 28px;
+  --shadow: 0 4px 12px rgba(0,0,0,.06);
+  --slide-pad-x: 120px; --slide-pad-y: 90px;
+  --tag-bg: rgba(139,69,19,.1); --tag-text: #8B4513;
+}
+body.style-c .hero-badge{display:none}
+body.style-c .glow-dot{display:none}
+
+/* ======== 页面容器 ======== */
+html{background:#111;font-family:var(--ff-body);color:var(--text)}
+body{margin:0;overflow-x:hidden;background:var(--bg);transition:background .4s,color .4s}
+.stage{padding:40px 40px 140px;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px}
+/* ======== 风格切换栏 ======== */
+.style-bar{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:center;gap:0;background:rgba(0,0,0,.85);backdrop-filter:blur(12px);padding:10px 20px;border-bottom:1px solid rgba(255,255,255,.08)}
+.style-btn{padding:10px 28px;border:none;background:transparent;color:rgba(255,255,255,.5);cursor:pointer;font-size:15px;font-weight:500;position:relative;transition:color .2s;font-family:var(--ff-body);letter-spacing:.02em}
+.style-btn:hover{color:rgba(255,255,255,.85)}
+.style-btn.active{color:#fff;font-weight:700}
+.style-btn.active::after{content:'';position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:24px;height:3px;background:var(--p);border-radius:2px}
+.style-label{font-size:11px;color:rgba(255,255,255,.3);margin-top:1px;display:block;text-align:center;font-weight:400}
+
+/* ======== 幻灯片画布 ======== */
+.deck{width:100%;max-width:1280px;display:flex;flex-direction:column;gap:20px}
+.slide-wrapper{width:100%;aspect-ratio:16/9;background:var(--bg);border-radius:16px;overflow:hidden;position:relative;box-shadow:0 8px 40px rgba(0,0,0,.3);border:1px solid var(--border);transition:background .4s,border .4s}
+.slide{width:100%;height:100%;position:relative;overflow:hidden;display:flex;flex-direction:column;padding:var(--slide-pad-y) var(--slide-pad-x);transition:background .4s,padding .4s}
+.slide:not(.active){display:none!important}
+
+/* ======== 页脚 ======== */
+.page-footer{position:absolute;bottom:40px;left:var(--slide-pad-x);right:var(--slide-pad-x);display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--text-muted);letter-spacing:.02em}
+
+/* ======== 导航 ======== */
+.nav-bar{position:fixed;bottom:40px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:16px;z-index:100;background:rgba(0,0,0,.8);backdrop-filter:blur(12px);padding:12px 24px;border-radius:40px;border:1px solid rgba(255,255,255,.1)}
+.nav-btn{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.05);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:18px;transition:all .2s}
+.nav-btn:hover{background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.4)}
+.page-indicator{color:rgba(255,255,255,.7);font-size:14px;min-width:60px;text-align:center;font-variant-numeric:tabular-nums}
+.slide-label{position:absolute;top:-32px;left:16px;font-size:12px;color:rgba(255,255,255,.3);letter-spacing:.04em;text-transform:uppercase}
+
+/* ======== 封面样式 ======== */
+.cover{justify-content:center;align-items:flex-start}
+.cover .org-tag{display:inline-block;padding:6px 18px;background:var(--tag-bg);color:var(--tag-text);border-radius:20px;font-size:16px;font-weight:500;margin-bottom:36px;letter-spacing:.04em}
+.cover h1{font-family:var(--ff-heading);font-size:88px;font-weight:900;line-height:1.18;letter-spacing:-.01em;color:var(--text);margin-bottom:24px;max-width:860px}
+.cover h1 em{font-style:normal;color:var(--p);position:relative}
+.cover .subtitle{font-size:28px;color:var(--text-secondary);line-height:1.5;margin-bottom:40px;max-width:640px;font-weight:300}
+.cover .meta-row{display:flex;gap:40px;font-size:18px;color:var(--text-muted)}
+.cover .meta-row span::before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-right:10px;vertical-align:middle}
+/* Style A 特定：封面左侧色块装饰 */
+body.style-a .cover::before{content:'';position:absolute;top:0;left:0;width:8px;height:100%;background:var(--p)}
+/* Style B 特定：发光点 */
+.glow-dot{position:absolute;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(0,212,170,.12) 0%,transparent 70%);pointer-events:none;top:-100px;right:-80px}
+/* Style C 特定：顶部暖色条 */
+body.style-c .cover::before{content:'';position:absolute;top:0;left:0;right:0;height:6px;background:linear-gradient(90deg,var(--p),var(--accent))}
+
+/* ======== 内容页通用 ======== */
+.content-slide .section-tag{display:inline-block;padding:6px 18px;background:var(--tag-bg);color:var(--tag-text);border-radius:20px;font-size:15px;font-weight:500;margin-bottom:16px;letter-spacing:.04em}
+.content-slide h2{font-family:var(--ff-heading);font-size:54px;font-weight:700;color:var(--text);margin-bottom:12px;line-height:1.2}
+.content-slide .h2-sub{font-size:22px;color:var(--text-secondary);margin-bottom:48px;font-weight:300}
+/* 三列卡片 */
+.cols-3{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;flex:1;align-content:center}
+.card{padding:40px 32px;border-radius:var(--radius-lg);background:var(--bg-card);border:1px solid var(--border);transition:background .4s,border .4s}
+.card .icon{font-size:40px;margin-bottom:20px;display:block}
+.card h3{font-family:var(--ff-heading);font-size:26px;font-weight:700;color:var(--text);margin-bottom:8px}
+.card .card-sub{font-size:14px;color:var(--p);font-weight:600;margin-bottom:16px;text-transform:uppercase;letter-spacing:.06em}
+.card p{font-size:17px;color:var(--text-secondary);line-height:1.7;font-weight:300}
+/* 时间轴 */
+.timeline{flex:1;display:flex;flex-direction:column;justify-content:center;gap:28px}
+.timeline-row{display:flex;align-items:baseline;gap:20px;padding:16px 0;border-bottom:1px solid var(--border)}
+.timeline-row .time{font-family:var(--ff-heading);font-size:28px;font-weight:700;color:var(--p);min-width:100px}
+.timeline-row .t-label{font-size:20px;font-weight:600;color:var(--text);min-width:160px}
+.timeline-row .t-desc{font-size:17px;color:var(--text-secondary);font-weight:300}
+/* 理念提示条 */
+.idea-banner{margin-top:36px;padding:20px 28px;border-radius:var(--radius);background:var(--bg-alt);border-left:3px solid var(--p);font-size:17px;color:var(--text-secondary);line-height:1.6}
+.idea-banner strong{color:var(--text)}
+
+/* ======== 页面编号角标 ======== */
+.page-num{position:absolute;bottom:40px;right:var(--slide-pad-x);font-size:64px;font-weight:900;color:var(--p-light);font-family:var(--ff-heading);line-height:1;pointer-events:none;opacity:.6}
+
+/* ======== Hero Badge（Style B 封面发光徽章） ======== */
+.hero-badge{position:absolute;top:80px;right:100px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(0,212,170,.18) 0%,rgba(0,180,148,.06) 50%,transparent 70%);pointer-events:none;display:flex;align-items:center;justify-content:center}
+body.style-a .hero-badge,body.style-c .hero-badge{display:none}
+
+/* ======== accent 强调条 ======== */
+.accent-stripe{height:4px;background:linear-gradient(90deg,var(--p),var(--accent));border-radius:2px;width:60px;margin-top:24px}
+
+/* ======== 响应式 ======== */
+@media(max-width:900px){
+  .stage{padding:20px 12px 120px}
+  .slide{padding:40px 32px}
+  .cover h1{font-size:40px}
+  .content-slide h2{font-size:32px}
+  .cols-3{grid-template-columns:1fr;gap:16px}
+  .card{padding:24px 20px}
+  .card h3{font-size:20px}
+  .card p{font-size:15px}
+  .timeline-row{flex-wrap:wrap;gap:8px}
+  .timeline-row .time{font-size:22px;min-width:60px}
+}
+</style>
+</head>
+<body class="style-b"><!-- 默认展示 Style B -->
+
+<!-- 风格切换栏 -->
+<div class="style-bar" id="styleBar">
+  <button class="style-btn" data-style="a" onclick="switchStyle('a')">
+    A · 政务稳重<span class="style-label">邮政绿 · 正式权威</span>
+  </button>
+  <button class="style-btn active" data-style="b" onclick="switchStyle('b')">
+    B · 科技现代<span class="style-label">深蓝黑底 · 前沿冲击</span>
+  </button>
+  <button class="style-btn" data-style="c" onclick="switchStyle('c')">
+    C · 人文温暖<span class="style-label">暖棕米白 · 亲和温度</span>
+  </button>
+</div>
+
+<!-- 主舞台 -->
+<div class="stage">
+  <div class="deck" id="deck">
+
+    <!-- ==================== SLIDE 1: 封面 ==================== -->
+    <div class="slide-wrapper">
+      <div class="slide-label">Slide 1 · 封面</div>
+      <div class="slide cover active" data-slide="1">
+        <div class="glow-dot"></div>
+        <div class="hero-badge">
+          <svg width="120" height="120" viewBox="0 0 120 120" fill="none">
+            <circle cx="60" cy="60" r="55" stroke="var(--p)" stroke-width="1.5" opacity=".4"/>
+            <path d="M60 25v70M25 60h70M42 42l36 36M78 42L42 78" stroke="var(--p)" stroke-width="1" opacity=".3"/>
+          </svg>
+        </div>
+        <div class="org-tag">安康邮政 · AI赋能实战培训</div>
+        <h1>AI赋能<br>邮政<em>基层工作</em></h1>
+        <p class="subtitle">从工具认知到场景落地的一天实战课</p>
+        <div class="meta-row">
+          <span>陕西省安康市邮政公司 · 2026年</span>
+          <span>培训讲师：__________</span>
+          <span>培训日期：__________</span>
+        </div>
+        <div class="accent-stripe"></div>
+        <div class="page-footer">
+          <span>安康邮政 · AI赋能实战培训</span>
+        </div>
+        <div class="page-num">01</div>
+      </div>
+    </div>
+
+    <!-- ==================== SLIDE 2: 课程核心目标 ==================== -->
+    <div class="slide-wrapper">
+      <div class="slide-label">Slide 2 · 典型内容页（三列卡片）</div>
+      <div class="slide content-slide" data-slide="2" style="padding-bottom:110px">
+        <div class="section-tag">课程定位</div>
+        <h2>课程核心目标</h2>
+        <p class="h2-sub">构建"合规、高效、智能"的现代化办公新范式</p>
+        <div class="cols-3">
+          <div class="card">
+            <span class="icon">🚀</span>
+            <p class="card-sub">效率飞跃</p>
+            <h3>极致提效</h3>
+            <p>将原本数小时的资料搜集、初稿撰写与数据整理，通过AI流程压缩至半小时内</p>
+          </div>
+          <div class="card">
+            <span class="icon">🛡️</span>
+            <p class="card-sub">质量护航</p>
+            <h3>专业合规</h3>
+            <p>基于行业规范产出格式标准、逻辑严谨的专业公文与宣传物料</p>
+          </div>
+          <div class="card">
+            <span class="icon">🎯</span>
+            <p class="card-sub">能力赋能</p>
+            <h3>场景落地</h3>
+            <p>从会用工具进阶到会建流程，沉淀适配本岗位的标准化作业SOP</p>
+          </div>
+        </div>
+        <div class="page-footer">
+          <span>安康邮政AI培训 · Day1</span>
+        </div>
+        <div class="page-num">02</div>
+      </div>
+    </div>
+
+    <!-- ==================== SLIDE 3: 全天课程总览 ==================== -->
+    <div class="slide-wrapper">
+      <div class="slide-label">Slide 3 · 典型内容页（时间轴/列表）</div>
+      <div class="slide content-slide" data-slide="3" style="padding-bottom:110px">
+        <div class="section-tag">课程结构</div>
+        <h2>全天课程总览</h2>
+        <p class="h2-sub">上午理论认知 + 下午动手实操，环环相扣</p>
+        <div class="timeline">
+          <div class="timeline-row">
+            <span class="time">上午</span>
+            <span class="t-label">模块一</span>
+            <span class="t-desc">AI认知破冰 —— 建立正确认知基线，了解工具边界与合规红线</span>
+          </div>
+          <div class="timeline-row">
+            <span class="time"></span>
+            <span class="t-label">模块二</span>
+            <span class="t-desc">指挥AI的艺术 —— 掌握提示词五要素，让AI精准理解业务意图</span>
+          </div>
+          <div class="timeline-row">
+            <span class="time"></span>
+            <span class="t-label">模块三</span>
+            <span class="t-desc">AI辅助公文与汇报 —— 六步提效法，从零散素材到管理成果</span>
+          </div>
+          <div class="timeline-row">
+            <span class="time"></span>
+            <span class="t-label">模块四</span>
+            <span class="t-desc">AI赋能网点宣传 —— 豆包写文案 + 即梦做设计</span>
+          </div>
+          <div class="timeline-row">
+            <span class="time"></span>
+            <span class="t-label">模块五</span>
+            <span class="t-desc">智能体认知 —— 从会聊天的AI到能协助推进工作的数字助手</span>
+          </div>
+          <div class="timeline-row">
+            <span class="time">下午</span>
+            <span class="t-label">实操一</span>
+            <span class="t-desc">公文与汇报实战 —— 分组完成一份工作简报初稿</span>
+          </div>
+          <div class="timeline-row">
+            <span class="time"></span>
+            <span class="t-label">实操二</span>
+            <span class="t-desc">宣传物料包制作 —— 豆包+即梦，产出一整套网点宣传物料</span>
+          </div>
+        </div>
+        <div class="idea-banner">
+          <strong>💡 核心设计理念：</strong>先建立认知框架，再通过动手实操将知识转化为能力
+        </div>
+        <div class="page-footer">
+          <span>安康邮政AI培训 · Day1</span>
+        </div>
+        <div class="page-num">03</div>
+      </div>
+    </div>
+
+  </div><!-- /deck -->
+</div><!-- /stage -->
+
+<!-- 底部导航 -->
+<div class="nav-bar" id="navBar">
+  <button class="nav-btn" onclick="prevSlide()" title="上一页">◀</button>
+  <span class="page-indicator" id="pageIndicator">1 / 3</span>
+  <button class="nav-btn" onclick="nextSlide()" title="下一页">▶</button>
+</div>
+
+<script>
+// ======== 风格切换 ========
+let currentStyle = 'b';
+
+function switchStyle(s) {
+  document.body.classList.remove('style-a','style-b','style-c');
+  document.body.classList.add('style-' + s);
+  currentStyle = s;
+  document.querySelectorAll('.style-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.style === s);
+  });
+  // 持久化当前风格到 localStorage
+  localStorage.setItem('axi-preview-style', s);
+}
+
+// ======== 幻灯片翻页 ========
+let currentSlide = 1;
+const totalSlides = 3;
+
+function showSlide(n) {
+  const slides = document.querySelectorAll('.slide');
+  slides.forEach((s,i) => s.classList.toggle('active', i === n - 1));
+  document.getElementById('pageIndicator').textContent = n + ' / ' + totalSlides;
+  currentSlide = n;
+  // 滚动到当前 slide 可见
+  const wrapper = slides[n-1].closest('.slide-wrapper');
+  if (wrapper) wrapper.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function nextSlide() {
+  showSlide(currentSlide % totalSlides + 1);
+}
+
+function prevSlide() {
+  showSlide((currentSlide - 2 + totalSlides) % totalSlides + 1);
+}
+
+// ======== 键盘导航 ========
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') nextSlide();
+  else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') prevSlide();
+  else if (e.key === '1') switchStyle('a');
+  else if (e.key === '2') switchStyle('b');
+  else if (e.key === '3') switchStyle('c');
+});
+
+// ======== 初始化 ========
+// 读取持久化风格
+const saved = localStorage.getItem('axi-preview-style');
+if (saved && ['a','b','c'].includes(saved)) {
+  switchStyle(saved);
+} else {
+  switchStyle('b');
+}
+showSlide(1);
+</script>
+</body>
+</html>

@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>AI赋能邮政基层工作 · 安康邮政</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif;
+  background:#1a1a1a;color:#2d2d2d;height:100vh;overflow:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+#prog{position:fixed;top:0;left:0;height:2px;background:#b8533b;z-index:999;transition:width .3s}
+#pgnum{position:fixed;bottom:16px;right:24px;color:rgba(255,255,255,.2);font-size:12px;z-index:999}
+#nav{position:fixed;bottom:16px;left:24px;color:rgba(255,255,255,.2);font-size:12px;z-index:999}
+
+.slide{display:none;width:min(96vw,1200px);height:min(94vh,675px);margin:auto;overflow:hidden;position:relative;box-shadow:0 16px 48px rgba(0,0,0,.25)}
+.slide.active{display:flex;flex-direction:column}
+
+/* COVER */
+.cover-dark{background:#1a3c1a;color:#fff;justify-content:center;align-items:center;text-align:center}
+.cover-dark h1{font-size:clamp(32px,5vw,56px);font-weight:700;letter-spacing:-1px;margin-bottom:8px}
+.cover-dark .subt{font-size:clamp(15px,2vw,22px);color:rgba(255,255,255,.45);font-weight:400;margin-bottom:32px}
+.cover-dark .meta{font-size:14px;color:rgba(255,255,255,.25);letter-spacing:2px;line-height:1.8}
+.cover-dark .divider{width:60px;height:1px;background:rgba(255,255,255,.12);margin:0 auto 28px}
+.cover-dark .btm-bar{position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#b8533b,#d4735a,#b8533b)}
+.stamp-wrap{margin-bottom:32px}
+
+/* MODULE HEADER */
+.mod-hdr{background:#1a3c1a;color:#fff;padding:clamp(32px,7vh,56px) clamp(32px,6vw,56px)}
+.mod-hdr .mnum{font-size:12px;letter-spacing:6px;text-transform:uppercase;color:#d4735a;margin-bottom:8px}
+.mod-hdr .mtitle{font-size:clamp(28px,5vw,44px);font-weight:700;letter-spacing:-.5px;max-width:800px;line-height:1.15;margin-bottom:12px}
+.mod-hdr .msub{font-size:15px;color:rgba(255,255,255,.4);max-width:600px;line-height:1.6}
+.mod-hdr .mstamp{position:absolute;top:28px;right:40px}
+.mod-hdr .mod-ft{border-top:1px solid rgba(255,255,255,.08)}
+
+/* CONTENT */
+.content-slide{background:#faf6f0}
+.content-slide .top-line{height:3px;background:#1a3c1a;flex-shrink:0}
+.content-slide .cbody{flex:1;padding:clamp(24px,4vh,36px) clamp(28px,5vw,52px) 16px;overflow-y:auto;display:flex;flex-direction:column;gap:22px}
+.content-slide .ctitle{font-size:clamp(20px,3vw,28px);font-weight:700;color:#1a3c1a;letter-spacing:-.3px;line-height:1.3}
+.content-slide .pgft{display:flex;justify-content:space-between;align-items:center;padding:6px 32px;border-top:1px solid rgba(0,0,0,.06);font-size:11px;color:#8a9eae;flex-shrink:0}
+
+/* CARDS */
+.cards{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.cd{background:#fff;padding:22px;border:1px solid rgba(0,0,0,.05);border-top:3px solid #1a3c1a}
+.cd.slate{border-top-color:#4a6074}
+.cd.rust{border-top-color:#b8533b}
+.cd.ink{border-top-color:#2d5a2d}
+.cd .cdl{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#8a9eae;margin-bottom:10px}
+.cd .cdt{font-size:17px;font-weight:600;margin-bottom:6px}
+.cd .cdb{font-size:13px;color:#4a6074;line-height:1.7}
+
+/* TWO COLUMN */
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.colbx{background:#fff;padding:26px;border:1px solid rgba(0,0,0,.05)}
+.colbx.rust{border-left:3px solid #b8533b}
+.colbx h4{font-size:17px;font-weight:600;margin-bottom:12px;color:#1a3c1a}
+.colbx.rust h4{color:#b8533b}
+.colbx ul{list-style:none;font-size:13px;color:#4a6074;line-height:2.2}
+.colbx ul li::before{content:'— ';color:#b8533b}
+
+/* CALLOUT */
+.callout{border-left:3px solid #1a3c1a;background:#e8efe8;padding:12px 18px;font-size:13px;color:#1a3c1a;line-height:1.6}
+.callout.slate{border-left-color:#4a6074;background:#f5f7f9;color:#4a6074}
+.callout.rust{border-left-color:#b8533b;background:#fdf5f2;color:#b8533b}
+
+/* ILLUSTRATION */
+.ill{display:flex;align-items:center;justify-content:center;padding:8px 0}
+
+/* BAD/GOOD BOX */
+.badbx{background:#fef8f7;padding:28px;text-align:center;border:1px solid rgba(0,0,0,.04)}
+.goodbx{background:#f6faf6;padding:28px;text-align:center;border:1px solid rgba(0,0,0,.04)}
+.bxicon{font-size:40px;font-weight:300;margin-bottom:8px}
+.badbx .bxicon{color:#b8533b;opacity:.4}
+.goodbx .bxicon{color:#1a3c1a;opacity:.4}
+.bxtitle{font-size:17px;font-weight:600;margin-bottom:10px}
+.badbx .bxtitle{color:#b8533b}
+.goodbx .bxtitle{color:#1a3c1a}
+.bxcode{background:#fff;padding:12px;font-size:12px;color:#4a6074;font-family:monospace;line-height:1.8;margin-bottom:10px;border:1px solid rgba(0,0,0,.03)}
+.bxres{font-size:12px;color:#8a9eae;line-height:1.6}
+
+/* CODE BLOCK */
+.codeblock{background:#e8efe8;padding:18px 22px;font-size:13px;color:#4a6074;font-family:monospace;line-height:2.2}
+.codeblock .codeln{margin-bottom:2px}
+.codeblock .codel{color:#1a3c1a;font-weight:600}
+.codeblock .coder{color:#b8533b;font-weight:600}
+
+/* STATS */
+.stats{display:flex;gap:32px;flex-wrap:wrap}
+.stat .num{font-size:clamp(36px,5vw,48px);font-weight:700;color:#1a3c1a;line-height:1}
+.stat .lbl{font-size:13px;color:#8a9eae;margin-top:4px}
+
+/* INK BOX */
+.inkbx{background:#1a3c1a;color:#fff;padding:36px;text-align:center}
+.inklb{font-size:13px;letter-spacing:4px;color:rgba(255,255,255,.35);text-transform:uppercase;margin-bottom:14px}
+.inktl{font-size:26px;font-weight:700;margin-bottom:10px;line-height:1.4}
+.inksub{font-size:17px;color:rgba(255,255,255,.45)}
+.inknote{font-size:13px;color:rgba(255,255,255,.25);margin-top:18px}
+
+/* FLOW BOX */
+.flowbx{background:#e8efe8;padding:16px 20px;font-size:14px;color:#4a6074;line-height:2;margin:12px 0}
+
+/* SUBHEAD */
+.subhead{font-size:18px;font-weight:600;color:#1a3c1a;margin-bottom:14px}
+
+/* FORMULA */
+.formula{font-size:22px;font-weight:600;color:#1a3c1a;margin-bottom:14px;letter-spacing:-.5px}
+
+/* STEP ROW */
+.steprow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;padding:12px 0}
+.stp{text-align:center;padding:10px 14px;background:#fff;border:1px solid rgba(0,0,0,.04);min-width:80px}
+.stp .dot{width:30px;height:30px;border-radius:50%;margin:0 auto 6px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:600}
+.stp .dot.ink{background:#1a3c1a;opacity:.75}
+.stp .dot.rust{background:#b8533b;opacity:.75}
+.stp .dot.slate{background:#4a6074;opacity:.75}
+.stp .stpt{font-size:13px;font-weight:600;color:#1a3c1a;margin-bottom:2px}
+.stp .stpd{font-size:10px;color:#8a9eae;line-height:1.5}
+.arrw{color:#8a9eae;font-size:16px}
+
+/* STEP LABELS */
+.step-labels{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:4px}
+.step-labels span{font-size:11px;color:#8a9eae;text-align:center;line-height:1.5}
+
+/* 4-CARD GRID */
+.cards4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.cd4{background:#fff;padding:18px;border:1px solid rgba(0,0,0,.04);text-align:center}
+.cd4.bink{border-top:3px solid #1a3c1a}
+.cd4.bslate{border-top:3px solid #4a6074}
+.cd4.brust{border-top:3px solid #b8533b}
+.cd4 .cd4n{font-size:28px;font-weight:700;color:#b8533b;opacity:.3;margin-bottom:6px}
+.cd4 .cd4t{font-size:15px;font-weight:600;color:#1a3c1a;margin-bottom:6px}
+.cd4 .cd4d{font-size:12px;color:#8a9eae;line-height:1.7}
+
+/* 3-CARD GRID */
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cd3{background:#fff;padding:22px;border:1px solid rgba(0,0,0,.04);text-align:center}
+.cd3.best{border:2px solid #1a3c1a}
+.cd3 .cd3n{width:36px;height:36px;border-radius:50%;border:2px solid #1a3c1a;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-weight:600;color:#1a3c1a;opacity:.5;font-size:16px}
+.cd3 .cd3q{font-size:11px;letter-spacing:2px;color:#8a9eae;margin-bottom:8px}
+.cd3 .cd3t{font-size:18px;font-weight:600;color:#1a3c1a;margin-bottom:8px}
+.cd3 .cd3d{font-size:13px;color:#4a6074;line-height:1.7}
+.cd3 .cd3r{font-size:12px;color:#1a3c1a;font-weight:600;margin-top:6px}
+
+/* 5-CARD GRID */
+.cards5{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:24px}
+.cd5{background:rgba(255,255,255,.07);border-radius:8px;padding:18px;text-align:center}
+.cd5 .cd5n{font-size:26px;font-weight:700;color:#d4735a;opacity:.4;margin-bottom:4px}
+.cd5 .cd5t{font-size:13px;font-weight:600;color:rgba(255,255,255,.9);margin-bottom:6px}
+.cd5 .cd5d{font-size:11px;color:rgba(255,255,255,.5);line-height:1.7}
+
+/* 6-CARD GRID */
+.cards6{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.cd6{background:#fff;padding:18px;border:1px solid rgba(0,0,0,.04)}
+.cd6 .cd6t{font-size:14px;font-weight:600;color:#1a3c1a;margin-bottom:2px}
+.cd6 .cd6l{font-size:11px;color:#b8533b;margin-bottom:6px}
+.cd6 .cd6d{font-size:12px;color:#4a6074;line-height:1.6}
+
+/* TIMELINE ROW */
+.tl-row{display:flex;gap:14px;padding:7px 0;font-size:13px;color:#4a6074;border-bottom:1px solid rgba(0,0,0,.03)}
+.tl-row .tl-t{font-weight:600;color:#1a3c1a;min-width:42px}
+
+/* TOOL CARD */
+.tcard{background:#fff;padding:28px;text-align:center;border:1px solid rgba(0,0,0,.04);border-top:3px solid #1a3c1a}
+.tcard.rust{border-top-color:#b8533b}
+.tcard .tname{font-size:18px;font-weight:600;color:#1a3c1a;margin-bottom:8px}
+.tcard.rust .tname{color:#b8533b}
+.tcard .tdesc{font-size:13px;color:#4a6074;line-height:1.8}
+
+/* GRID 2 */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.gitem{background:#fff;padding:18px;border:1px solid rgba(0,0,0,.04);border-left:3px solid #1a3c1a}
+.gitem.slate{border-left-color:#4a6074}
+.gitem .glbl{font-size:11px;letter-spacing:2px;color:#8a9eae;margin-bottom:8px}
+.gitem .gcnt{font-size:13px;color:#4a6074;line-height:1.8}
+
+/* ACTION CARD */
+.actbx{background:#fff;border:2px solid #1a3c1a;padding:32px}
+.acthd{display:flex;align-items:center;gap:18px;margin-bottom:24px}
+.acttl{font-size:22px;font-weight:600;color:#1a3c1a}
+.actln{padding:7px 0;border-bottom:1px solid rgba(0,0,0,.04);font-size:14px;color:#4a6074;margin-bottom:4px}
+.actln span{color:#8a9eae}
+
+/* QA */
+.qaitem{margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid rgba(0,0,0,.03)}
+.qa{font-weight:600;color:#1a3c1a;margin-bottom:4px}
+
+@media(max-width:768px){
+  .cols2,.cards4,.cards5,.cards6,.grid2{grid-template-columns:1fr}
+  .cards3{grid-template-columns:1fr}
+  .cbody{padding:18px 16px 10px}
+  .stats{gap:18px}
+}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<div id="pgnum"></div>
+<div id="nav">← → 翻页 · Home/End 首尾 · 点击左右翻页</div>
+<div id="app">
+<section class="slide cover-dark active" id="s1">
+
+<div class="stamp-wrap"><svg width="120" height="120" viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" fill="none" stroke="#b8533b" stroke-width="1.5" opacity="0.3"/><circle cx="50" cy="50" r="41" fill="none" stroke="#b8533b" stroke-width="0.8" stroke-dasharray="3 4" opacity="0.2"/><text x="50" y="48" text-anchor="middle" fill="#b8533b" font-size="18" font-weight="700" opacity="0.5">邮</text><text x="50" y="64" text-anchor="middle" fill="#b8533b" font-size="9" letter-spacing="2" opacity="0.35">安 康 邮 政</text></svg></div>
+<h1>AI赋能邮政基层工作</h1>
+<div class="subt">从工具认知到场景落地的一天实战课</div>
+<div class="divider"></div>
+<div class="meta">陕西省安康市邮政公司 · 2026年</div>
+<div class="btm-bar"></div>
+
+<div class="pgft cover-ft"><span>安康邮政 · AI赋能实战培训</span></div>
+</section><section class="slide content-slide" id="s2">
+<div class="top-line"></div>
+<div class="cbody"><div class="ctitle">课程核心目标</div>
+
+<div class="cards"><div class="cd"><div class="cdl">OBJECTIVE 01</div><div class="cdt">效率飞跃</div><div class="cdb">将数小时的资料搜集与撰写，通过AI自动化压缩至半小时，释放核心工作精力</div></div><div class="cd slate"><div class="cdl">OBJECTIVE 02</div><div class="cdt">质量护航</div><div class="cdb">基于行业规范产出格式标准、逻辑严谨的专业公文与宣传物料</div></div><div class="cd rust"><div class="cdl">OBJECTIVE 03</div><div class="cdt">能力赋能</div><div class="cdb">从会用工具进阶到会建流程，沉淀适配本岗位的标准化SOP</div></div></div>
+
+</div>
+<div class="pgft"><span>安康邮政 · AI赋能实战培训</span><span>Day 1</span></div>
+</section><section class="slide content-slide" id="s3">
+<div class="top-line"></div>
+<div class="cbody"><div class="ctitle">全天课程总览</div>
+
+<div class="cols2"><div class="colbx"><h4>上午 · 理论认知</h4><div class="tl-row"><span class="tl-t">08:30</span><span>模块一：AI认知破冰</span></div><div class="tl-row"><span class="tl-t">09:00</span><span>模块二：指挥AI的艺术</span></div><div class="tl-row"><span class="tl-t">09:45</span><span>模块三：公文与汇报</span></div><div class="tl-row"><span class="tl-t">10:30</span><span>模块四：网点宣传赋能</span></div><div class="tl-row"><span class="tl-t">11:15</span><span>模块五：智能体认知</span></div></div><div class="colbx rust"><h4>下午 · 动手实操</h4><div class="tl-row"><span class="tl-t">13:30</span><span>模块六：工具准备</span></div><div class="tl-row"><span class="tl-t">14:00</span><span>实操一：公文与汇报实战</span></div><div class="tl-row"><span class="tl-t">15:30</span><span>实操二：宣传物料包制作</span></div><div class="tl-row"><span class="tl-t">16:30</span><span>模块九：总结与行动</span></div></div></div>
+
+</div>
+<div class="pgft"><span>安康邮政 · AI赋能实战培训</span><span>Day 1</span></div>
+</section><section class="slide mod-hdr" id="s4">
+
+<div class="mstamp"><svg width="70" height="70" viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" fill="none" stroke="#b8533b" stroke-width="1.5" opacity="0.3"/><circle cx="50" cy="50" r="41" fill="none" stroke="#b8533b" stroke-width="0.8" stroke-dasharray="3 4" opacity="0.2"/><text x="50" y="48" text-anchor="middle" fill="#b8533b" font-size="18" font-weight="700" opacity="0.5">1</text><text x="50" y="64" text-anchor="middle" fill="#b8533b" font-size="9" letter-spacing="2" opacity="0.35">安 康 邮 政</text></svg></div>
+<div class="mnum">Module 01</div>
+<div class="mtitle">AI认知破冰</div>
+<div class="msub">建立正确的AI认知基线，了解工具边界与合规红线</div>
+
+<div class="pgft mod-ft"><span>安康邮政 · AI赋能实战培训</span></div>
+</section><section class="slide content-slide" id="s5">
+<div class="top-line"></div>
+<div class="cbody"><div class="ctitle">开场互动：你觉得AI能帮你做什么？</div>
+
+<div class="cols2"><div class="colbx"><h4>三个问题</h4><div style="font-size:15px;color:#4a6074;line-height:2.6">1. 你听说过哪些AI工具？<br>是否亲自用过？<br><br>2. 你最希望AI帮你解决<br>工作中的什么痛点？<br><br>3. 你对AI有什么期待？<br>又有什么担心？</div></div><div class="ill"><svg width="160" height="160" viewBox="0 0 120 120"><circle cx="60" cy="60" r="55" fill="none" stroke="#1a3c1a" stroke-width="1" opacity="0.1"/><circle cx="60" cy="60" r="40" fill="none" stroke="#1a3c1a" stroke-width="1" opacity="0.15"/><circle cx="60" cy="60" r="25" fill="none" stroke="#1a3c1a" stroke-width="1" opacity="0.2"/><circle cx="60" cy="60" r="10" fill="none" stroke="#b8533b" stroke-width="1.5" opacity="0.3"/><circle cx="60" cy="60" r="3" fill="#b8533b" opacity="0.25"/></svg></div></div>
+<div class="callout slate">与身边同事讨论3分钟，每组选一位代表分享</div>
+
+</div>
+<div class="pgft"><span>安康邮政 · AI赋能实战培训</span><span>Day 1</span></div>
+</section><section class="slide content-slide" id="s6">
+<div class="top-line"></div>
+<div class="cbody"><div class="ctitle">AI的能力边界</div>
+
+<div class="cols2"><div class="colbx"><h4>AI擅长</h4><ul><li>信息整理与分类汇总</li><li>文字内容快速生成与润色</li><li>基础数据分析与趋势识别</li><li>格式标准化与合规校验</li><li>图片生成与视觉设计辅助</li><li>知识快速检索与问答</li></ul></div><div class="colbx rust"><h4>AI不擅长</h4><ul><li>代替人的业务判断与决策</li><li>保证100%事实准确（需复核）</li><li>理解未表达的隐含需求</li><li>处理涉密和敏感信息</li><li>承担工作责任与后果</li><li>替代真实的人际沟通</li></ul></div></div>
+<div class="callout rust">核心理念：AI是提效工具，不是决策替代者</div>
+
+</div>
+<div class="pgft"><span>安康邮政 · AI赋能实战培训</span><span>Day 1</span></div>
+</section><section class="slide content-slide" id="s7">
+<div class="top-line"></div>
+<div class="cbody"><div class="ctitle">主流AI工具一览</div>
+
+<div class="cards"><div class="cd"><div class="cdl">文字与整合</div><div class="cdt">豆包</div><div class="cdb">全功能AI助手——文字、图片、语音多模态处理。信息整合与快速呈现的首选入口。</div></div><div class="cd rust"><div class="cdl">视觉设计</div><div class="cdt">即梦AI</div><div class="cdb">视觉设计专家——海报、宣传图、风格化生成。宣传物料制作的利器。</div></div><div class="cd slate"><div class="cdl">深度推理</div><div class="cdt">DeepSeek</div><div class="cdb">深度推理引擎——专业内容加工、逻辑校验与合规把关。专业文档的核心大脑。</div></div><div class="cd ink"><div class="cdl">流程自动化</div><div class="cdt">扣子</div><div class="cdb">智能体搭建平台——知识库、工作流、工具插件。管理数字化流程落地的底座。</div></div></div>
+
+</div>
+<div class="pgft"><span>安康邮政 · AI赋能实战培训</span><span>Day 1</span></div>
+</section><section class="slide content-slide" id="s8">
+<div class="top-line"></div>
+<div class="cbody"><div class="ctitle">工具分工协作</div>
+
+<div class="cols2"><div class="tcard"><div class="ill"><svg width="100" height="65" viewBox="0 0 160 100"><rect x="10" y="10" width="140" height="80" rx="3" fill="none" stroke="#1a3c1a" stroke-width="1.5" opacity="0.2"/><path d="M10 20 L80 65 L150 20" fill="none" stroke="#1a3c1a" stroke-width="1" opacity="0.15"/><rect x="30" y="35" width="50" height="3" rx="1" fill="#b8533b" opacity="0.15"/><rect x="30" y="45" width="70" height="3" rx="1" fill="#4a6074" opacity="0.1"/></svg></div><div class="tname">豆包 · 信息整合</div><div class="tdesc">碎片化信息的加速器<br>多源整合 → 快速呈现 → 一键产出</div></div><div class="tcard rust"><div class="ill"><svg width="100" height="65" viewBox="0 0 180 100"><line x1="25" y1="10" x2="25" y2="90" stroke="#4a6074" stroke-width="1" opacity="0.15"/><line x1="25" y1="90" x2="170" y2="90" stroke="#4a6074" stroke-width="1" opacity="0.15"/><rect x="35" y="50" width="18" height="40" fill="#1a3c1a" opacity="0.12"/><rect x="62" y="30" width="18" height="60" fill="#1a3c1a" opacity="0.18"/><rect x="89" y="45" width="18" height="45" fill="#b8533b" opacity="0.12"/><rect x="116" y="20" width="18" height="70" fill="#b8533b" opacity="0.18"/><rect x="143" y="40" width="18" height="50" fill="#1a3c1a" opacity="0.12"/></svg></div><div class="tname">即梦 · 视觉表达</div><div class="tdesc">宣传物料的生成器<br>文案描述 → AI生成 → 视觉产出</div></div></div>
+<div class="callout">今天重点：豆包 + 即梦（人人可用），了解 DeepSeek + 扣子（认知拓展）</div>
+
+</div>
+<div class="pgft"><span>安康邮政 · AI赋能实战培训</span><span>Day 1</span></div>
+</section><section class="slide content-slide" id="s9">
+<div class="top-line"></div>
+<div class="cbody"><div class="ctitle">AI合规使用：不可逾越的四条红线</div>
+
+<div class="cards4"><div class="cd4"><div class="cd4n">01</div><div class="cd4t">涉密不上网</div><div class="cd4d">任何涉密、商密信息<br>绝对禁止输入AI</div></div><div class="cd4"><div class="cd4n">02</div><div class="cd4t">敏感先脱敏</div><div class="cd4d">含敏感信息的材料<br>必须先脱敏处理</div></div><div class="cd4"><div class="cd4n">03</div><div class="cd4t">结果要复核</div><div class="cd4d">AI生成内容仅供参考<br>必须由人工最终审核</div></div><div class="cd4"><div class="cd4n">04</div><div class="cd4t">责任在人在AI</div><div class="cd4d">使用者对AI生成内容<br>负全责，不可替代人决策</div></div></div>
+
+</div>
+<div class="pgft"><span>安康邮政 · AI赋能实战培训</span><span>Day 1</span></div>
+</section><section class="slide mod-hdr" id="s10">
+
+<div class="mstamp"><svg width="70" height="70" viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" fill="none" stroke="#b8533b" stroke-width="1.5" opacity="0.3"/><circle cx="50" cy="50" r="41" fill="none" stroke="#b8533b" stroke-width="0.8" stroke-dasharray="3 4" opacity="0.2"/><text x="50" y="48" text-anchor="middle" fill="#b8533b" font-size="18" font-weight="700" opacity="0.5">2</text><text x="50" y="64" text-anchor="middle" fill="#b8533b" font-size="9" letter-spacing="2" opacity="0.35">安 康 邮 政</text></svg></div>
+<div class="mnum">Module 02</div>
+<div class="mtitle">指挥AI的艺术</div>
+<div class="msub">掌握提示词五要素，让AI精准理解你的业务意图</div>
+
+<div class="pgft mod-ft"><span>安康邮政 · AI赋能实战培训</span></div>
+</section><section class="slide content-slide" id="s11">
+<div class="top-line"></div>
+<div class="cbody"><div class="ctitle">为什么清晰的指令至关重要？</div>
+
+<div class="cols2"><div class="badbx"><div class="bxicon">✕</div><div class="bxtitle">模糊指令</div><div class="bxcode">「帮我做个汇报」</div><div class="bxres">不知道是什么汇报<br>不知道给谁看<br>不知道格式要求<br>→ 泛泛而谈，无法使用</div></div><div class="goodbx"><div class="bxicon">✓</div><div class="bxtitle">五要素指令</div><div class="bxcode" style="text-align:left">角色：政企管理汇报助手<br>任务：生成工作汇报框架<br>材料：[粘贴脱敏素材]<br>标准：语言正式，结构清晰<br>边界：不编造，不确定标需核实</div><div class="bxres">→ 一次生成可用初稿</div></div></div>
+
+</div>
+<div class="pgft"><span>安康邮政 · AI赋能实战培训</span><span>Day 1</span></div>
+</section><section class="slide content-slide" id="s12">
+<div class="top-line"></div>
+<div class="cbody"><div class="ctitle">提示词五要素</div>
+
+<div class="ill"><svg width="500" height="400" viewBox="0 0 500 400"><circle cx="250" cy="30" r="35" fill="none" stroke="#1a3c1a" stroke-width="1.5" opacity="0.25"/><text x="250" y="35" text-anchor="middle" fill="#1a3c1a" font-size="13" font-weight="600" opacity="0.5">角色</text><circle cx="430" cy="120" r="35" fill="none" stroke="#4a6074" stroke-width="1.5" opacity="0.25"/><text x="430" y="125" text-anchor="middle" fill="#4a6074" font-size="13" font-weight="600" opacity="0.5">任务</text><circle cx="430" cy="270" r="35" fill="none" stroke="#b8533b" stroke-width="1.5" opacity="0.25"/><text x="430" y="275" text-anchor="middle" fill="#b8533b" font-size="13" font-weight="600" opacity="0.5">材料</text><circle cx="250" cy="350" r="35" fill="none" stroke="#1a3c1a" stroke-width="1.5" opacity="0.25"/><text x="250" y="355" text-anchor="middle" fill="#1a3c1a" font-size="13" font-weight="600" opacity="0.5">标准</text><circle cx="70" cy="270" r="35" fill="none" stroke="#b8533b" stroke-width="1.5" opacity="0.25"/><text x="70" y="275" text-anchor="middle" fill="#b8533b" font-size="13" font-weight="600" opacity="0.5">边界</text><polygon points="250,65 395,155 395,235 250,315 105,235 105,155" fill="none" stroke="#8a9eae" stroke-width="0.8" stroke-dasharray="4 3" opacity="0.15"/></svg></div>
+
+</div>
+<div class="pgft"><span>安康邮政 · AI赋能实战培训</span><span>Day 1</span></div>
+</section><section class="slide content-slide" id="s13">
+<div class="top-line"></div>
+<div class="cbody"><div class="ctitle">正面案例：五要素指令完整示例</div>
+
+<div class="codeblock"><div class="codeln"><span class="codel">角色：</span>你是一名政企单位管理汇报助手</div><div class="codeln"><span class="codel">任务：</span>根据以下脱敏材料，生成安康邮政管理工作汇报框架</div><div class="codeln"><span class="coder">材料：</span>[已脱敏的业务素材数据粘贴于此]</div><div class="codeln"><span class="codel">标准：</span>语言正式稳妥；结构清晰适合领导汇报；按总体情况→主要问题→原因分析→下一步措施输出</div><div class="codeln"><span class="coder">边界：</span>不编造虚假数据；不确定内容标注「需核实」；不超出材料作确定性判断</div></div>
+<div class="callout">口诀：角色定身份，任务定动作，材料定依据，标准定质量，边界定红线</div>
+
+</div>
+<div class="pgft"><span>安康邮政 · AI赋能实战培训</span><span>Day 1</span></div>
+</section><section class="slide content-slide" id="s14">
+<div class="top-line"></div>
+<div class="cbody"><div class="ctitle">互动练习：请你来写提示词</div>
+
+<div class="colbx"><h4>场景</h4><div style="font-size:15px;color:#4a6074;line-height:2;margin-bottom:20px">你所在的安康邮政网点准备在端午节前做一场「包粽子·送安康」的社区活动，需要邀请周边居民参加，同时推广邮政储蓄和快递业务。</div><div style="font-size:14px;color:#8a9eae;line-height:2.6">角色：_______________ &nbsp; 任务：_______________<br>材料：_______________ &nbsp; 标准：_______________<br>边界：_______________</div></div>
+<div class="callout rust">5分钟练习 → 小组互评 → 讲师点评最优提示词</div>
+
+</div>
+<div class="pgft"><span>安康邮政 · AI赋能实战培训</span><span>Day 1</span></div>
+</section><section class="slide mod-hdr" id="s15">
+
+<div class="mstamp"><svg width="70" height="70" viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" fill="none" stroke="#b8533b" stroke-width="1.5" opacity="0.3"/><circle cx="50" cy="50" r="41" fill="none" stroke="#b8533b" stroke-width="0.8" stroke-dasharray="3 4" opacity="0.2"/><text x="50" y="48" text-anchor="middle" fill="#b8533b" font-size="18" font-weight="700" opacity="0.5">3</text><text x="50" y="64" text-anchor="middle" fill="#b8533b" font-size="9" letter-spacing="2" opacity="0.35">安 康 邮 政</text></svg></div>
+<div class="mnum">Module 03</div>
+<div class="mtitle">AI辅助公文与汇报</div>
+<div class="msub">从零散素材到管理成果的AI赋能六步法</div>
+
+<div class="pgft mod-ft"><span>安康邮政 · AI赋能实战培训</span></div>
+</section><section class="slide content-slide" id="s16">
+<div class="top-line"></div>
+<div class="cbody"><div class="ctitle">六步提效法</div>
+
+<div class="ill"><svg width="600" height="80" viewBox="0 0 600 80"><rect x="10" y="15" width="80" height="50" rx="2" fill="none" stroke="#1a3c1a" stroke-width="1.5" opacity="0.3"/><text x="50" y="38" text-anchor="middle" fill="#2d2d2d" font-size="11" font-weight="600">脱敏</text><text x="50" y="54" text-anchor="middle" fill="#8a9eae" font-size="9">Step 1</text><polyline points="92,40 100,40" fill="none" stroke="#b8533b" stroke-width="1" opacity="0.3"/><rect x="108" y="15" width="80" height="50" rx="2" fill="none" stroke="#4a6074" stroke-width="1.5" opacity="0.3"/><text x="148" y="38" text-anchor="middle" fill="#2d2d2d" font-size="11" font-weight="600">整理</text><text x="148" y="54" text-anchor="middle" fill="#8a9eae" font-size="9">Step 2</text><polyline points="190,40 198,40" fill="none" stroke="#b8533b" stroke-width="1" opacity="0.3"/><rect x="206" y="15" width="80" height="50" rx="2" fill="none" stroke="#1a3c1a" stroke-width="1.5" opacity="0.3"/><text x="246" y="38" text-anchor="middle" fill="#2d2d2d" font-size="11" font-weight="600">分析</text><text x="246" y="54" text-anchor="middle" fill="#8a9eae" font-size="9">Step 3</text><polyline points="288,40 296,40" fill="none" stroke="#b8533b" stroke-width="1" opacity="0.3"/><rect x="304" y="15" width="80" height="50" rx="2" fill="none" stroke="#4a6074" stroke-width="1.5" opacity="0.3"/><text x="344" y="38" text-anchor="middle" fill="#2d2d2d" font-size="11" font-weight="600">汇报</text><text x="344" y="54" text-anchor="middle" fill="#8a9eae" font-size="9">Step 4</text><polyline points="386,40 394,40" fill="none" stroke="#b8533b" stroke-width="1" opacity="0.3"/><rect x="402" y="15" width="80" height="50" rx="2" fill="none" stroke="#1a3c1a" stroke-width="1.5" opacity="0.3"/><text x="442" y="38" text-anchor="middle" fill="#2d2d2d" font-size="11" font-weight="600">润色</text><text x="442" y="54" text-anchor="middle" fill="#8a9eae" font-size="9">Step 5</text><polyline points="484,40 492,40" fill="none" stroke="#b8533b" stroke-width="1" opacity="0.3"/><rect x="500" y="15" width="80" height="50" rx="2" fill="none" stroke="#4a6074" stroke-width="1.5" opacity="0.3"/><text x="540" y="38" text-anchor="middle" fill="#2d2d2d" font-size="11" font-weight="600">复核</text><text x="540" y="54" text-anchor="middle" fill="#8a9eae" font-size="9">Step 6</text></svg></div>
+<div class="step-labels"><span>筑牢安全防线</span><span>多模态素材归集</span><span>深度经营分析</span><span>一键生成框架</span><span>公文润色校验</span><span>核事实/核数据<br>核口径/核风险</span></div>
+<div class="callout">核心思想：人机协同——让AI做基础处理，让人做决策把关</div>
+
+</div>
+<div class="pgft"><span>安康邮政 · AI赋能实战培训</span><span>Day 1</span></div>
+</section><section class="slide content-slide" id="s17">
+<div class="top-line"></div>
+<div class="cbody"><div class="ctitle">Step 1–2：脱敏 + 素材整理</div>
+
+<div class="ill"><svg width="140" height="90" viewBox="0 0 160 100"><rect x="10" y="10" width="140" height="80" rx="3" fill="none" stroke="#1a3c1a" stroke-width="1.5" opacity="0.2"/><path d="M10 20 L80 65 L150 20" fill="none" stroke="#1a3c1a" stroke-width="1" opacity="0.15"/><rect x="30" y="35" width="50" height="3" rx="1" fill="#b8533b" opacity="0.15"/><rect x="30" y="45" width="70" height="3" rx="1" fill="#4a6074" opacity="0.1"/></svg></div>
+<div class="cols2"><div class="colbx"><h4>Step 1 先脱敏</h4><div style="font-size:14px;color:#4a6074;line-height:2.2">涉密信息绝对不输入AI<br>敏感数据先做脱敏处理<br>核心经营数据做模糊化<br>客户隐私信息一律删除</div></div><div class="colbx"><h4>Step 2 豆包整理</h4><div style="font-size:14px;color:#4a6074;line-height:2.2">网点反馈文字 / 数据截图<br>白板纪要照 / 录音转写<br>投诉工单 / 群聊截图<br>→ 结构化素材清单</div></div></div>
+<div class="callout">效率对比：传统人工整理2小时 → AI处理5分钟</div>
+
+</div>
+<div class="pgft"><span>安康邮政 · AI赋能实战培训</span><span>Day 1</span></div>
+</section><section class="slide content-slide" id="s18">
+<div class="top-line"></div>
+<div class="cbody"><div class="ctitle">经营分析五步法</div>
+
+<div class="steprow"><div class="stp"><div class="dot ink">1</div><div class="stpt">看趋势</div><div class="stpd">观察同比环比</div></div><span class="arrw">→</span><div class="stp"><div class="dot rust">2</div><div class="stpt">找异常</div><div class="stpd">识别波动指标</div></div><span class="arrw">→</span><div class="stp"><div class="dot slate">3</div><div class="stpt">比结构</div><div class="stpd">定位问题区域</div></div><span class="arrw">→</span><div class="stp"><div class="dot slate">4</div><div class="stpt">挖原因</div><div class="stpd">多维度分析</div></div><span class="arrw">→</span><div class="stp"><div class="dot ink">5</div><div class="stpt">提措施</div><div class="stpd">制定改进方案</div></div></div>
+<div class="callout slate">一份分析，多种用途：领导汇报版 / 整改清单版 / 基层执行版</div>
+
+</div>
+<div class="pgft"><span>安康邮政 · AI赋能实战培训</span><span>Day 1</span></div>
+</section><section class="slide content-slide" id="s19">
+<div class="top-line"></div>
+<div class="cbody"><div class="ctitle">标准化话术：对上汇报四步法</div>
+
+<div class="colbx"><div class="subhead">黄金结构：先说结论 → 再说依据 → 客观说明问题 → 最后提出措施</div><div style="font-size:14px;color:#4a6074;line-height:2.4">① <b>先说结论</b>：「本月部分网点服务质量波动，客户投诉环比上升15%。」<br>② <b>再说依据</b>：「初步分析核心原因是新员工实操不熟练，重点集中在A、B、C三个片区。」<br>③ <b>最后提措施</b>：「下一步建议开展专项培训与带教整改，预计两周内完成。」</div></div>
+
+</div>
+<div class="pgft"><span>安康邮政 · AI赋能实战培训</span><span>Day 1</span></div>
+</section><section class="slide content-slide" id="s20">
+<div class="top-line"></div>
+<div class="cbody"><div class="ctitle">标准化话术：客户沟通四步法</div>
+
+<div class="colbx rust"><div class="subhead" style="color:#b8533b">黄金结构：诚恳致歉 → 正视问题 → 说明流程 → 保留边界</div><div style="font-size:14px;color:#4a6074;line-height:2.4">① <b>诚恳致歉</b>：「非常抱歉给您带来不佳体验。」<br>② <b>正视问题 + 说明流程</b>：「我们已记录您的问题，目前正按标准流程核查。」<br>③ <b>保留边界 + 改进承诺</b>：「处理结果确定后会第一时间反馈，我们也会优化流程避免同类问题。」</div></div>
+<div class="callout rust">涉及赔付、重大投诉等敏感事项，AI仅供参考，必须人工处理</div>
+
+</div>
+<div class="pgft"><span>安康邮政 · AI赋能实战培训</span><span>Day 1</span></div>
+</section><section class="slide mod-hdr" id="s21">
+
+<div class="mstamp"><svg width="70" height="70" viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" fill="none" stroke="#b8533b" stroke-width="1.5" opacity="0.3"/><circle cx="50" cy="50" r="41" fill="none" stroke="#b8533b" stroke-width="0.8" stroke-dasharray="3 4" opacity="0.2"/><text x="50" y="48" text-anchor="middle" fill="#b8533b" font-size="18" font-weight="700" opacity="0.5">4</text><text x="50" y="64" text-anchor="middle" fill="#b8533b" font-size="9" letter-spacing="2" opacity="0.35">安 康 邮 政</text></svg></div>
+<div class="mnum">Module 04</div>
+<div class="mtitle">AI赋能网点宣传</div>
+<div class="msub">用豆包写文案 + 即梦做设计，一个人也能快速做出一套宣传物料</div>
+
+<div class="pgft mod-ft"><span>安康邮政 · AI赋能实战培训</span></div>
+</section><section class="slide content-slide" id="s22">
+<div class="top-line"></div>
+<div class="cbody"><div class="ctitle">网点宣传的真实痛点</div>
+
+<div class="ill"><svg width="500" height="60" viewBox="0 0 500 60"><rect x="15" y="10" width="80" height="40" rx="2" fill="none" stroke="#b8533b" stroke-width="1.2" opacity="0.2"/><text x="55" y="37" text-anchor="middle" fill="#b8533b" font-size="12" opacity="0.45">没人写</text><rect x="115" y="10" width="80" height="40" rx="2" fill="none" stroke="#b8533b" stroke-width="1.2" opacity="0.2"/><text x="155" y="37" text-anchor="middle" fill="#b8533b" font-size="12" opacity="0.45">没人设计</text><rect x="215" y="10" width="80" height="40" rx="2" fill="none" stroke="#b8533b" stroke-width="1.2" opacity="0.2"/><text x="255" y="37" text-anchor="middle" fill="#b8533b" font-size="12" opacity="0.45">没预算</text><rect x="315" y="10" width="80" height="40" rx="2" fill="none" stroke="#b8533b" stroke-width="1.2" opacity="0.2"/><text x="355" y="37" text-anchor="middle" fill="#b8533b" font-size="12" opacity="0.45">没时间</text><rect x="405" y="10" width="80" height="40" rx="2" fill="none" stroke="#b8533b" stroke-width="1.2" opacity="0.2"/><text x="445" y="37" text-anchor="middle" fill="#b8533b" font-size="12" opacity="0.45">缺资源</text></svg></div>
+<div class="cards4"><div class="cd4"><div class="cd4t">会做业务<br>不会做宣传</div><div class="cd4d">活动不少但不会<br>包装成吸引人的内容</div></div><div class="cd4"><div class="cd4t">想做海报<br>没人会设计</div><div class="cd4d">基层没有专职设计<br>外包周期长成本高</div></div><div class="cd4"><div class="cd4t">想做活动<br>不会写方案</div><div class="cd4d">营销标题怎么写<br>邀约话术无从下手</div></div><div class="cd4"><div class="cd4t">临时需求多<br>时间总不够</div><div class="cd4d">节气宣传助农任务<br>疲于应付非常被动</div></div></div>
+<div class="callout">破局之道：构建轻量化营销体系——无需专业设备，无需高额预算</div>
+
+</div>
+<div class="pgft"><span>安康邮政 · AI赋能实战培训</span><span>Day 1</span></div>
+</section><section class="slide content-slide" id="s23">
+<div class="top-line"></div>
+<div class="cbody"><div class="ctitle">核心原则：先有业务目标，再有宣传内容</div>
+
+<div class="cards3"><div class="cd3"><div class="cd3q">QUESTION 1</div><div class="cd3t">推什么？</div><div class="cd3d">聚焦具体产品与服务场景<br>助农产品 / 节日营销<br>金融普及 / 客户答谢</div></div><div class="cd3"><div class="cd3q">QUESTION 2</div><div class="cd3t">给谁看？</div><div class="cd3d">精准定位客群有效触达<br>村镇居民 / 高净值客户<br>线上观众 / 流动客群</div></div><div class="cd3"><div class="cd3q">QUESTION 3</div><div class="cd3t">要什么动作？</div><div class="cd3d">设计清晰转化路径<br>到店咨询 / 参与活动<br>添加社群 / 转发宣传</div></div></div>
+
+</div>
+<div class="pgft"><span>安康邮政 · AI赋能实战培训</span><span>Day 1</span></div>
+</section><section class="slide content-slide" id="s24">
+<div class="top-line"></div>
+<div class="cbody"><div class="ctitle">豆包实战：宣传文案万能公式</div>
+
+<div class="colbx"><div class="formula">明确受众 + 贴合场景 + 突出优势 + 引导行动</div><div class="codeblock"><div class="codeln">「你是一名熟悉邮政网点营销宣传的文案助手。</div><div class="codeln">现在需要为网点撰写宣传文案，主题聚焦『便民服务+助农产品推广』。</div><div class="codeln">目标客户为乡镇居民，语言要求通俗、接地气、可信赖。</div><div class="codeln">请输出：① 宣传标题 ② 海报短文案 ③ 朋友圈文案 ④ 客户转发短文案。」</div></div></div>
+<div class="callout">一份指令，多份产出——不止于长文，更在于短平快文案</div>
+
+</div>
+<div class="pgft"><span>安康邮政 · AI赋能实战培训</span><span>Day 1</span></div>
+</section><section class="slide content-slide" id="s25">
+<div class="top-line"></div>
+<div class="cbody"><div class="ctitle">即梦AI：把文案变成宣传图</div>
+
+<div class="ill"><svg width="120" height="80" viewBox="0 0 180 100"><line x1="25" y1="10" x2="25" y2="90" stroke="#4a6074" stroke-width="1" opacity="0.15"/><line x1="25" y1="90" x2="170" y2="90" stroke="#4a6074" stroke-width="1" opacity="0.15"/><rect x="35" y="50" width="18" height="40" fill="#1a3c1a" opacity="0.12"/><rect x="62" y="30" width="18" height="60" fill="#1a3c1a" opacity="0.18"/><rect x="89" y="45" width="18" height="45" fill="#b8533b" opacity="0.12"/><rect x="116" y="20" width="18" height="70" fill="#b8533b" opacity="0.18"/><rect x="143" y="40" width="18" height="50" fill="#1a3c1a" opacity="0.12"/></svg></div>
+<div class="cards4"><div class="cd4 bink"><div class="cd4t">助农海报</div><div class="cd4d">接地气有共鸣<br>突出卖点与活动信息</div></div><div class="cd4 bslate"><div class="cd4t">节气海报</div><div class="cd4d">高频次实用性强<br>融入邮政品牌元素</div></div><div class="cd4 bslate"><div class="cd4t">网点宣传图</div><div class="cd4d">信息一眼看明白<br>清晰展示服务活动</div></div><div class="cd4 brust"><div class="cd4t">直播预告图</div><div class="cd4d">标注时间主题亮点<br>清晰指引进入方式</div></div></div>
+
+</div>
+<div class="pgft"><span>安康邮政 · AI赋能实战培训</span><span>Day 1</span></div>
+</section><section class="slide content-slide" id="s26">
+<div class="top-line"></div>
+<div class="cbody"><div class="ctitle">低成本物料制作方法</div>
+
+<div class="cards"><div class="cd"><div class="cdl">METHOD 1</div><div class="cdt">AI直接生成基础物料</div><div class="cdb">利用即梦等AI工具快速生成活动海报底图和宣传图。无需外包设计，大幅降低制作成本与周期。</div></div><div class="cd slate"><div class="cdl">METHOD 2</div><div class="cdt">旧图AI修复再利用</div><div class="cdb">将模糊、破损的旧照片进行AI清晰化修复和背景优化。变废为宝，赋予旧素材全新的使用价值。</div></div><div class="cd rust"><div class="cdl">METHOD 3</div><div class="cdt">一套内容多渠道复用</div><div class="cdb">围绕一个核心活动主题，衍生海报、朋友圈文案、邀约话术、直播预告、社群通知等多种物料。</div></div></div>
+
+</div>
+<div class="pgft"><span>安康邮政 · AI赋能实战培训</span><span>Day 1</span></div>
+</section><section class="slide mod-hdr" id="s27">
+
+<div class="mstamp"><svg width="70" height="70" viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" fill="none" stroke="#b8533b" stroke-width="1.5" opacity="0.3"/><circle cx="50" cy="50" r="41" fill="none" stroke="#b8533b" stroke-width="0.8" stroke-dasharray="3 4" opacity="0.2"/><text x="50" y="48" text-anchor="middle" fill="#b8533b" font-size="18" font-weight="700" opacity="0.5">5</text><text x="50" y="64" text-anchor="middle" fill="#b8533b" font-size="9" letter-spacing="2" opacity="0.35">安 康 邮 政</text></svg></div>
+<div class="mnum">Module 05</div>
+<div class="mtitle">智能体认知</div>
+<div class="msub">理解智能体价值——从会聊天的AI到能推进工作的数字助手</div>
+
+<div class="pgft mod-ft"><span>安康邮政 · AI赋能实战培训</span></div>
+</section><section class="slide content-slide" id="s28">
+<div class="top-line"></div>
+<div class="cbody"><div class="ctitle">一句话理解智能体</div>
+
+<div class="inkbx"><div class="inklb">AGENT = KNOWLEDGE + WORKFLOW + TOOLS</div><div class="inktl">把岗位经验、制度资料、业务流程<br>和工具能力封装起来</div><div class="inksub">形成一个可以被反复调用的AI工作单元</div><div class="inknote">不拿工资 · 24小时在线 · 能够调用知识和流程的数字化管理助手</div></div>
+
+</div>
+<div class="pgft"><span>安康邮政 · AI赋能实战培训</span><span>Day 1</span></div>
+</section><section class="slide content-slide" id="s29">
+<div class="top-line"></div>
+<div class="cbody"><div class="ctitle">三种AI工作模式的本质区别</div>
+
+<div class="ill"><svg width="510" height="140" viewBox="0 0 510 140"><rect x="10" y="5" width="150" height="130" rx="3" fill="none" stroke="#4a6074" stroke-width="1" opacity="0.2"/><text x="85" y="45" text-anchor="middle" fill="#4a6074" font-size="12" font-weight="400">问答式</text><text x="85" y="65" text-anchor="middle" fill="#4a6074" font-size="11" opacity="0.5">一问一答</text><text x="85" y="110" text-anchor="middle" fill="#b8533b" font-size="9" opacity="0.4">被动响应</text><rect x="175" y="5" width="150" height="130" rx="3" fill="none" stroke="#4a6074" stroke-width="1" opacity="0.2"/><text x="250" y="45" text-anchor="middle" fill="#4a6074" font-size="12" font-weight="400">工作流</text><text x="250" y="65" text-anchor="middle" fill="#4a6074" font-size="11" opacity="0.5">预设步骤</text><text x="250" y="110" text-anchor="middle" fill="#b8533b" font-size="9" opacity="0.4">按规则执行</text><rect x="340" y="5" width="150" height="130" rx="3" fill="none" stroke="#1a3c1a" stroke-width="2" opacity="0.4"/><text x="415" y="45" text-anchor="middle" fill="#1a3c1a" font-size="12" font-weight="600">智能体</text><text x="415" y="65" text-anchor="middle" fill="#1a3c1a" font-size="11" opacity="0.5">自主闭环</text><text x="415" y="110" text-anchor="middle" fill="#1a3c1a" font-size="9" opacity="0.4">✓ 全流程</text></svg></div>
+<div class="cards3"><div class="cd3 "><div class="cd3q">LEVEL 1</div><div class="cd3t">问答式AI</div><div class="cd3d">被动一问一答<br>仅做内容生成<br>不能主动推进工作</div></div><div class="cd3 "><div class="cd3q">LEVEL 2</div><div class="cd3t">自动化工作流</div><div class="cd3d">按预设步骤执行<br>标准化流程处理<br>异常情况适配差</div></div><div class="cd3 best"><div class="cd3q">LEVEL 3</div><div class="cd3t">AI智能体</div><div class="cd3d">自主理解目标<br>动态规划执行路径<br>全流程闭环完成</div></div></div>
+
+</div>
+<div class="pgft"><span>安康邮政 · AI赋能实战培训</span><span>Day 1</span></div>
+</section><section class="slide content-slide" id="s30">
+<div class="top-line"></div>
+<div class="cbody"><div class="ctitle">案例：旺季生产调度的三种做法</div>
+
+<div class="cards3"><div class="cd3 "><div class="cd3t">问答式AI</div><div class="cd3d">「帮我写动员讲话」→ 生成一篇文字</div><div class="cd3r">✗ 只写不动</div></div><div class="cd3 "><div class="cd3t">工作流</div><div class="cd3d">「抓数据→做报表→发邮件」→ 报表自动分发</div><div class="cd3r">✗ 只传不处理</div></div><div class="cd3 best"><div class="cd3t">智能体 闭环</div><div class="cd3d">「识别风险→检索方案→生成建议→推送执行→跟踪反馈」</div><div class="cd3r">✓ 全流程闭环</div></div></div>
+
+</div>
+<div class="pgft"><span>安康邮政 · AI赋能实战培训</span><span>Day 1</span></div>
+</section><section class="slide content-slide" id="s31">
+<div class="top-line"></div>
+<div class="cbody"><div class="ctitle">离县区最近的场景：任务督办智能体</div>
+
+<div class="colbx"><div class="subhead">会议开了，任务布置了，但缺少跟踪——这是每个县区都面临的真实问题</div><div class="flowbx">从纪要提取任务 → 匹配责任部门 → 设置时间节点 → 到期智能提醒 → 自动汇总反馈 → 生成督办台账</div><div class="stats"><div class="stat"><div class="num">50%</div><div class="lbl">会议纪要及时整理率提升</div></div><div class="stat"><div class="num">80%</div><div class="lbl">任务到期提醒及时率提升</div></div><div class="stat"><div class="num">70%</div><div class="lbl">反馈汇总时间减少</div></div></div></div>
+<div class="callout">高频刚需、风险低、成效直观——最适合作为县区智能体落地第一站</div>
+
+</div>
+<div class="pgft"><span>安康邮政 · AI赋能实战培训</span><span>Day 1</span></div>
+</section><section class="slide content-slide" id="s32">
+<div class="top-line"></div>
+<div class="cbody"><div class="ctitle">智能体安全管控：六大护栏</div>
+
+<div class="cards6"><div class="cd6"><div class="cd6t">权限管控</div><div class="cd6l">边界护栏</div><div class="cd6d">人能看什么<br>智能体才能查什么</div></div><div class="cd6"><div class="cd6t">数据脱敏</div><div class="cd6l">内容护栏</div><div class="cd6d">客户隐私核心数据<br>自动脱敏</div></div><div class="cd6"><div class="cd6t">来源追溯</div><div class="cd6l">可信护栏</div><div class="cd6d">输出答案须附带<br>信息来源</div></div><div class="cd6"><div class="cd6t">审计留痕</div><div class="cd6l">记录护栏</div><div class="cd6d">全链路记录<br>每一步操作</div></div><div class="cd6"><div class="cd6t">人工确认</div><div class="cd6l">风控护栏</div><div class="cd6d">关键动作强制<br>人工介入</div></div><div class="cd6"><div class="cd6t">安全红线</div><div class="cd6l">底线护栏</div><div class="cd6d">正式材料必须<br>经人工复核</div></div></div>
+
+</div>
+<div class="pgft"><span>安康邮政 · AI赋能实战培训</span><span>Day 1</span></div>
+</section><section class="slide mod-hdr" id="s33">
+
+<div class="mstamp"><svg width="70" height="70" viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" fill="none" stroke="#b8533b" stroke-width="1.5" opacity="0.3"/><circle cx="50" cy="50" r="41" fill="none" stroke="#b8533b" stroke-width="0.8" stroke-dasharray="3 4" opacity="0.2"/><text x="50" y="48" text-anchor="middle" fill="#b8533b" font-size="18" font-weight="700" opacity="0.5">—</text><text x="50" y="64" text-anchor="middle" fill="#b8533b" font-size="9" letter-spacing="2" opacity="0.35">安 康 邮 政</text></svg></div>
+<div class="mnum">Morning Review</div>
+<div class="mtitle">上午内容回顾</div>
+<div class="msub">五大模块 · 理论认知全覆盖</div>
+<div class="cards5"><div class="cd5"><div class="cd5n">01</div><div class="cd5t">AI认知破冰</div><div class="cd5d">能力边界<br>工具定位<br>合规红线</div></div><div class="cd5"><div class="cd5n">02</div><div class="cd5t">指挥AI的艺术</div><div class="cd5d">提示词五要素<br>正反案例<br>互动练习</div></div><div class="cd5"><div class="cd5n">03</div><div class="cd5t">公文与汇报</div><div class="cd5d">六步提效法<br>经营分析五步法<br>标准化话术</div></div><div class="cd5"><div class="cd5n">04</div><div class="cd5t">网点宣传赋能</div><div class="cd5d">豆包写文案<br>即梦做设计<br>低成本方法论</div></div><div class="cd5"><div class="cd5n">05</div><div class="cd5t">智能体认知</div><div class="cd5d">三种模式对比<br>两大落地场景<br>安全六大护栏</div></div></div>
+
+<div class="pgft mod-ft"><span>安康邮政 · AI赋能实战培训</span></div>
+</section><section class="slide content-slide" id="s34">
+<div class="top-line"></div>
+<div class="cbody"><div class="ctitle">午餐休息</div>
+
+<div class="ill" style="margin:40px 0"><svg width="400" height="140" viewBox="0 0 300 100"><path d="M0 90 L60 40 L120 75 L180 30 L240 65 L300 45 L300 100 L0 100Z" fill="#1a3c1a" opacity="0.05"/><path d="M0 100 L80 55 L150 80 L220 50 L300 70 L300 100 L0 100Z" fill="#1a3c1a" opacity="0.03"/><circle cx="260" cy="20" r="12" fill="#b8533b" opacity="0.06"/></svg></div>
+<div class="inkbx"><div class="inktl">午餐休息后，下午开始动手实操</div><div class="inksub">把知识变成能力</div></div>
+
+</div>
+<div class="pgft"><span>安康邮政 · AI赋能实战培训</span><span>Day 1</span></div>
+</section><section class="slide mod-hdr" id="s35">
+
+<div class="mstamp"><svg width="70" height="70" viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" fill="none" stroke="#b8533b" stroke-width="1.5" opacity="0.3"/><circle cx="50" cy="50" r="41" fill="none" stroke="#b8533b" stroke-width="0.8" stroke-dasharray="3 4" opacity="0.2"/><text x="50" y="48" text-anchor="middle" fill="#b8533b" font-size="18" font-weight="700" opacity="0.5">6</text><text x="50" y="64" text-anchor="middle" fill="#b8533b" font-size="9" letter-spacing="2" opacity="0.35">安 康 邮 政</text></svg></div>
+<div class="mnum">Module 06</div>
+<div class="mtitle">工具准备</div>
+<div class="msub">注册登录，熟悉界面，准备实操环境</div>
+
+<div class="pgft mod-ft"><span>安康邮政 · AI赋能实战培训</span></div>
+</section><section class="slide content-slide" id="s36">
+<div class="top-line"></div>
+<div class="cbody"><div class="ctitle">豆包 / 即梦 注册与准备</div>
+
+<div class="steprow"><div class="stp"><div class="dot">01</div><div class="stpt">下载应用</div><div class="stpd">应用商店搜索<br>豆包/即梦</div></div><span class="arrw">→</span><div class="stp"><div class="dot">02</div><div class="stpt">注册登录</div><div class="stpd">手机号或抖音<br>一键注册</div></div><span class="arrw">→</span><div class="stp"><div class="dot">03</div><div class="stpt">熟悉界面</div><div class="stpd">了解布局<br>核心功能</div></div><span class="arrw">→</span><div class="stp"><div class="dot">04</div><div class="stpt">准备就绪</div><div class="stpd">确认网络<br>开始实操</div></div></div>
+<div class="callout">现在请拿出手机，跟着步骤完成——需要帮助请举手示意！</div>
+
+</div>
+<div class="pgft"><span>安康邮政 · AI赋能实战培训</span><span>Day 1</span></div>
+</section><section class="slide content-slide" id="s37">
+<div class="top-line"></div>
+<div class="cbody"><div class="ctitle">提示词模板卡</div>
+
+<div class="cards"><div class="cd"><div class="cdl">01 公文撰写</div><div class="cdt"></div><div class="cdb">「作为政企公文写作助手，根据以下素材生成工作简报。语言正式规范，按总体情况-主要问题-下一步措施输出。」</div></div><div class="cd slate"><div class="cdl">02 经营分析</div><div class="cdt"></div><div class="cdb">「作为经营分析助手，对以下脱敏数据进行分析。概括总体情况，找出主要异常，分析可能原因，提出改进建议。」</div></div><div class="cd rust"><div class="cdl">03 宣传文案</div><div class="cdt"></div><div class="cdb">「作为网点宣传文案助手，针对助农产品推广撰写宣传标题、海报文案、朋友圈推文和客户转发短文案。语言接地气。」</div></div><div class="cd ink"><div class="cdl">04 客户邀约</div><div class="cdt"></div><div class="cdb">「为XX活动撰写客户邀约文案，包含活动时间、地点、亮点，语言亲切自然，包含明确行动指引。」</div></div><div class="cd slate"><div class="cdl">05 任务督办</div><div class="cdt"></div><div class="cdb">「从以下会议纪要中提取任务项，匹配责任部门与截止时间，生成督办清单与提醒通知。」</div></div></div>
+<div class="callout">课上直接复制使用，课后打印出来贴在工位上</div>
+
+</div>
+<div class="pgft"><span>安康邮政 · AI赋能实战培训</span><span>Day 1</span></div>
+</section><section class="slide mod-hdr" id="s38">
+
+<div class="mstamp"><svg width="70" height="70" viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" fill="none" stroke="#b8533b" stroke-width="1.5" opacity="0.3"/><circle cx="50" cy="50" r="41" fill="none" stroke="#b8533b" stroke-width="0.8" stroke-dasharray="3 4" opacity="0.2"/><text x="50" y="48" text-anchor="middle" fill="#b8533b" font-size="18" font-weight="700" opacity="0.5">7</text><text x="50" y="64" text-anchor="middle" fill="#b8533b" font-size="9" letter-spacing="2" opacity="0.35">安 康 邮 政</text></svg></div>
+<div class="mnum">Module 07</div>
+<div class="mtitle">实操任务一：公文与汇报实战</div>
+<div class="msub">分组完成一份工作简报初稿，体验AI辅助办公全流程</div>
+
+<div class="pgft mod-ft"><span>安康邮政 · AI赋能实战培训</span></div>
+</section><section class="slide content-slide" id="s39">
+<div class="top-line"></div>
+<div class="cbody"><div class="ctitle">任务说明</div>
+
+<div class="colbx"><div class="subhead">为安康邮政XX县区分公司完成一份季度工作简报初稿</div><div style="font-size:14px;color:#4a6074;line-height:2.4">素材：脱敏网点反馈 + 经营数据 + 会议纪要<br>步骤：豆包整理素材（5分钟）→ 生成简报初稿（8分钟）→ 优化定稿（5分钟）→ 小组互评（5分钟）<br>产出：结构化简报含总体情况 + 工作亮点 + 存在问题 + 改进建议<br>时长：25分钟 | 分组：按县区，每组4-6人</div></div>
+
+</div>
+<div class="pgft"><span>安康邮政 · AI赋能实战培训</span><span>Day 1</span></div>
+</section><section class="slide content-slide" id="s40">
+<div class="top-line"></div>
+<div class="cbody"><div class="ctitle">实操素材（已脱敏）</div>
+
+<div class="grid2"><div class="gitem ink"><div class="glbl">网点反馈</div><div class="gcnt">「最近排队时间太长，新员工业务不熟。上周有客户投诉快递没及时送达。助农做得还行，富硒茶宣传效果不错。」</div></div><div class="gitem slate"><div class="glbl">经营数据</div><div class="gcnt">一季度：储蓄余额增长8.2%，新增客户420户；快递量增长12%，投诉率上升2.3%；助农产品销售环比增长15%。</div></div><div class="gitem ink"><div class="glbl">会议纪要</div><div class="gcnt">「二季度重点：①加强新员工培训 ②推进助农产品推广 ③优化服务流程降低投诉 ④配合市公司夏季安全生产检查。」</div></div><div class="gitem slate"><div class="glbl">投诉摘要</div><div class="gcnt">一季度共37件投诉：服务态度类12件、办理时效类15件、快递延误类8件、其他2件。</div></div></div>
+<div class="callout slate">请将以上素材输入豆包，开始整理——记得检查信息已脱敏！</div>
+
+</div>
+<div class="pgft"><span>安康邮政 · AI赋能实战培训</span><span>Day 1</span></div>
+</section><section class="slide content-slide" id="s41">
+<div class="top-line"></div>
+<div class="cbody"><div class="ctitle">操作指引</div>
+
+<div class="cards3"><div class="cd3"><div class="cd3q">01</div><div class="cd3t">豆包整理素材</div><div class="cd3d">将素材粘贴到豆包，要求按「经营发展、网点服务、客户投诉、存在问题」分类，只提取已有信息</div></div><div class="cd3"><div class="cd3q">02</div><div class="cd3t">生成简报初稿</div><div class="cd3d">基于结构化素材清单，生成规范的季度工作简报。语言正式简洁，结构完整</div></div><div class="cd3"><div class="cd3q">03</div><div class="cd3t">优化定稿互评</div><div class="cd3d">通读核验事实，调整不符合实际的表述，补充AI遗漏的业务细节，确定最终版本</div></div></div>
+<div class="callout rust">记住：AI只做初稿，最终质量由人把关！</div>
+
+</div>
+<div class="pgft"><span>安康邮政 · AI赋能实战培训</span><span>Day 1</span></div>
+</section><section class="slide mod-hdr" id="s42">
+
+<div class="mstamp"><svg width="70" height="70" viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" fill="none" stroke="#b8533b" stroke-width="1.5" opacity="0.3"/><circle cx="50" cy="50" r="41" fill="none" stroke="#b8533b" stroke-width="0.8" stroke-dasharray="3 4" opacity="0.2"/><text x="50" y="48" text-anchor="middle" fill="#b8533b" font-size="18" font-weight="700" opacity="0.5">8</text><text x="50" y="64" text-anchor="middle" fill="#b8533b" font-size="9" letter-spacing="2" opacity="0.35">安 康 邮 政</text></svg></div>
+<div class="mnum">Module 08</div>
+<div class="mtitle">实操任务二：宣传物料包制作</div>
+<div class="msub">用豆包+即梦，产出一整套网点宣传物料</div>
+
+<div class="pgft mod-ft"><span>安康邮政 · AI赋能实战培训</span></div>
+</section><section class="slide content-slide" id="s43">
+<div class="top-line"></div>
+<div class="cbody"><div class="ctitle">任务说明</div>
+
+<div class="colbx rust"><div class="subhead" style="color:#b8533b">为所在县区网点制作一套宣传物料包</div><div style="font-size:14px;color:#4a6074;line-height:2.4">产出：① 宣传海报（即梦） ② 客户邀约文案（豆包） ③ 朋友圈文案（豆包）<br>流程：明确目标（3分钟）→ 写文案（8分钟）→ 做海报（8分钟）→ 互评（5分钟）<br>选题：A.助农推广 B.端午社区 C.储蓄推广 D.寄递优惠<br>时长：25分钟</div></div>
+
+</div>
+<div class="pgft"><span>安康邮政 · AI赋能实战培训</span><span>Day 1</span></div>
+</section><section class="slide content-slide" id="s44">
+<div class="top-line"></div>
+<div class="cbody"><div class="ctitle">第一步：明确三个核心问题</div>
+
+<div class="cards3"><div class="cd3"><div class="cd3n">1</div><div class="cd3t">推什么</div><div class="cd3d">具体产品/服务/活动</div></div><div class="cd3"><div class="cd3n">2</div><div class="cd3t">给谁看</div><div class="cd3d">目标客群特征</div></div><div class="cd3"><div class="cd3n">3</div><div class="cd3t">要什么动作</div><div class="cd3d">到店 / 参与 / 转发</div></div></div>
+
+</div>
+<div class="pgft"><span>安康邮政 · AI赋能实战培训</span><span>Day 1</span></div>
+</section><section class="slide content-slide" id="s45">
+<div class="top-line"></div>
+<div class="cbody"><div class="ctitle">第二、三步：写文案 + 做海报</div>
+
+<div class="cols2"><div class="colbx"><h4>豆包写文案 · 8分钟</h4><div class="codeblock"><div class="codeln">「你是一名网点宣传文案助手。为【网点】撰写【主题】宣传文案。目标客户【客群】，语言【风格】。输出：①标题 ②海报文案 ③朋友圈 ④转发短文案。」</div></div><div style="font-size:12px;color:#8a9eae">不满意可追加指令微调</div></div><div class="colbx rust"><h4>即梦做海报 · 8分钟</h4><div class="codeblock"><div class="codeln">打开即梦 → AI生图 → 文生图<br>输入画面描述（文案+视觉风格）<br>选择16:9比例<br>生成2-3版选最佳</div></div><div style="font-size:12px;color:#8a9eae">核心：信息一眼看明白</div></div></div>
+
+</div>
+<div class="pgft"><span>安康邮政 · AI赋能实战培训</span><span>Day 1</span></div>
+</section><section class="slide mod-hdr" id="s46">
+
+<div class="mstamp"><svg width="70" height="70" viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" fill="none" stroke="#b8533b" stroke-width="1.5" opacity="0.3"/><circle cx="50" cy="50" r="41" fill="none" stroke="#b8533b" stroke-width="0.8" stroke-dasharray="3 4" opacity="0.2"/><text x="50" y="48" text-anchor="middle" fill="#b8533b" font-size="18" font-weight="700" opacity="0.5">9</text><text x="50" y="64" text-anchor="middle" fill="#b8533b" font-size="9" letter-spacing="2" opacity="0.35">安 康 邮 政</text></svg></div>
+<div class="mnum">Module 09</div>
+<div class="mtitle">总结与行动</div>
+<div class="msub">课程回顾 + 课后30天行动卡 + 持续支持</div>
+
+<div class="pgft mod-ft"><span>安康邮政 · AI赋能实战培训</span></div>
+</section><section class="slide content-slide" id="s47">
+<div class="top-line"></div>
+<div class="cbody"><div class="ctitle">课程核心要点回顾</div>
+
+<div class="cards"><div class="cd"><div class="cdl">KEY 1</div><div class="cdt">效率提升</div><div class="cdb">六步提效法让办公效率提升10倍。脱敏→整理→分析→汇报→润色→复核，形成标准化作业流程。</div></div><div class="cd slate"><div class="cdl">KEY 2</div><div class="cdt">精准表达</div><div class="cdb">五要素提示词法让AI听懂你的需求。角色+任务+材料+标准+边界，一次给出可用结果。</div></div><div class="cd rust"><div class="cdl">KEY 3</div><div class="cdt">视觉赋能</div><div class="cdb">豆包写文案 + 即梦做设计，一个人就能快速搞定一整套网点宣传物料。</div></div><div class="cd ink"><div class="cdl">KEY 4</div><div class="cdt">智能进化</div><div class="cdb">理解智能体的价值，为数字化管理铺路。任务督办和物料统一是县区最贴近的落地场景。</div></div></div>
+
+</div>
+<div class="pgft"><span>安康邮政 · AI赋能实战培训</span><span>Day 1</span></div>
+</section><section class="slide content-slide" id="s48">
+<div class="top-line"></div>
+<div class="cbody"><div class="ctitle">课后30天行动卡</div>
+
+<div class="actbx"><div class="acthd"><div class="ill"><svg width="80" height="80" viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" fill="none" stroke="#b8533b" stroke-width="1.5" opacity="0.3"/><circle cx="50" cy="50" r="41" fill="none" stroke="#b8533b" stroke-width="0.8" stroke-dasharray="3 4" opacity="0.2"/><text x="50" y="48" text-anchor="middle" fill="#b8533b" font-size="18" font-weight="700" opacity="0.5">30</text><text x="50" y="64" text-anchor="middle" fill="#b8533b" font-size="9" letter-spacing="2" opacity="0.35">安 康 邮 政</text></svg></div><div><div class="acttl">我的课后30天行动卡</div><div style="font-size:14px;color:#8a9eae">培训不是终点，行动才是</div></div></div><div class="actln">1. 我回去要落地的第一个AI场景<span>  ________________________________</span></div><div class="actln">2. 第一步具体行动<span>  ________________________________</span></div><div class="actln">3. 预期完成时间<span>  ________________________________</span></div><div class="actln">4. 可能遇到的困难<span>  ________________________________</span></div><div class="actln">5. 需要什么支持<span>  ________________________________</span></div><div style="margin-top:16px;font-size:13px;color:#8a9eae">承诺人：__________ &nbsp; 日期：__________</div></div>
+<div class="callout rust">填写后拍照发到课程群，30天后我们一起复盘！</div>
+
+</div>
+<div class="pgft"><span>安康邮政 · AI赋能实战培训</span><span>Day 1</span></div>
+</section><section class="slide content-slide" id="s49">
+<div class="top-line"></div>
+<div class="cbody"><div class="ctitle">持续支持：你不是一个人在战斗</div>
+
+<div class="cards"><div class="cd"><div class="cdl"></div><div class="cdt">课程微信群</div><div class="cdb">课后答疑 · 经验分享 · 素材共享</div></div><div class="cd slate"><div class="cdl"></div><div class="cdt">电子资料包</div><div class="cdb">课件PDF · 提示词模板卡 · 操作演示录屏</div></div><div class="cd rust"><div class="cdl"></div><div class="cdt">30天打卡</div><div class="cdb">每周分享一次AI使用心得 · 互相监督进步</div></div><div class="cd ink"><div class="cdl"></div><div class="cdt">讲师答疑</div><div class="cdb">课后两周内群内答疑 · 典型问题集中回复</div></div></div>
+
+</div>
+<div class="pgft"><span>安康邮政 · AI赋能实战培训</span><span>Day 1</span></div>
+</section><section class="slide content-slide" id="s50">
+<div class="top-line"></div>
+<div class="cbody"><div class="ctitle">常见问题</div>
+
+<div class="colbx"><div class="qaitem"><div class="qa">AI工具需要付费吗？</div><div style="font-size:14px;color:#4a6074">豆包和即梦的基础功能均免费，足够日常使用。</div></div><div class="qaitem"><div class="qa">AI生成的内容可以直接用吗？</div><div style="font-size:14px;color:#4a6074">建议AI生成初稿后人工复核优化，特别是涉及数据和合规的内容。</div></div><div class="qaitem"><div class="qa">回去后忘了怎么用怎么办？</div><div style="font-size:14px;color:#4a6074">电子资料包里有操作指南和提示词模板，群里也可以随时问。</div></div><div class="qaitem"><div class="qa">能用在哪些具体场景？</div><div style="font-size:14px;color:#4a6074">公文撰写、经营分析、宣传物料、客户沟通、会议纪要整理、任务督办等。</div></div></div>
+
+</div>
+<div class="pgft"><span>安康邮政 · AI赋能实战培训</span><span>Day 1</span></div>
+</section><section class="slide cover-dark" id="s51">
+
+<div class="stamp-wrap"><svg width="120" height="120" viewBox="0 0 100 100"><circle cx="50" cy="50" r="47" fill="none" stroke="#b8533b" stroke-width="1.5" opacity="0.3"/><circle cx="50" cy="50" r="41" fill="none" stroke="#b8533b" stroke-width="0.8" stroke-dasharray="3 4" opacity="0.2"/><text x="50" y="48" text-anchor="middle" fill="#b8533b" font-size="18" font-weight="700" opacity="0.5">邮</text><text x="50" y="64" text-anchor="middle" fill="#b8533b" font-size="9" letter-spacing="2" opacity="0.35">安 康 邮 政</text></svg></div>
+<h1>感谢聆听</h1>
+<div class="subt">让AI成为每一位邮政人的超级助手</div>
+<div class="divider"></div>
+<div class="meta">交流研讨 · 共同进步<br>安康邮政AI赋能实战培训 · Day1</div>
+<div class="btm-bar"></div>
+
+<div class="pgft cover-ft"><span>安康邮政 · AI赋能实战培训</span></div>
+</section>
+</div>
+<script>
+var slides = document.querySelectorAll('.slide');
+var idx = 0;
+var total = slides.length;
+function show(n){
+  slides.forEach(function(s,i){ s.classList.toggle('active',i===n); });
+  document.getElementById('prog').style.width = ((n+1)/total*100)+'%';
+  document.getElementById('pgnum').textContent = (n+1)+' / '+total;
+}
+show(0);
+document.addEventListener('keydown',function(e){
+  if(e.key==='ArrowRight'||e.key==='ArrowDown'||e.key===' '){
+    e.preventDefault(); if(idx<total-1)show(++idx);
+  }else if(e.key==='ArrowLeft'||e.key==='ArrowUp'){
+    e.preventDefault(); if(idx>0)show(--idx);
+  }else if(e.key==='Home'){e.preventDefault();show(idx=0);}
+  else if(e.key==='End'){e.preventDefault();show(idx=total-1);}
+});
+var tx=0;
+document.addEventListener('touchstart',function(e){tx=e.changedTouches[0].screenX});
+document.addEventListener('touchend',function(e){
+  var dx=e.changedTouches[0].screenX-tx;
+  if(Math.abs(dx)>50){ if(dx<0&&idx<total-1)show(++idx); else if(dx>0&&idx>0)show(--idx); }
+});
+document.addEventListener('click',function(e){
+  if(e.clientX>window.innerWidth*.6&&idx<total-1)show(++idx);
+  else if(e.clientX<window.innerWidth*.4&&idx>0)show(--idx);
+});
+</script>
+</body>
+</html>

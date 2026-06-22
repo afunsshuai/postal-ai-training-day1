@@ -1,0 +1,22 @@
+# macOS
+.DS_Store
+assets/.DS_Store
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+
+# Reference PDFs (large binary files, not source)
+*.pdf
+
+# Generated output (can be rebuilt from scripts)
+*.pptx
+
+# IDE / Editor
+.vscode/
+.idea/
+
+# Claude temp files
+.claude/todos/

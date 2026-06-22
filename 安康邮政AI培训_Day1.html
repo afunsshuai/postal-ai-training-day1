@@ -6,288 +6,173 @@
 <title>安康邮政AI培训 · Day1</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Serif+SC:wght@500;600;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@500;600;700;900&display=swap" rel="stylesheet">
 <style>
 /* ================================================================== */
-/* PRODUX-INSPIRED DESIGN SYSTEM                                      */
+/* STYLE A — 政务稳重 · 安康邮政AI培训                                      */
 /* ================================================================== */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{background:#1a1a1a}
 
 :root{
-  --bg:#0a0a0a;--bg-alt:#111111;--bg-card:#151515;--bg-hover:#1a1a1a;
-  --text:#FFFFFF;--text-secondary:rgba(255,255,255,.55);--text-muted:rgba(255,255,255,.25);
-  --border:rgba(255,255,255,.06);--border-light:rgba(255,255,255,.1);
-  --accent:rgba(255,255,255,.9);--accent-dim:rgba(255,255,255,.4);
-  --ff:'Inter','Noto Sans SC',sans-serif;
-  --px:120px;--py:80px;
-  --transition:all .4s cubic-bezier(.22,1,.36,1);
+  --p:#1B5E3B;--p-dark:#144D30;--p-light:rgba(27,94,59,.07);--p-mid:rgba(27,94,59,.15);
+  --bg:#F5F2ED;--bg-alt:#EDE8E0;--bg-card:#FFFFFF;
+  --text:#1a1a1a;--text-secondary:rgba(0,0,0,.55);--text-muted:rgba(0,0,0,.3);
+  --border:rgba(0,0,0,.08);--accent:#C8963E;--accent-light:rgba(200,150,62,.15);
+  --ff-heading:'Noto Serif SC',serif;--ff-body:'Noto Sans SC',sans-serif;
+  --px:120px;--py:90px;
+  --transition:all .25s ease;
 }
 
-/* ===== STAGE ===== */
-.stage{width:100vw;height:100vh;overflow:hidden;background:var(--bg);position:relative}
+.stage{position:relative;width:100vw;height:100vh;overflow:hidden;background:#1a1a1a}
 .deck-wrap{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
 
-/* ===== SLIDE BASE ===== */
-.slide{
-  width:1920px;height:1080px;position:absolute;top:0;left:0;
+.slide{width:1920px;height:1080px;position:absolute;top:0;left:0;padding:80px var(--px) 80px var(--px);
   display:flex;flex-direction:column;overflow:hidden;
-  padding:var(--py) var(--px);
+  padding:80px var(--px);
   background:var(--bg);color:var(--text);
-  font-family:var(--ff);
-  transition:opacity .35s ease;
-}
+  font-family:var(--ff-body);transition:opacity .3s}
 .slide:not(.active){display:none!important}
 
-/* ===== PAGE NUMBERS ===== */
-.page-num{
-  position:absolute;bottom:40px;right:var(--px);
-  font-size:14px;font-weight:500;color:var(--text-muted);
-  letter-spacing:.08em;font-variant-numeric:tabular-nums;
-}
-.page-num::before{content:'['}
-.page-num::after{content:']'}
-
-/* ===== PAGE FOOTER ===== */
-.page-footer{
-  position:absolute;bottom:40px;left:var(--px);
-  font-size:12px;color:var(--text-muted);letter-spacing:.06em;
-  text-transform:uppercase;
-}
-
-/* ===== COVER SLIDE ===== */
+/* 封面板式 */
 .cover{justify-content:center;align-items:flex-start}
-.cover .org-tag{
-  display:inline-block;padding:6px 16px;border:1px solid var(--border-light);
-  color:var(--text-secondary);font-size:13px;font-weight:500;
-  letter-spacing:.06em;text-transform:uppercase;margin-bottom:48px;
-}
-.cover h1{
-  font-family:var(--ff);font-size:112px;font-weight:900;line-height:1.05;
-  letter-spacing:-.02em;color:var(--text);margin-bottom:32px;max-width:920px;
-}
-.cover h1 em{font-style:normal;color:var(--accent-dim)}
-.cover .subtitle{
-  font-size:22px;color:var(--text-secondary);line-height:1.6;margin-bottom:48px;
-  max-width:600px;font-weight:300;letter-spacing:.01em;
-}
-.cover .meta-row{display:flex;gap:40px;font-size:14px;color:var(--text-muted)}
-.cover .meta-row span::before{
-  content:'';display:inline-block;width:4px;height:4px;border-radius:50%;
-  background:var(--accent-dim);margin-right:10px;vertical-align:middle;
-}
+.cover .org-tag{display:inline-block;padding:8px 24px;background:var(--p-mid);color:var(--p);border-radius:24px;font-size:18px;font-weight:500;margin-bottom:40px;letter-spacing:.04em}
+.cover h1{font-family:var(--ff-heading);font-size:120px;font-weight:900;line-height:1.14;letter-spacing:-.01em;color:var(--text);margin-bottom:28px;max-width:920px}
+.cover h1 em{font-style:normal;color:var(--p)}
+.cover .subtitle{font-size:34px;color:var(--text-secondary);line-height:1.5;margin-bottom:44px;max-width:680px;font-weight:300}
+.cover .meta-row{display:flex;gap:44px;font-size:20px;color:var(--text-muted)}
+.cover .meta-row span::before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-right:10px;vertical-align:middle}
 
-/* ===== DIVIDER SLIDE ===== */
-.divider{justify-content:center;align-items:flex-start}
-.divider .mod-num{
-  font-size:13px;font-weight:600;color:var(--accent-dim);
-  letter-spacing:.12em;text-transform:uppercase;margin-bottom:24px;
-}
-.divider .mod-num::before{content:'[ '}
-.divider .mod-num::after{content:' ]'}
-.divider h2{
-  font-family:var(--ff);font-size:96px;font-weight:900;line-height:1.05;
-  letter-spacing:-.02em;color:var(--text);margin-bottom:24px;
-}
-.divider .mod-desc{
-  font-size:22px;color:var(--text-secondary);font-weight:300;
-  max-width:600px;line-height:1.6;letter-spacing:.01em;
-}
+/* 分隔页 */
+.divider{justify-content:center;align-items:flex-start;background:var(--p-dark)!important;color:#fff}
+.divider .mod-num{font-family:var(--ff-heading);font-size:32px;color:var(--accent);margin-bottom:18px;letter-spacing:.08em}
+.divider h2{font-family:var(--ff-heading);font-size:100px;font-weight:900;color:#fff;margin-bottom:20px;line-height:1.15}
+.divider .mod-desc{font-size:30px;color:rgba(255,255,255,.55);font-weight:300;max-width:680px;line-height:1.6}
+.divider .page-num{color:rgba(255,255,255,.12)}
+.divider .page-footer{color:rgba(255,255,255,.25)}
 
-/* ===== CONTENT SLIDE ===== */
-.content h2{
-  font-family:var(--ff);font-size:72px;font-weight:800;line-height:1.08;
-  letter-spacing:-.015em;color:var(--text);margin-bottom:16px;max-width:1100px;
-}
-.content .h2-sub{
-  font-size:20px;color:var(--text-secondary);font-weight:300;
-  margin-bottom:48px;line-height:1.5;letter-spacing:.01em;
-}
-.content .section-tag{
-  display:inline-block;padding:5px 14px;border:1px solid var(--border-light);
-  color:var(--text-secondary);font-size:12px;font-weight:500;
-  letter-spacing:.08em;text-transform:uppercase;margin-bottom:20px;
-}
+/* 内容页 */
+.content .section-tag{display:inline-block;padding:6px 20px;background:var(--p-mid);color:var(--p);border-radius:20px;font-size:16px;font-weight:500;margin-bottom:18px;letter-spacing:.04em}
+.content h2{font-family:var(--ff-heading);font-size:76px;font-weight:700;color:var(--text);margin-bottom:12px;line-height:1.2}
+.content .h2-sub{font-size:28px;color:var(--text-secondary);margin-bottom:44px;font-weight:300;line-height:1.5}
 
-/* ===== CARDS ===== */
-.card{
-  padding:40px 36px;border-radius:0;background:var(--bg-card);
-  border:1px solid var(--border);transition:var(--transition);
-}
-.card:hover{background:var(--bg-hover);border-color:var(--border-light)}
-.card .icon{font-size:32px;margin-bottom:20px;display:block;opacity:.6}
-.card h3{
-  font-family:var(--ff);font-size:26px;font-weight:700;color:var(--text);
-  margin-bottom:10px;letter-spacing:-.01em;
-}
-.card .card-tag{
-  font-size:11px;color:var(--accent-dim);font-weight:500;
-  letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px;
-}
-.card p{font-size:16px;color:var(--text-secondary);line-height:1.7;font-weight:300}
+/* 页脚 */
+.page-footer{display:flex;justify-content:space-between;align-items:center;font-size:18px;color:var(--text-secondary);letter-spacing:.02em;padding:20px 0 8px;margin-top:auto;width:100%}
+.page-num{font-size:72px;font-weight:900;color:var(--p-light);font-family:var(--ff-heading);line-height:1;align-self:flex-end;margin-top:auto;padding-bottom:8px}
 
-/* ===== GRIDS ===== */
-.cols-2{display:grid;grid-template-columns:1fr 1fr;gap:40px;flex:1;align-content:center}
-.cols-3{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;flex:1;align-content:center}
-.cols-4{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;flex:1;align-content:center}
+/* 左侧条 */
+.left-bar{position:absolute;top:0;left:0;width:6px;height:100%;background:linear-gradient(180deg,var(--p) 0%,var(--accent) 100%);pointer-events:none}
+.left-bar-white{position:absolute;top:0;left:0;width:6px;height:100%;background:linear-gradient(180deg,var(--accent) 0%,rgba(200,150,62,.3) 100%);pointer-events:none}
 
-/* ===== BIG NUMBERS (Produx-style numbered sections) ===== */
-.big-num{
-  font-family:var(--ff);font-size:120px;font-weight:900;
-  color:var(--border-light);line-height:1;letter-spacing:-.03em;
-  position:absolute;top:var(--py);left:var(--px);
-}
+/* 卡片 */
+.cols-3{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;flex:1;align-content:center}
+.cols-4{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;flex:1;align-content:center}
+.cols-2{display:grid;grid-template-columns:1fr 1fr;gap:48px;flex:1;align-content:center}
+.card{padding:36px 32px;border-radius:8px;background:var(--bg-card);border:1px solid var(--border);box-shadow:0 2px 8px rgba(0,0,0,.04);transition:var(--transition)}
+.card:hover{box-shadow:0 4px 16px rgba(0,0,0,.08);transform:translateY(-1px)}
+.card .icon{font-size:44px;margin-bottom:18px;display:block}
+.card .card-tag{font-size:14px;color:var(--p);font-weight:600;margin-bottom:14px;text-transform:uppercase;letter-spacing:.06em}
+.card h3{font-family:var(--ff-heading);font-size:34px;font-weight:700;color:var(--text);margin-bottom:10px}
+.card p{font-size:22px;color:var(--text-secondary);line-height:1.7;font-weight:300}
 
-/* ===== TIMELINE ===== */
-.timeline{flex:1;display:flex;flex-direction:column;justify-content:center;gap:0}
-.timeline-row{
-  display:flex;align-items:center;gap:24px;padding:18px 0;
-  border-bottom:1px solid var(--border);transition:var(--transition);
-}
-.timeline-row:hover{background:var(--bg-alt);padding-left:12px;margin-left:-12px}
-.timeline-row .time{
-  font-size:13px;font-weight:600;color:var(--accent-dim);
-  min-width:60px;letter-spacing:.06em;text-transform:uppercase;
-}
-.timeline-row .t-label{
-  font-size:18px;font-weight:600;color:var(--text);min-width:140px;
-}
-.timeline-row .t-desc{font-size:16px;color:var(--text-secondary);font-weight:300;flex:1}
+/* 时间轴 */
+.timeline{flex:1;display:flex;flex-direction:column;justify-content:center;gap:20px}
+.timeline-row{display:flex;align-items:baseline;gap:20px;padding:16px 0;border-bottom:1px solid var(--border)}
+.timeline-row .time{font-family:var(--ff-heading);font-size:28px;font-weight:700;color:var(--p);min-width:90px}
+.timeline-row .t-label{font-size:23px;font-weight:600;color:var(--text);min-width:160px}
+.timeline-row .t-desc{font-size:21px;color:var(--text-secondary);font-weight:300}
 
-/* ===== STEPS ===== */
-.steps{flex:1;display:flex;flex-direction:column;justify-content:center;gap:20px}
-.step{display:flex;gap:24px;align-items:flex-start}
-.step-num{
-  width:48px;height:48px;display:flex;align-items:center;justify-content:center;
-  font-size:16px;font-weight:700;color:var(--text);border:1px solid var(--border-light);
-  flex-shrink:0;font-family:var(--ff);letter-spacing:.04em;
-}
-.step h3{font-size:22px;font-weight:700;color:var(--text);margin-bottom:4px}
-.step p{font-size:16px;color:var(--text-secondary);line-height:1.6;font-weight:300}
+/* 步骤 */
+.steps{flex:1;display:flex;flex-direction:column;justify-content:center;gap:24px}
+.step{display:flex;gap:28px;align-items:flex-start}
+.step-num{width:56px;height:56px;border-radius:50%;background:var(--p);color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;flex-shrink:0;font-family:var(--ff-heading)}
+.step h3{font-size:28px;font-weight:700;color:var(--text);margin-bottom:5px}
+.step p{font-size:20px;color:var(--text-secondary);line-height:1.7;font-weight:300}
 
-/* ===== IDEA BANNER ===== */
-.idea-banner{
-  margin-top:28px;padding:20px 28px;background:var(--bg-alt);
-  border-left:2px solid var(--border-light);font-size:16px;
-  color:var(--text-secondary);line-height:1.6;font-weight:300;
-}
-.idea-banner strong{color:var(--text);font-weight:600}
+/* 提示条 */
+.idea-banner{margin-top:32px;padding:22px 32px;border-radius:8px;background:var(--bg-alt);border-left:4px solid var(--p);font-size:21px;color:var(--text-secondary);line-height:1.7}
+.idea-banner strong{color:var(--text)}
+.accent-banner{border-left-color:var(--accent);background:var(--accent-light)}
 
-/* ===== COMPARE ===== */
-.compare{display:grid;grid-template-columns:1fr 1fr;gap:32px;flex:1;align-content:center}
-.compare .card.bad{border-left:2px solid rgba(255,80,80,.4)}
-.compare .card.good{border-left:2px solid rgba(255,255,255,.3)}
+/* 对比 */
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:36px;flex:1;align-content:center}
+.compare .bad{border-left:4px solid #c0392b;background:#fdf2f2}
+.compare .good{border-left:4px solid var(--p);background:#f0f7f2}
 
-/* ===== 5-STEP ANALYSIS ===== */
-.analyze-5{flex:1;display:flex;gap:16px;align-items:stretch}
-.a-step{
-  flex:1;background:var(--bg-card);border:1px solid var(--border);
-  padding:32px 20px;text-align:center;display:flex;flex-direction:column;
-  align-items:center;transition:var(--transition);
-}
-.a-step:hover{background:var(--bg-hover);border-color:var(--border-light)}
-.a-step .a-num{
-  width:44px;height:44px;border:1px solid var(--border-light);
-  display:flex;align-items:center;justify-content:center;
-  font-size:16px;font-weight:700;color:var(--text);
-  margin-bottom:16px;font-family:var(--ff);
-}
-.a-step h4{font-size:20px;font-weight:700;color:var(--text);margin-bottom:8px}
-.a-step p{font-size:14px;color:var(--text-secondary);line-height:1.6;font-weight:300}
+/* 实操步骤 */
+.practice-steps{display:flex;gap:28px;flex:1;align-content:center;align-items:stretch}
+.practice-step{flex:1;padding:36px 28px;background:var(--bg-card);border-radius:8px;border:1px solid var(--border);text-align:center;display:flex;flex-direction:column;align-items:center}
+.practice-step .ps-num{width:64px;height:64px;border-radius:50%;background:var(--p);color:#fff;font-size:28px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-bottom:18px;font-family:var(--ff-heading)}
+.practice-step h3{font-size:25px;font-weight:700;color:var(--text);margin-bottom:8px}
+.practice-step p{font-size:18px;color:var(--text-secondary);line-height:1.65;font-weight:300}
+.practice-step .ps-time{font-size:14px;color:var(--accent);font-weight:600;margin-top:12px}
 
-/* ===== PRACTICE STEPS ===== */
-.practice-steps{display:flex;gap:24px;flex:1;align-content:center;align-items:stretch}
-.practice-step{
-  flex:1;padding:32px 24px;background:var(--bg-card);border:1px solid var(--border);
-  display:flex;flex-direction:column;align-items:center;text-align:center;
-  transition:var(--transition);
-}
-.practice-step:hover{background:var(--bg-hover)}
-.practice-step .ps-num{
-  width:56px;height:56px;border:1px solid var(--border-light);
-  display:flex;align-items:center;justify-content:center;
-  font-size:22px;font-weight:700;color:var(--text);margin-bottom:16px;
-  font-family:var(--ff);letter-spacing:.04em;
-}
-.practice-step h3{font-size:20px;font-weight:700;color:var(--text);margin-bottom:8px}
-.practice-step p{font-size:15px;color:var(--text-secondary);line-height:1.6;font-weight:300}
-.practice-step .ps-time{font-size:13px;color:var(--accent-dim);margin-top:12px;letter-spacing:.04em}
+/* 图示块 */
+.img-block{background:var(--bg-alt);border-radius:8px;border:1px solid var(--border);overflow:hidden;display:flex;align-items:center;justify-content:center;color:var(--text-muted);font-size:16px}
+.img-block img{width:100%;height:100%;object-fit:cover}
 
-/* ===== GUARDRAILS ===== */
+/* 五步分析 */
+.analyze-5{flex:1;display:flex;gap:20px;align-items:stretch;align-content:center}
+.a-step{flex:1;background:var(--bg-card);border-radius:8px;border:1px solid var(--border);padding:32px 22px;text-align:center;display:flex;flex-direction:column;align-items:center;border-top:3px solid var(--p);transition:var(--transition)}
+.a-step:hover{box-shadow:0 4px 12px rgba(0,0,0,.06);transform:translateY(-2px)}
+.a-step .a-num{width:52px;height:52px;border-radius:50%;background:var(--p);color:#fff;font-size:22px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-bottom:16px;font-family:var(--ff-heading)}
+.a-step h4{font-size:26px;font-weight:700;color:var(--text);margin-bottom:8px}
+.a-step p{font-size:18px;color:var(--text-secondary);line-height:1.7}
+
+/* 护栏 */
 .guardrails{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-content:center}
-.grail{
-  padding:32px 24px;background:var(--bg-card);border:1px solid var(--border);
-  text-align:center;transition:var(--transition);
-}
-.grail:hover{background:var(--bg-hover)}
-.grail .g-icon{font-size:32px;margin-bottom:14px;display:block;opacity:.6}
-.grail h4{font-size:18px;font-weight:700;color:var(--text);margin-bottom:8px}
-.grail p{font-size:14px;color:var(--text-secondary);line-height:1.6}
+.grail{padding:32px 24px;border-radius:8px;background:var(--bg-card);border:1px solid var(--border);text-align:center}
+.grail .g-icon{font-size:40px;margin-bottom:14px;display:block}
+.grail h4{font-size:23px;font-weight:700;color:var(--p);margin-bottom:8px}
+.grail p{font-size:18px;color:var(--text-secondary);line-height:1.6}
 
-/* ===== STAT GRID ===== */
+/* 统计数字 */
 .stat-grid{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-content:center}
-.stat-item{
-  text-align:center;padding:40px 24px;background:var(--bg-card);
-  border:1px solid var(--border);transition:var(--transition);
-}
-.stat-item:hover{background:var(--bg-hover)}
-.stat-item .stat-num{
-  font-family:var(--ff);font-size:72px;font-weight:900;color:var(--text);
-  line-height:1;letter-spacing:-.02em;
-}
-.stat-item .stat-label{font-size:15px;color:var(--text-secondary);margin-top:12px;font-weight:300}
+.stat-item{text-align:center;padding:40px 24px;background:var(--bg-card);border-radius:8px;border:1px solid var(--border)}
+.stat-item .stat-num{font-family:var(--ff-heading);font-size:80px;font-weight:900;color:var(--p);line-height:1}
+.stat-item .stat-label{font-size:20px;color:var(--text-secondary);margin-top:12px}
 
-/* ===== DATA BARS ===== */
-.data-bar-wrap{display:flex;flex-direction:column;gap:12px}
+/* 数据条 */
+.data-bar-wrap{display:flex;flex-direction:column;gap:14px}
 .data-bar-item{display:flex;align-items:center;gap:16px}
-.data-bar-item .db-label{width:100px;font-size:13px;color:var(--text-secondary);text-align:right;flex-shrink:0}
-.data-bar-item .db-track{flex:1;height:6px;background:var(--bg-card);overflow:hidden}
-.data-bar-item .db-fill{height:100%;background:var(--border-light);transition:width 1s ease}
-.data-bar-item .db-val{width:50px;font-size:13px;font-weight:600;color:var(--text);flex-shrink:0}
+.data-bar-item .db-label{width:100px;font-size:15px;color:var(--text-secondary);text-align:right;flex-shrink:0}
+.data-bar-item .db-track{flex:1;height:12px;background:var(--bg-alt);border-radius:6px;overflow:hidden}
+.data-bar-item .db-fill{height:100%;border-radius:6px}
+.data-bar-item .db-fill.green{background:var(--p)}
+.data-bar-item .db-fill.gold{background:var(--accent)}
+.data-bar-item .db-fill.red{background:#c0392b}
+.data-bar-item .db-val{width:50px;font-size:15px;font-weight:600;color:var(--text);flex-shrink:0}
 
-/* ===== BOTTOM MARQUEE ===== */
-.marquee{
-  position:absolute;bottom:90px;left:0;right:0;overflow:hidden;
-  white-space:nowrap;font-size:12px;color:var(--text-muted);
-  letter-spacing:.08em;text-transform:uppercase;pointer-events:none;
-}
-.marquee span{
-  display:inline-block;padding-right:60px;
-  animation:marquee 30s linear infinite;
-}
+/* 讲师便签 */
+.trainer-note{display:flex;gap:12px;align-items:flex-start;padding:18px 24px;background:linear-gradient(135deg,var(--accent-light),rgba(200,150,62,.05));border-radius:8px;border:1px dashed var(--accent);font-size:16px;color:var(--accent);margin-top:16px;line-height:1.6}
+.trainer-note .tn-icon{font-size:20px;flex-shrink:0}
+
+/* 跑马灯 */
+.marquee{position:absolute;bottom:85px;left:0;right:0;overflow:hidden;white-space:nowrap;font-size:13px;color:var(--text-muted);letter-spacing:.06em;pointer-events:none;opacity:.25}
+.marquee span{display:inline-block;padding-right:60px;animation:marquee 40s linear infinite}
 @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
-/* ===== TRAINER NOTE ===== */
-.trainer-note{
-  display:flex;gap:12px;align-items:flex-start;padding:16px 20px;
-  background:var(--bg-alt);border:1px solid var(--border);
-  font-size:14px;color:var(--text-secondary);margin-top:16px;
-  line-height:1.5;font-weight:300;
-}
-.trainer-note .tn-icon{font-size:18px;flex-shrink:0;opacity:.6}
+/* 背景图叠加层 */
+.slide-bg-overlay{position:absolute;inset:0;pointer-events:none;z-index:0}
+.slide>*:not(.slide-bg-overlay):not(.left-bar):not(.left-bar-white):not(.page-num):not(.page-footer):not(.marquee):not(.cover-rt){position:relative;z-index:1}
 
-/* ===== CONTROLS ===== */
-#controls{
-  position:fixed;bottom:0;left:0;right:0;z-index:1000;
-  display:flex;justify-content:center;align-items:center;gap:16px;
-  padding:14px 28px;background:rgba(0,0,0,.92);backdrop-filter:blur(20px);
-  border-top:1px solid rgba(255,255,255,.06);
-}
-#controls button{
-  width:40px;height:40px;border:1px solid rgba(255,255,255,.12);
-  background:transparent;color:rgba(255,255,255,.6);cursor:pointer;
-  font-size:16px;transition:var(--transition);font-family:var(--ff);
-}
-#controls button:hover{background:rgba(255,255,255,.08);color:#fff}
-#pageInfo{color:rgba(255,255,255,.5);font-size:13px;min-width:70px;text-align:center;font-variant-numeric:tabular-nums}
-#slideTitle{color:rgba(255,255,255,.2);font-size:12px;max-width:260px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:uppercase;letter-spacing:.06em}
+/* 控制栏 */
+#controls{position:fixed;bottom:0;left:0;right:0;z-index:1000;display:flex;justify-content:center;align-items:center;gap:14px;padding:14px 28px;background:rgba(0,0,0,.88);backdrop-filter:blur(16px);border-top:1px solid rgba(255,255,255,.06)}
+#controls button{width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);color:#fff;cursor:pointer;transition:all .2s}
+#controls button:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.35)}
+#pageInfo{color:rgba(255,255,255,.65);font-size:15px;min-width:70px;text-align:center;font-variant-numeric:tabular-nums}
+#slideTitle{color:rgba(255,255,255,.3);font-size:13px;max-width:260px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.num-list{padding-left:4px;line-height:2.2;font-size:18px;color:var(--text-secondary)}
 </style>
 </head>
 <body>
 <div class="stage" id="stage">
 <div class="deck-wrap" id="deckWrap">
-<!-- S1: 封面 -->
 <!-- ====== S1: 封面 ====== -->
-<div class="slide cover" data-slide="1" data-title="封面" 
+<div class="slide cover" data-slide="1" data-title="封面" style="background-image:url('assets/generated/tea_mountain_bg.png');background-size:cover;background-position:center">
+  <div class="left-bar"></div>
+  <div class="slide-bg-overlay" style="background:linear-gradient(180deg,rgba(245,242,237,.65) 0%,rgba(245,242,237,.55) 100%)"></div>
   <div class="org-tag">安康邮政 · AI赋能实战培训</div>
   <h1>AI赋能<br>邮政<em>基层工作</em></h1>
   <p class="subtitle">从工具认知到场景落地的一天实战课</p>
@@ -297,12 +182,13 @@
     <span>培训日期：__________</span>
   </div>
   <div class="page-num">01</div>
+<div class="page-footer"><span>安康邮政AI培训 · Day1</span><span>01</span></div>
+<div class="page-footer"><span>安康邮政AI培训 · Day1</span><span>02</span></div>
 </div>
 
-<!-- S2: 课程核心目标 -->
 <!-- ====== S2: 课程核心目标 ====== -->
-<div class="slide content" data-slide="2" data-title="核心目标" 
-  
+<div class="slide content" data-slide="2" data-title="核心目标" >
+  <div class="left-bar"></div>
   <div class="section-tag">课程定位</div>
   <h2>课程核心目标</h2>
   <p class="h2-sub">构建"合规、高效、智能"的现代化办公新范式</p>
@@ -312,219 +198,224 @@
     <div class="card"><span class="icon">🎯</span><p class="card-tag">能力赋能</p><h3>场景落地</h3><p>摒弃单纯的工具操作教学，聚焦实战落地。帮助学员掌握一套可复制、可复用的AI应用流程，将智能技术深度融入日常工作流，让AI能力可复制可传承。<br><strong >不止于工具，更是实战流程。</strong></p></div>
   </div>
   
+<div class="page-footer"><span>安康邮政AI培训 · Day1</span><span>03</span></div>
 </div>
 
-<!-- S3: 全天课程总览 -->
 <!-- ====== S3: 全天课程总览 ====== -->
-<div class="slide content" data-slide="3" data-title="课程总览" 
-  
-  <div class="section-tag">课程结构</div>
+<div class="slide content" data-slide="3" data-title="课程总览" >
+
+  <div class="left-bar"></div>  <div class="section-tag">课程结构</div>
   <h2>全天课程总览</h2>
   <p class="h2-sub">上午理论认知 + 下午动手实操，环环相扣</p>
   <div class="timeline">
-    <div class="t-row"><span class="t-time">☀️ 上午</span><span class="t-label">模块一</span><span class="t-desc">AI认知破冰 —— 建立正确的AI认知基线，了解工具能力边界与合规红线（45分钟）</span></div>
-          <div class="timeline-row"><span class="time"></span><span class="t-label">模块二</span><span class="t-desc">指挥AI的艺术 —— 掌握提示词五要素，让AI精准理解你的业务意图（40分钟）</span></div>
-    <div class="t-row"><span class="t-time"></span><span class="t-label">模块二</span><span class="t-desc">指挥AI的艺术 —— 掌握提示词五要素，让AI精准理解业务意图</span></div>
-    <div class="t-row"><span class="t-time"></span><span class="t-label">模块三</span><span class="t-desc">AI辅助公文与汇报 —— 六步提效法，从零散素材到管理成果</span></div>
-    <div class="t-row"><span class="t-time"></span><span class="t-label">模块四</span><span class="t-desc">AI赋能网点宣传 —— 豆包写文案 + 即梦做设计</span></div>
-    <div class="t-row"><span class="t-time"></span><span class="t-label">模块五</span><span class="t-desc">智能体认知 —— 从会聊天的AI到能协助推进工作的数字助手</span></div>
-    <div class="t-row"><span class="t-time">💻 下午</span><span class="t-label">实操一</span><span class="t-desc">公文与汇报实战 —— 分组完成一份工作简报初稿</span></div>
-    <div class="t-row"><span class="t-time"></span><span class="t-label">实操二</span><span class="t-desc">宣传物料包制作 —— 豆包+即梦，产出一整套网点宣传物料</span></div>
-  </div>
+    <div class="timeline-row"><span class="time">上午</span><span class="t-label">模块一</span><span class="t-desc">AI认知破冰 — 建立认知基线，了解工具边界与合规红线（45分钟）</span></div>
+    <div class="timeline-row"><span class="time"></span><span class="t-label">模块二</span><span class="t-desc">指挥AI的艺术 — 掌握提示词五要素，让AI精准理解业务意图（40分钟）</span></div>
+    <div class="timeline-row"><span class="time"></span><span class="t-label">模块三</span><span class="t-desc">AI辅助公文与汇报 — 六步提效法，从零散素材到管理成果（50分钟）</span></div>
+    <div class="timeline-row"><span class="time"></span><span class="t-label">模块四</span><span class="t-desc">AI赋能网点宣传 — 豆包写文案 + 即梦做设计（45分钟）</span></div>
+    <div class="timeline-row"><span class="time"></span><span class="t-label">模块五</span><span class="t-desc">智能体认知 — 从聊天AI到数字助手（30分钟）</span></div>
+    <div class="timeline-row"><span class="time">下午</span><span class="t-label">实操一</span><span class="t-desc">公文与汇报实战 — 分组完成工作简报初稿（25分钟）</span></div>
+    <div class="timeline-row"><span class="time"></span><span class="t-label">实操二</span><span class="t-desc">宣传物料包制作 — 豆包+即梦，产出一整套宣传物料（25分钟）</span></div>
   <div class="idea-banner"><strong>💡 核心设计理念：</strong>先建立认知框架，再通过动手实操将知识转化为能力</div>
   
 
-      <!-- S3 trainer note --><div ><span class="tn-icon">🎤</span>讲师开场：把全天流程快速过一遍，让学员心里有底。"上午我们搞懂AI能干嘛、怎么指挥它、怎么用它写公文做海报、智能体是什么。下午你们自己动手做一份简报和一套海报，今天学完明天就能用。"</div>
-    </div>
+      <!-- S3 trainer note --><div class="trainer-note"><span class="tn-icon">🎤</span>讲师开场：把全天流程快速过一遍，让学员心里有底。"上午我们搞懂AI能干嘛、怎么指挥它、怎么用它写公文做海报、智能体是什么。下午你们自己动手做一份简报和一套海报，今天学完明天就能用。"</div>
+<div class="page-footer"><span>安康邮政AI培训 · Day1</span><span>04</span></div>
+</div>
 
-<!-- S4: 课程面向对象 -->
 <!-- ====== S4: 课程面向对象 ====== -->
-<div class="slide content" data-slide="4" data-title="面向对象" 
-  
-  <div class="section-tag">培训对象</div>
+<div class="slide content" data-slide="4" data-title="面向对象" >
+
+  <div class="left-bar"></div>  <div class="section-tag">培训对象</div>
   <h2>课程面向对象</h2>
   <p class="h2-sub">覆盖邮政系统核心岗位，助力不同角色能力升级</p>
   <div class="cols-4">
-    <div class="card"><span class="icon">🏢</span><h3>管理层</h3><p>各级负责人<br>掌握AI应用方向<br>推动组织效能提升<br><span >覆盖从战略决策到执行落地的关键角色</span></p></div>
-    <div class="card"><span class="icon">📝</span><h3>办公室/行政</h3><p>行政办公人员<br>公文处理与汇报<br>材料撰写提效<br><span >公文、汇报、宣传物料</span></p></div>
-    <div class="card"><span class="icon">📊</span><h3>经营分析岗</h3><p>业务分析人员<br>数据洞察与决策<br>经营研判支撑<br><span >经营分析、市场研判</span></p></div>
+    <div class="card"><span class="icon">🏢</span><h3>管理层</h3><p>各级负责人<br>掌握AI应用方向<br>推动组织效能提升<br><span style="font-size:13px;color:var(--text-muted)">覆盖从战略决策到执行落地的关键角色</span></p></div>
+    <div class="card"><span class="icon">📝</span><h3>办公室/行政</h3><p>行政办公人员<br>公文处理与汇报<br>材料撰写提效<br><span style="font-size:13px;color:var(--text-muted)">公文、汇报、宣传物料</span></p></div>
+    <div class="card"><span class="icon">📊</span><h3>经营分析岗</h3><p>业务分析人员<br>数据洞察与决策<br>经营研判支撑<br><span style="font-size:13px;color:var(--text-muted)">经营分析、市场研判</span></p></div>
     <div class="card"><span class="icon">🏪</span><h3>一线网点</h3><p>网点员工<br>宣传物料制作<br>客户服务与沟通</p></div>
   </div>
   
+<div class="page-footer"><span>安康邮政AI培训 · Day1</span><span>04</span></div>
 </div>
 
-<!-- S5: 模块一分隔页 -->
 <!-- ====== S5: 模块一分隔页 ====== -->
-<div class="slide divider" data-slide="5" data-title="模块一" 
-  
+<div class="slide divider" data-slide="5" data-title="模块一" style="background-image:url('assets/generated/ai_network.png');background-size:cover;background-position:center">
+  <div class="slide-bg-overlay" style="background:linear-gradient(135deg,rgba(20,77,48,.8) 0%,rgba(13,58,32,.78) 100%)"></div>
   <div class="mod-num">模块一</div>
   <h2>AI认知破冰</h2>
   <p class="mod-desc">建立正确的AI认知基线，了解工具边界与合规红线</p>
   
   <div class="page-num">05</div>
 
-      <!-- S5 divider note --><div ><span class="tn-icon">🎤</span>模块一设计意图：先破后立——让学员放下对AI的"万能幻想"或"恐惧心理"，建立清醒、理性的认知基线。关键两页：AI能力边界（第7页）和四条红线（第10页）。</div>
-    </div>
+      <!-- S5 divider note --><div class="trainer-note"><span class="tn-icon">🎤</span>模块一设计意图：先破后立——让学员放下对AI的"万能幻想"或"恐惧心理"，建立清醒、理性的认知基线。关键两页：AI能力边界（第7页）和四条红线（第10页）。</div>
 
-<!-- S6: 开场互动 -->
+  <div class="marquee"><span>安康邮政 · AI赋能实战培训 &nbsp;&nbsp; Day 1 &nbsp;&nbsp; 安康邮政 · AI赋能实战培训 &nbsp;&nbsp; Day 1 &nbsp;&nbsp; 安康邮政 · AI赋能实战培训 &nbsp;&nbsp; Day 1 &nbsp;&nbsp;</span></div><div class="page-footer">
+  <div class="left-bar"></div><span>安康邮政AI培训 · Day1</span><span>06</span></div>
+</div>
+
 <!-- ====== S6: 开场互动 ====== -->
-<div class="slide content" data-slide="6" data-title="开场互动"
-  
-  <div class="section-tag">互动环节</div>
+<div class="slide content" data-slide="6" data-title="开场互动" >
+
+  <div class="left-bar"></div>  <div class="section-tag">互动环节</div>
   <h2>开场互动：你觉得AI能帮你做什么？</h2>
-  <div >
+  <div>
     <div>
       <div class="step"><div class="step-num">1</div><div><h3>你听说过哪些AI工具？</h3><p>是否亲自用过？使用体验如何？</p></div></div>
-      <div ><div class="step-num">2</div><div><h3>你最希望AI帮你解决什么痛点？</h3><p>工作中的哪些环节最耗时费力？</p></div></div>
-      <div ><div class="step-num">3</div><div><h3>你对AI有什么期待和担心？</h3><p>期待它能带来什么？担心哪些风险？</p></div></div>
+      <div><div class="step-num">2</div><div><h3>你最希望AI帮你解决什么痛点？</h3><p>工作中的哪些环节最耗时费力？</p></div></div>
+      <div><div class="step-num">3</div><div><h3>你对AI有什么期待和担心？</h3><p>期待它能带来什么？担心哪些风险？</p></div></div>
     </div>
-    <div >
-      <span >💬</span>
-      <h3 >小组讨论3分钟</h3>
+    <div>
+      <span>💬</span>
+      <h3>小组讨论3分钟</h3>
       <p>请与身边同事讨论，每组选一位代表分享</p>
     </div>
   </div>
-  <div class="page-footer"><span>06</span>
-<div class="trainer-note"><span class="tn-icon">🎤</span>讲师引导话术：先分享一个自己的AI翻车经历+"后来我是怎么纠正的"，让大家放松。重点不是答案多好，是让大家意识到"指令不清楚=结果不能用"。</div></div>
+  <div class="page-footer"><span>安康邮政AI培训 · Day1</span><span>06</span></div>
+<div class="trainer-note"><span class="tn-icon">🎤</span>
+  <div class="left-bar"></div>讲师引导话术：先分享一个自己的AI翻车经历+"后来我是怎么纠正的"，让大家放松。重点不是答案多好，是让大家意识到"指令不清楚=结果不能用"。</div>
 </div>
 
-<!-- S7: AI能力边界 -->
 <!-- ====== S7: AI能力边界 ====== -->
-<div class="slide content" data-slide="7" data-title="能力边界" 
-  
+<div class="slide content" data-slide="7" data-title="能力边界"  
+  <div class="slide-bg-overlay" style="background:linear-gradient(180deg,rgba(245,242,237,.75) 0%,rgba(245,242,237,.7) 100%)"></div>style="background-image:url('assets/generated/ai_office.png');background-size:cover;background-position:center">
   <h2>AI的能力边界：能做什么 vs 不能做什么</h2>
   <div class="compare">
     <div class="card good">
-      <h3 >✅ AI擅长的事</h3>
-      <ul >
-        <li>• 信息整理与分类汇总（如：把一堆网点反馈自动分好类）</li><li>• 文字内容快速生成与润色</li><li>• 基础数据分析与趋势识别</li><li>• 格式标准化与合规校验</li><li>• 多语言翻译与话术优化</li><li>• 图片生成与视觉设计辅助</li><li>• 知识快速检索与问答</li>
-      </ul>
+      <h3>✅ AI擅长的事</h3>
+      <div class="num-list">
+        <p style="line-height:2">• 信息整理与分类汇总（如：把一堆网点反馈自动分好类）</p><p style="line-height:2">• 文字内容快速生成与润色</p><p style="line-height:2">• 基础数据分析与趋势识别</p><p style="line-height:2">• 格式标准化与合规校验</p><p style="line-height:2">• 多语言翻译与话术优化</p><p style="line-height:2">• 图片生成与视觉设计辅助</p><p style="line-height:2">• 知识快速检索与问答</p>
+      </div>
     </div>
     <div class="card bad">
-      <h3 >❌ AI不擅长的事</h3>
-      <ul >
-        <li>• 代替人的业务判断与决策（AI不懂你网点老客户的脾气）</li><li>• 保证100%事实准确（需复核）</li><li>• 理解未表达的隐含需求</li><li>• 处理涉密和敏感信息</li><li>• 创造性地解决全新问题</li><li>• 承担工作责任与后果</li><li>• 替代人际沟通与情感连接</li>
-      </ul>
+      <h3>❌ AI不擅长的事</h3>
+      <div class="num-list">
+        <p style="line-height:2">• 代替人的业务判断与决策（AI不懂你网点老客户的脾气）</p><p style="line-height:2">• 保证100%事实准确（需复核）</p><p style="line-height:2">• 理解未表达的隐含需求</p><p style="line-height:2">• 处理涉密和敏感信息</p><p style="line-height:2">• 创造性地解决全新问题</p><p style="line-height:2">• 承担工作责任与后果</p><p style="line-height:2">• 替代人际沟通与情感连接</p>
+      </div>
     </div>
   </div>
   <div class="idea-banner accent-banner"><strong>🔑 核心理念：</strong>AI是提效工具，不是决策替代者——人是主导，AI是辅助</div>
   
+<div class="page-footer"><span>安康邮政AI培训 · Day1</span><span>08</span></div>
 </div>
 
-<!-- S8: 主流AI工具一览 -->
 <!-- ====== S8: 主流AI工具一览 ====== -->
-<div class="slide content" data-slide="8" data-title="AI工具一览" 
-  
-  <div class="section-tag">工具认知</div>
+<div class="slide content" data-slide="8" data-title="AI工具一览" >
+
+  <div class="left-bar"></div>  <div class="section-tag">工具认知</div>
   <h2>主流AI工具一览</h2>
   <p class="h2-sub">每个工具各有所长，分工明确</p>
-  <div >
-    <div ><span class="icon">🫘</span><h3>豆包</h3><p class="card-tag">办公提效首选入口</p><p>全功能AI助手，文字/图片/语音多模态处理</p></div>
-    <div ><span class="icon">🎨</span><h3>即梦AI</h3><p class="card-tag">宣传物料制作利器</p><p>视觉设计专家，海报/宣传图/风格化生成</p></div>
+  <div class="cols-4">
+    <div class="card"><span class="icon">🫘</span><h3>豆包</h3><p class="card-tag">办公提效首选入口</p><p>全功能AI助手，文字/图片/语音多模态处理</p></div>
+    <div><span class="icon">🎨</span><h3>即梦AI</h3><p class="card-tag">宣传物料制作利器</p><p>视觉设计专家，海报/宣传图/风格化生成</p></div>
   </div>
-  <div >
-    <div ><span class="icon">🧠</span><h3>DeepSeek</h3><p class="card-tag">专业文档深度分析</p><p>深度推理引擎，专业内容加工，逻辑校验与润色</p></div>
-    <div ><span class="icon">🤖</span><h3>扣子</h3><p class="card-tag">管理数字化流程落地</p><p>智能体搭建平台，知识库+工作流，流程自动化</p></div>
+  <div class="cols-4">
+    <div class="card"><span class="icon">🧠</span><h3>DeepSeek</h3><p class="card-tag">专业文档深度分析</p><p>深度推理引擎，专业内容加工，逻辑校验与润色</p></div>
+    <div><span class="icon">🤖</span><h3>扣子</h3><p class="card-tag">管理数字化流程落地</p><p>智能体搭建平台，知识库+工作流，流程自动化</p></div>
   </div>
-  <div ><strong>💡 今天重点：</strong>豆包 + 即梦（人人可用）→ 认知拓展：DeepSeek + 扣子</div>
+  <div>
+  <div class="left-bar"></div><strong>💡 今天重点：</strong>豆包 + 即梦（人人可用）→ 认知拓展：DeepSeek + 扣子</div>
   
+<div class="page-footer"><span>安康邮政AI培训 · Day1</span><span>09</span></div>
 </div>
 
-<!-- S9: 工具分工 -->
 <!-- ====== S9: 工具分工 ====== -->
-<div class="slide content" data-slide="9" data-title="工具分工"
-  
-  <div class="section-tag">工具定位</div>
+<div class="slide content" data-slide="9" data-title="工具分工" >
+
+  <div class="left-bar"></div>  <div class="section-tag">工具定位</div>
   <h2>工具分工：让专业的AI做专业的事</h2>
-  <div >
-    <div >
-      <span >📌</span>
-      <h3 >豆包</h3>
-      <p >信息整合与呈现<br>的加速器</p>
+  <div>
+    <div>
+      <span>📌</span>
+  <div class="left-bar"></div>
+      <h3>豆包</h3>
+      <p>信息整合与呈现<br>的加速器</p>
     </div>
-    <div >
-      <span >🧠</span>
-      <h3 >DeepSeek</h3>
-      <p >专业内容深度加工<br>的打磨器</p>
+    <div>
+      <span>🧠</span>
+      <h3>DeepSeek</h3>
+      <p>专业内容深度加工<br>的打磨器</p>
     </div>
   </div>
   
+<div class="page-footer"><span>安康邮政AI培训 · Day1</span><span>09</span></div>
 </div>
 
-<!-- S10: AI合规红线 -->
 <!-- ====== S10: AI合规红线 ====== -->
-<div class="slide content" data-slide="10" data-title="合规红线" 
-  
+<div class="slide content" data-slide="10" >
+  <div class="left-bar"></div> data-title="合规红线" >
   <div class="section-tag">安全合规</div>
   <h2>AI合规使用：不可逾越的四条红线</h2>
   <p class="h2-sub">安全合规是AI应用的生命线</p>
-  <div >
-    <div ><span >🔴</span><h3 >红线一</h3><p >严禁输入涉密信息<br>客户身份证号、银行卡号、网点交易明细<br><strong>坚持"涉密不上网"</strong></p></div>
-    <div ><span >🔴</span><h3 >红线二</h3><p >严禁输入客户隐私<br>姓名+手机+地址的组合也算<br><strong>客户信息一律删除后再输入</strong></p></div>
+  <div>
+    <div><span>🔴</span><h3>红线一</h3><p>严禁输入涉密信息<br>客户身份证号、银行卡号、网点交易明细<br><strong>坚持"涉密不上网"</strong></p></div>
+    <div><span>🔴</span><h3>红线二</h3><p>严禁输入客户隐私<br>姓名+手机+地址的组合也算<br><strong>客户信息一律删除后再输入</strong></p></div>
   </div>
-  <div >
-    <div ><span >🔴</span><h3 >红线三</h3><p >AI输出必须人工复核<br><strong>人是最终责任主体</strong></p></div>
-    <div ><span >🔴</span><h3 >红线四</h3><p >涉及赔付/重大投诉<br><strong>AI仅供参考，必须人工处理</strong></p></div>
+  <div>
+    <div><span>🔴</span><h3>红线三</h3><p>AI输出必须人工复核<br><strong>人是最终责任主体</strong></p></div>
+    <div><span>🔴</span><h3>红线四</h3><p>涉及赔付/重大投诉<br><strong>AI仅供参考，必须人工处理</strong></p></div>
   </div>
-  <div ><strong>⚠️ 课堂金句：</strong>AI输出质量不取决于你问得多长，而取决于你给没给清楚任务边界。</div>
-  <div ><strong>🔑 合规总原则：</strong>人能看什么，AI才能查什么；人不能做的事，AI也不能做。AI输出必须人工复核——人是最终责任主体。</div>
+  <div><strong>⚠️ 课堂金句：</strong>AI输出质量不取决于你问得多长，而取决于你给没给清楚任务边界。</div>
+  <div><strong>🔑 合规总原则：</strong>人能看什么，AI才能查什么；人不能做的事，AI也不能做。AI输出必须人工复核——人是最终责任主体。</div>
   
-</div>
 
-<!-- S11: 模块一小结 -->
-<!-- ====== S11: 模块一小结 ====== -->
-<div class="slide content" data-slide="11" data-title="模块一小结" 
-  
+  <div class="page-footer"><span>安康邮政AI培训 · Day1</span><span>10</span></div>
+<div class="page-num">10</div>
+</div>data-slide="11" data-title="模块一小结" >
   <div class="section-tag">模块一小结</div>
   <h2>AI认知破冰 · 核心回顾</h2>
   <div class="cols-4">
-    <div ><span class="icon">💡</span><h3>认知建立</h3><p>AI是强大的辅助工具，不是万能替代者</p></div>
-    <div ><span class="icon">🔧</span><h3>工具定位</h3><p>不同AI各有所长，选对工具事半功倍</p></div>
-    <div ><span class="icon">🛡️</span><h3>合规底线</h3><p>四条红线不可逾越，安全合规第一</p></div>
-    <div ><span class="icon">🚀</span><h3>心态准备</h3><p>拥抱AI，主动学习，做AI的主人</p></div>
+    <div><span class="icon">💡</span><h3>认知建立</h3><p>AI是强大的辅助工具，不是万能替代者</p></div>
+    <div><span class="icon">🔧</span><h3>工具定位</h3><p>不同AI各有所长，选对工具事半功倍</p></div>
+    <div><span class="icon">🛡️</span><h3>合规底线</h3><p>四条红线不可逾越，安全合规第一</p></div>
+    <div><span class="icon">🚀</span><h3>心态准备</h3><p>拥抱AI，主动学习，做AI的主人</p></div>
   </div>
-  <div ><strong>✅ 模块一核心收获：</strong>知道了AI能帮什么、不能帮什么；认识了四款主力工具的分工；记住了四条绝对红线。现在你对AI有了清醒的认知基线。</div>
+  <div><strong>✅ 模块一核心收获：</strong>知道了AI能帮什么、不能帮什么；认识了四款主力工具的分工；记住了四条绝对红线。现在你对AI有了清醒的认知基线。</div>
 
+<div class="page-footer"><span>安康邮政AI培训 · Day1</span><span>12</span></div>
 </div>
 
-<!-- S12: 模块二分隔页 -->
 <!-- ====== S12: 模块二分隔页 ====== -->
-<div class="slide divider" data-slide="12" data-title="模块二" 
-  
+<div class="slide divider" data-slide="12" data-title="模块二" style="background-image:url('assets/generated/data_analytics.png');background-size:cover;background-position:center">
+  <div class="slide-bg-overlay" style="background:linear-gradient(135deg,rgba(20,77,48,.8) 0%,rgba(13,58,32,.78) 100%)"></div>
   <div class="mod-num">模块二</div>
   <h2>指挥AI的艺术</h2>
   <p class="mod-desc">掌握提示词五要素，让AI精准理解你的业务意图</p>
   
   <div class="page-num">12</div>
 
-      <!-- S12 divider note --><div ><span class="tn-icon">🎤</span>模块二是整天的核心基础——五要素法贯穿后面所有场景。用"五指法"帮学员记忆：拇指=角色（最粗）、食指=任务（指方向）、中指=材料（最长）、无名指=标准（定调）、小指=边界（最短但最重要）。</div>
-    </div>
+      <!-- S12 divider note --><div class="trainer-note"><span class="tn-icon">🎤</span>模块二是整天的核心基础——五要素法贯穿后面所有场景。用"五指法"帮学员记忆：拇指=角色（最粗）、食指=任务（指方向）、中指=材料（最长）、无名指=标准（定调）、小指=边界（最短但最重要）。</div>
 
-<!-- S13: 为什么清晰指令至关重要 -->
+  <div class="marquee"><span>安康邮政 · AI赋能实战培训 &nbsp;&nbsp; Day 1 &nbsp;&nbsp; 安康邮政 · AI赋能实战培训 &nbsp;&nbsp; Day 1 &nbsp;&nbsp; 安康邮政 · AI赋能实战培训 &nbsp;&nbsp; Day 1 &nbsp;&nbsp;</span>
+  </div><div class="page-footer"><span>安康邮政AI培训 · Day1</span><span>13</span></div>
+</div>
+
 <!-- ====== S13: 为什么清晰指令至关重要 ====== -->
-<div class="slide content" data-slide="13" data-title="清晰指令"
-  
-  <h2>为什么清晰指令至关重要？</h2>
-  <div >
+<div class="slide content" data-slide="13" data-title="清晰指令" >
+
+  <div class="left-bar"></div>  <h2>为什么清晰指令至关重要？</h2>
+  <div>
     <div class="left-col">
-      <p >给AI下达指令，就像给新员工布置任务</p>
-      <p >说得越清楚，结果越靠谱。模糊的指令只会得到模糊的结果，反复修改浪费的时间，远超最初想清楚那几分钟。</p>
-      <div class="idea-banner"><strong>💡 核心认知：</strong>提示词不是"提问"，而是"部署任务"——你给的信息质量决定了AI的输出质量</div>
+      <p>给AI下达指令，就像给新员工布置任务</p>
+      <p>说得越清楚，结果越靠谱。模糊的指令只会得到模糊的结果，反复修改浪费的时间，远超最初想清楚那几分钟。</p>
+      <div class="idea-banner">
+  <div class="left-bar"></div><strong>💡 核心认知：</strong>提示词不是"提问"，而是"部署任务"——你给的信息质量决定了AI的输出质量</div>
     </div>
     <div class="right-col">
-      <div >
-        <span >🧠</span>
-        <span >清晰指令 → 精准产出</span>
-        <span >人的思考质量 → AI的输出质量</span>
+      <div>
+        <span>🧠</span>
+        <span>清晰指令 → 精准产出</span>
+        <span>人的思考质量 → AI的输出质量</span>
       </div>
     </div>
-  </div>
+  </div><div class="page-footer"><span>安康邮政AI培训 · Day1</span><span>13</span></div><div class="page-footer"><span>安康邮政AI培训 · Day1</span><span>14</span></div>
+
+
   
 </div>
 
-<div class="slide content" data-slide="14" data-title="五要素概览" 
-  
-  <div class="section-tag">模块二 · 核心框架</div>
+<div class="slide content" data-slide="14" data-title="五要素概览" >
+
+  <div class="left-bar"></div>  <div class="section-tag">模块二 · 核心框架</div>
   <h2>提示词五要素：给AI装上"任务导航"</h2>
   <p class="h2-sub">📌 口诀：角色定身份，任务定动作，材料定依据，标准定质量，边界定红线</p>
   <div class="analyze-5">
@@ -534,233 +425,243 @@
     <div class="a-step"><div class="a-num">4</div><h4>标准 Standard</h4><p><strong>设定质量要求</strong><br>"语言正式、结构清晰、适合领导汇报"<br>"通俗接地气、适合乡镇居民阅读"<br>标准决定输出的风格和深度</p></div>
     <div class="a-step"><div class="a-num">5</div><h4>边界 Boundary</h4><p><strong>划定执行红线</strong><br>"不编造虚假数据"<br>"不确定内容标注需核实"<br>"不超出材料本身作确定性判断"<br>不做什么比做什么更重要</p></div>
   </div>
-  <div ><strong>🧩 核心公式：</strong>角色 + 任务 + 材料 + 标准 + 边界 = 一次到位的高质量输出。五要素不是"越多越好"，而是越精准越好——每个要素给到位，AI就能一次理解你的意图。</div>
-  <div ><span class="tn-icon">🎤</span>讲师提示：用"五指法"帮学员记忆——拇指（角色最粗最重要）+ 食指（任务指方向）+ 中指（材料最长）+ 无名指（标准定调）+ 小指（边界最细但不可少）。现场找一个学员用五要素当场写一条提示词，让大家看到变化。</div>
-  
+  <div><strong>🧩 核心公式：</strong>角色 + 任务 + 材料 + 标准 + 边界 = 一次到位的高质量输出。五要素不是"越多越好"，而是越精准越好——每个要素给到位，AI就能一次理解你的意图。</div>
+  <div class="left-bar"></div>
+  <div class="trainer-note"><span class="tn-icon">🎤</span>讲师提示：用"五指法"帮学员记忆——拇指（角色最粗最重要）+ 食指（任务指方向）+ 中指（材料最长）+ 无名指（标准定调）+ 小指（边界最细但不可少）。现场找一个学员用五要素当场写一条提示词，让大家看到变化。</div>
+<div class="page-footer"><span>安康邮政AI培训 · Day1</span><span>15</span></div>
 </div>
 
-<!-- S15: 角色+任务详解 -->
 <!-- ====== S15: 角色+任务详解 ====== -->
-<div class="slide content" data-slide="15" data-title="角色任务详解"
-  
-  <h2>要素详解（一）：角色 + 任务</h2>
-  <div >
+<div class="slide content" data-slide="15" data-title="角色任务详解" >
+
+  <div class="left-bar"></div>  <h2>要素详解（一）：角色 + 任务</h2>
+  <div>
     <div>
-      <h3 >① 角色 Role</h3>
-      <div ><p >✅ 正确示范</p><p >"你是一名熟悉邮政网点营销宣传的文案助手"</p><p >"你是一名政企单位管理汇报助手"</p></div>
-      <div class="card bad"><p >❌ 错误示范</p><p >"你是一个专家"（太模糊）</p></div>
+      <h3>① 角色 Role</h3>
+      <div><p>✅ 正确示范</p><p>"你是一名熟悉邮政网点营销宣传的文案助手"</p><p>"你是一名政企单位管理汇报助手"</p></div>
+      <div class="card bad"><p>❌ 错误示范</p><p>"你是一个专家"（太模糊）</p>
+  </div>
     </div>
     <div>
-      <h3 >② 任务 Task</h3>
-      <div ><p >✅ 正确示范</p><p >"生成一份管理汇报框架"</p><p >"撰写助农产品宣传标题和海报文案"</p></div>
-      <div class="card bad"><p >❌ 错误示范</p><p >"帮我写个东西"（太模糊）</p></div>
+      <h3>② 任务 Task</h3>
+      <div><p>✅ 正确示范</p><p>"生成一份管理汇报框架"</p><p>"撰写助农产品宣传标题和海报文案"</p></div>
+      <div class="card bad"><p>❌ 错误示范</p><p>"帮我写个东西"（太模糊）</p></div>
     </div>
   </div>
-  <div ><strong>🎯 核心：</strong>身份越精准，输出越专业；任务越明确，结果越可用</div>
+  <div><strong>🎯 核心：</strong>身份越精准，输出越专业；任务越明确，结果越可用</div><div class="page-footer"><span>安康邮政AI培训 · Day1</span><span>16</span></div>
+
   
 </div>
 
-<!-- S16: 材料+标准+边界详解 -->
 <!-- ====== S16: 材料+标准+边界详解 ====== -->
-<div class="slide content" data-slide="16" data-title="材料标准边界详解" 
-  
-  <h2>要素详解（二）：材料 + 标准 + 边界</h2>
-  <div >
-    <div class="card"><span class="icon">📦</span><h3>③ 材料 Material</h3><p class="card-tag">提供执行依据</p><p >• "粘贴脱敏后的业务素材数据"<br>• "参考以下会议纪要..."<br>• "根据以下客服工单摘要..."</p></div>
-    <div class="card"><span class="icon">📏</span><h3>④ 标准 Standard</h3><p class="card-tag">设定质量要求</p><p >• "语言正式、结构清晰、适合领导汇报"<br>• "通俗接地气、适合乡镇居民阅读"<br>• "按四大模块输出，每块≥3点"</p></div>
-    <div class="card"><span class="icon">🚧</span><h3>⑤ 边界 Boundary</h3><p class="card-tag">划定执行红线</p><p >• "不编造虚假数据"<br>• "不确定内容标注需核实"<br>• "不超出材料本身作确定性判断"</p></div>
+<div class="slide content" data-slide="16" data-title="材料标准边界详解" >
+
+  <div class="left-bar"></div>  <h2>要素详解（二）：材料 + 标准 + 边界</h2>
+  <div>
+    <div class="card"><span class="icon">📦</span><h3>③ 材料 Material</h3><p class="card-tag">提供执行依据</p><p>• "粘贴脱敏后的业务素材数据"<br>• "参考以下会议纪要..."<br>• "根据以下客服工单摘要..."</p></div>
+    <div class="card"><span class="icon">📏</span><h3>④ 标准 Standard</h3><p class="card-tag">设定质量要求</p><p>• "语言正式、结构清晰、适合领导汇报"<br>• "通俗接地气、适合乡镇居民阅读"<br>• "按四大模块输出，每块≥3点"</p></div>
+    <div class="card">
+  <div class="left-bar"></div><span class="icon">🚧</span><h3>⑤ 边界 Boundary</h3><p class="card-tag">划定执行红线</p><p>• "不编造虚假数据"<br>• "不确定内容标注需核实"<br>• "不超出材料本身作确定性判断"</p></div>
   </div>
-  <div ><strong>🧩 五要素组合使用效果最佳：</strong>角色 + 任务 + 材料 + 标准 + 边界 —— 一次性获得可直接使用的结果</div>
+  <div><strong>🧩 五要素组合使用效果最佳：</strong>角色 + 任务 + 材料 + 标准 + 边界 —— 一次性获得可直接使用的结果</div>
   
+<div class="page-footer"><span>安康邮政AI培训 · Day1</span><span>18</span></div>
 </div>
 
-<!-- S17: 反面案例 -->
 <!-- ====== S17: 反面案例 ====== -->
-<div class="slide content" data-slide="17" data-title="反面案例"
-  
-  <h2>反面案例：模糊指令 vs 清晰指令</h2>
+<div class="slide content" data-slide="17" data-title="反面案例" >
+
+  <div class="left-bar"></div>  <h2>反面案例：模糊指令 vs 清晰指令</h2>
   <div class="compare">
     <div class="card bad">
-      <h3 >❌ 模糊指令</h3>
-      <p >"帮我做个汇报"</p>
-      <p >AI输出问题：<br>• 不知道是什么汇报<br>• 不知道给谁看<br>• 不知道用什么素材<br>• 不知道格式要求<br><strong>→ 结果：泛泛而谈，无法直接使用</strong></p>
+      <h3>❌ 模糊指令</h3>
+      <p>"帮我做个汇报"</p>
+      <p>AI输出问题：<br>• 不知道是什么汇报<br>• 不知道给谁看<br>• 不知道用什么素材<br>• 不知道格式要求<br><strong>→ 结果：泛泛而谈，无法直接使用</strong></p>
     </div>
     <div class="card good">
-      <h3 >✅ 清晰指令（五要素法）</h3>
-      <p >"请你作为<strong >政企单位管理汇报助手</strong>，根据以下<strong >脱敏材料</strong>，生成一份安康邮政<strong >管理工作汇报框架</strong>。<br><strong >要求：</strong>①语言正式、稳妥 ②结构清晰，适合领导汇报 ③不编造数据 ④不确定内容标注需核实 ⑤按'总体情况→主要问题→原因分析→下一步措施'输出"</p>
+  <div class="left-bar"></div>
+      <h3>✅ 清晰指令（五要素法）</h3>
+      <p>"请你作为<strong >政企单位管理汇报助手</strong>，根据以下<strong >脱敏材料</strong>，生成一份安康邮政<strong >管理工作汇报框架</strong>。<br><strong >要求：</strong>①语言正式、稳妥 ②结构清晰，适合领导汇报 ③不编造数据 ④不确定内容标注需核实 ⑤按'总体情况→主要问题→原因分析→下一步措施'输出"</p>
     </div>
   </div>
-  <div class="idea-banner accent-banner"><strong>⚡ 对比：</strong>清晰指令一次性获得可用结果，模糊指令反复修改浪费时间</div>
+  <div class="idea-banner accent-banner"><strong>⚡ 对比：</strong>清晰指令一次性获得可用结果，模糊指令反复修改浪费时间</div><div class="page-footer"><span>安康邮政AI培训 · Day1</span><span>18</span></div>
+
   
 </div>
 
-<!-- S18: 现场演示 -->
 <!-- ====== S18: 现场演示 ====== -->
-<div class="slide content" data-slide="18" data-title="现场演示"
-  
-  <div class="section-tag">实操演示</div>
+<div class="slide content" data-slide="18" data-title="现场演示" >
+
+  <div class="left-bar"></div>  <div class="section-tag">实操演示</div>
   <h2>现场演示：用豆包撰写活动通知</h2>
   <p class="h2-sub">看看清晰指令如何一次性产出高质量结果</p>
-  <div >
+  <div>
     <div class="left-col">
       <div class="step"><div class="step-num">1</div><div><h3>打开豆包APP</h3><p>手机或电脑端均可</p></div></div>
       <div class="step"><div class="step-num">2</div><div><h3>输入五要素提示词</h3><p>角色+任务+材料+标准+边界</p></div></div>
       <div class="step"><div class="step-num">3</div><div><h3>查看生成结果</h3><p>检查质量与可用性</p></div></div>
-      <div class="step"><div class="step-num">4</div><div><h3>微调优化</h3><p>追加指令，精准调整</p></div></div>
+      <div class="step"><div class="step-num">4</div><div><h3>微调优化</h3>
+  <div class="left-bar"></div><p>追加指令，精准调整</p></div></div>
     </div>
     <div class="right-col">
-      <div >
+      <div>
         <h4 >🎯 演示任务</h4>
-        <p >为安康邮政XX网点撰写助农惠民活动通知</p>
+        <p>为安康邮政XX网点撰写助农惠民活动通知</p>
         <h4 >预期产出</h4>
-        <p >① 活动主标题<br>② 海报短文案<br>③ 朋友圈宣传文<br>④ 客户转发短文案</p>
+        <p>① 活动主标题<br>② 海报短文案<br>③ 朋友圈宣传文<br>④ 客户转发短文案</p>
       </div>
     </div>
   </div>
-  <div ><strong>📱 请打开手机上的豆包APP，跟着一起操作！</strong></div>
+  <div><strong>📱 请打开手机上的豆包APP，跟着一起操作！</strong></div>
   
+<div class="page-footer"><span>安康邮政AI培训 · Day1</span><span>19</span></div>
 </div>
 
-<!-- S19: 互动练习 -->
 <!-- ====== S19: 互动练习 ====== -->
-<div class="slide content" data-slide="19" data-title="互动练习"
-  
-  <div class="section-tag">练习环节</div>
+<div class="slide content" data-slide="19" data-title="互动练习" >
+
+  <div class="left-bar"></div>  <div class="section-tag">练习环节</div>
   <h2>互动练习：请你来写提示词</h2>
   <p class="h2-sub">用五要素法完成一个真实场景练习</p>
-  <div >
-    <h3 >📝 练习场景</h3>
-    <p >你所在的安康邮政网点准备在端午节前做一场"包粽子·送安康"的社区活动，需要邀请周边居民参加，同时推广邮政储蓄和快递业务。</p>
+  <div>
+    <h3>📝 练习场景</h3>
+    <p>你所在的安康邮政网点准备在端午节前做一场"包粽子·送安康"的社区活动，需要邀请周边居民参加，同时推广邮政储蓄和快递业务。</p>
   </div>
-  <div >
-    <div class="card"><h4 >① 角色</h4><p >填写AI的身份定位...</p></div>
-    <div class="card"><h4 >② 任务</h4><p >填写具体要做什么...</p></div>
-    <div class="card"><h4 >③ 材料</h4><p >填写提供的素材...</p></div>
-    <div class="card"><h4 >④ 标准</h4><p >填写质量要求...</p></div>
+  <div>
+    <div class="card"><h4 >① 角色</h4><p>填写AI的身份定位...</p></div>
+    <div class="card"><h4 >② 任务</h4><p>填写具体要做什么...</p></div>
+    <div class="card"><h4 >③ 材料</h4><p>填写提供的素材...</p></div>
+    <div class="card"><h4 >④ 标准</h4><p>填写质量要求...</p></div>
   </div>
-  <div ><p >⑤ 边界：________________________________</p></div>
-  <div ><strong>⏱ 5分钟练习 → 小组互评 → 讲师点评最优提示词</strong></div>
+  <div><p>⑤ 边界：________________________________</p></div>
+  <div><strong>⏱ 5分钟练习 → 小组互评 → 讲师点评最优提示词</strong></div>
   
+<div class="page-footer"><span>安康邮政AI培训 · Day1</span><span>21</span></div>
 </div>
 
-<!-- S20: 模块三分隔页 -->
 <!-- ====== S20: 模块三分隔页 ====== -->
-<div class="slide divider" data-slide="20" data-title="模块三" 
-  
+<div class="slide divider" data-slide="20" data-title="模块三" style="background-image:url('assets/generated/data_analytics.png');background-size:cover;background-position:center">
+  <div class="slide-bg-overlay" style="background:linear-gradient(135deg,rgba(20,77,48,.8) 0%,rgba(13,58,32,.78) 100%)"></div>
   <div class="mod-num">模块三</div>
   <h2>AI辅助公文与汇报</h2>
-  <p class="mod-desc">从零散素材到管理成果的AI赋能六步法</p>
+  <p class="mod-desc">
+  <div class="left-bar"></div>从零散素材到管理成果的AI赋能六步法</p>
   
   <div class="page-num">20</div>
 
-      <!-- S20 divider note --><div ><span class="tn-icon">🎤</span>模块三是上午重点。六步法一定要让学员理解顺序不能乱：先脱敏再输入（安全第一），先豆包整理再DeepSeek润色（合理分工），最后人工复核（人是最终责任主体）。</div>
-    </div>
+      <!-- S20 divider note --><div class="trainer-note"><span class="tn-icon">🎤</span>模块三是上午重点。六步法一定要让学员理解顺序不能乱：先脱敏再输入（安全第一），先豆包整理再DeepSeek润色（合理分工），最后人工复核（人是最终责任主体）。</div>
 
-<!-- S21: 六步提效法 -->
+  <div class="marquee"><span>安康邮政 · AI赋能实战培训 &nbsp;&nbsp; Day 1 &nbsp;&nbsp; 安康邮政 · AI赋能实战培训 &nbsp;&nbsp; Day 1 &nbsp;&nbsp; 安康邮政 · AI赋能实战培训 &nbsp;&nbsp; Day 1 &nbsp;&nbsp;</span></div><div class="page-footer"><span>安康邮政AI培训 · Day1</span><span>21</span></div>
+</div>
+
 <!-- ====== S21: 六步提效法 ====== -->
-<div class="slide content" data-slide="21" data-title="六步提效法" 
-  
+<div class="slide content" data-slide="21" data-title="六步提效法"  
+  <div class="slide-bg-overlay" style="background:linear-gradient(180deg,rgba(245,242,237,.75) 0%,rgba(245,242,237,.7) 100%)"></div>style="background-image:url('assets/generated/data_analytics.png');background-size:cover;background-position:center">
   <h2>六步提效法：AI辅助办公核心工作流</h2>
   <p class="h2-sub">从零散信息到管理决策成果的全流程转化</p>
-  <div >
-    <div ><div class="a-num">1</div><h4>先脱敏</h4><p>涉密不上网<br>敏感信息脱敏处理</p></div>
-    <div ><div class="a-num">2</div><h4>豆包整理</h4><p>多模态素材归集<br>自动分类提炼</p></div>
-    <div ><div class="a-num">3</div><h4>AI分析</h4><p>深度经营分析<br>精准定位问题</p></div>
-    <div ><div class="a-num">4</div><h4>生成汇报</h4><p>一键生成框架<br>快速搭建结构</p></div>
-    <div ><div class="a-num">5</div><h4>润色优化</h4><p>公文润色<br>逻辑校验表达</p></div>
-    <div ><div class="a-num">6</div><h4>人工复核</h4><p>核事实/核数据<br>核口径/核风险</p></div>
+  <div>
+    <div><div class="a-num">1</div><h4>先脱敏</h4><p>涉密不上网<br>敏感信息脱敏处理</p></div>
+    <div><div class="a-num">2</div><h4>豆包整理</h4><p>多模态素材归集<br>自动分类提炼</p></div>
+    <div><div class="a-num">3</div><h4>AI分析</h4><p>深度经营分析<br>精准定位问题</p></div>
+    <div><div class="a-num">
+  <div class="left-bar"></div>4</div><h4>生成汇报</h4><p>一键生成框架<br>快速搭建结构</p></div>
+    <div><div class="a-num">5</div><h4>润色优化</h4><p>公文润色<br>逻辑校验表达</p></div>
+    <div><div class="a-num">6</div><h4>人工复核</h4><p>核事实/核数据<br>核口径/核风险</p></div>
   </div>
   <div class="idea-banner"><strong>🔑 核心思想：</strong>人机协同——让AI做基础处理，让人做决策把关。六步法的本质是构建从零散信息到管理决策成果的全流程转化通道。每一步都对应用一个关键管理动作，缺一不可。</div>
   
+<div class="page-footer"><span>安康邮政AI培训 · Day1</span><span>22</span></div>
 </div>
 
-<!-- S22: Step1-2: 脱敏+豆包整理 -->
 <!-- ====== S22: Step1-2: 脱敏+豆包整理 ====== -->
-<div class="slide content" data-slide="22" data-title="脱敏+整理" 
-  
-  <h2>Step 1-2：脱敏 + 多模态素材一键整理</h2>
+<div class="slide content" data-slide="22" data-title="脱敏+整理" >
+
+  <div class="left-bar"></div>  <h2>Step 1-2：脱敏 + 多模态素材一键整理</h2>
   <p class="h2-sub">先筑牢安全防线，再用豆包整合碎片信息</p>
-  <div >
-    <div >
-      <h3 >🔒 Step 1: 先脱敏</h3>
-      <p >• 涉密信息绝对禁止输入AI<br>• 敏感数据先做脱敏处理<br>• 核心经营数据做模糊化处理<br>• 客户隐私信息一律删除后再输入</p>
+  <div>
+    <div>
+      <h3>🔒 Step 1: 先脱敏</h3>
+  <div class="left-bar"></div>
+      <p>• 涉密信息绝对禁止输入AI<br>• 敏感数据先做脱敏处理<br>• 核心经营数据做模糊化处理<br>• 客户隐私信息一律删除后再输入</p>
     </div>
-    <div >
-      <h3 >📦 Step 2: 豆包整理</h3>
-      <p >支持素材类型：📝 网点反馈文字 · 📊 Excel截图 · 📸 白板纪要 · 🎙 录音转写 · 💬 工单 · 📱 聊天截图</p>
-      <p ><strong>输出：</strong>按"经营发展/网点服务/客户投诉/存在问题/下一步建议"分类的结构化素材清单</p>
+    <div>
+      <h3>📦 Step 2: 豆包整理</h3>
+      <p>支持素材类型：📝 网点反馈文字 · 📊 Excel截图 · 📸 白板纪要 · 🎙 录音转写 · 💬 工单 · 📱 聊天截图</p>
+      <p><strong>输出：</strong>按"经营发展/网点服务/客户投诉/存在问题/下一步建议"分类的结构化素材清单</p>
     </div>
   </div>
   <div class="idea-banner accent-banner"><strong>⚡ 效率对比：</strong>传统人工整理2小时 → AI处理5分钟</div>
   
+<div class="page-footer"><span>安康邮政AI培训 · Day1</span><span>24</span></div>
 </div>
 
-<!-- S23: Step3: 素材到公文初稿 -->
 <!-- ====== S23: Step3: 素材到公文初稿 ====== -->
-<div class="slide content" data-slide="23" data-title="素材到初稿"
-  
-  <h2>Step 3：从素材到公文初稿</h2>
+<div class="slide content" data-slide="23" data-title="素材到初稿" >
+
+  <div class="left-bar"></div>  <h2>Step 3：从素材到公文初稿</h2>
   <p class="h2-sub">豆包整理素材 → 生成结构化公文初稿</p>
   <div class="diagram-row">
     <div class="diagram-box"><span class="d-icon">🗂️</span><h4>零散素材</h4><p>网点反馈、数据截图<br>会议纪要、投诉摘要</p></div>
-    <div class="diagram-arrow">→</div>
+    <div class="diagram-arrow">
+  <div class="left-bar"></div>→</div>
     <div class="diagram-box"><span class="d-icon">🤖</span><h4>豆包归类整理</h4><p>自动分类提炼<br>结构化素材清单</p></div>
     <div class="diagram-arrow">→</div>
     <div class="diagram-box"><span class="d-icon">📄</span><h4>公文初稿</h4><p>一键生成完整<br>工作简报初稿</p></div>
   </div>
-  <div >
-    <p >📄 <strong>产品初稿示例（豆包生成，DeepSeek润色后）：</strong><br>"近期，部分网点在服务规范执行、客户诉求响应、现场管理等方面仍存在薄弱环节，客户投诉有所增加。下一步，应进一步加强员工培训，强化现场管理，压实服务质量管控责任，推动服务水平持续提升。"</p>
+  <div>
+    <p>📄 <strong>产品初稿示例（豆包生成，DeepSeek润色后）：</strong><br>"近期，部分网点在服务规范执行、客户诉求响应、现场管理等方面仍存在薄弱环节，客户投诉有所增加。下一步，应进一步加强员工培训，强化现场管理，压实服务质量管控责任，推动服务水平持续提升。"</p>
   </div>
-  <div ><strong>💡 关键转变：</strong>从"从零撰写"变为"智能生成 + 人工优化"</div>
+  <div><strong>💡 关键转变：</strong>从"从零撰写"变为"智能生成 + 人工优化"</div><div class="page-footer"><span>安康邮政AI培训 · Day1</span><span>24</span></div>
+
   
 </div>
 
-<!-- S24: 五步分析法 -->
 <!-- ====== S24: 五步分析法 ====== -->
-<div class="slide content" data-slide="24" data-title="五步分析法" 
-  
+<div class="slide content" data-slide="24" data-title="五步分析法"  
+  <div class="slide-bg-overlay" style="background:linear-gradient(180deg,rgba(245,242,237,.75) 0%,rgba(245,242,237,.7) 100%)"></div>style="background-image:url('assets/generated/data_analytics.png');background-size:cover;background-position:center">
   <h2>经营分析快速掌握：五步分析法</h2>
   <p class="h2-sub">🎯 一份分析，多种用途：领导汇报版 / 整改清单版 / 基层执行版</p>
   <div class="analyze-5">
     <div class="a-step"><div class="a-num">1</div><h4>看趋势</h4><p>观察同比、环比变化<br>了解业务发展动态</p></div>
-    <div class="a-step"><div class="a-num">2</div><h4>找异常</h4><p>识别明显升降或<br>波动大的指标</p></div>
+    <div class="a-step"><div class="a-num">2</div>
+  <div class="left-bar"></div><h4>找异常</h4><p>识别明显升降或<br>波动大的指标</p></div>
     <div class="a-step"><div class="a-num">3</div><h4>比结构</h4><p>分析问题集中在哪个<br>区域、网点或业务线</p></div>
     <div class="a-step"><div class="a-num">4</div><h4>挖原因</h4><p>从多维度探究<br>根本原因</p></div>
     <div class="a-step"><div class="a-num">5</div><h4>提措施</h4><p>制定短、中、长期<br>多层次解决方案</p></div>
   </div>
-  <div class="page-footer"><span>24</span>
-<div class="trainer-note"><span class="tn-icon">🎤</span>讲师提示：现场打开豆包，用真实脱敏数据演示一遍五步分析——"看-找-比-挖-提"。让学员看到整个过程不到3分钟。</div></div>
+  <div class="page-footer"><span>安康邮政AI培训 · Day1</span><span>24</span></div>
+<div class="trainer-note"><span class="tn-icon">🎤</span>讲师提示：现场打开豆包，用真实脱敏数据演示一遍五步分析——"看-找-比-挖-提"。让学员看到整个过程不到3分钟。</div>
 </div>
 
-<!-- S25: Step4-5: 汇报框架+内容优化 -->
 <!-- ====== S25: Step4-5: 汇报框架+内容优化 ====== -->
-<div class="slide content" data-slide="25" data-title="汇报框架优化" 
-  
-  <h2>Step 4-5：一键生成汇报框架 + 内容优化</h2>
+<div class="slide content" data-slide="25" data-title="汇报框架优化" >
+
+  <div class="left-bar"></div>  <h2>Step 4-5：一键生成汇报框架 + 内容优化</h2>
+  <div class="left-bar"></div>
   <p class="h2-sub">从分析结论到规范化汇报成果</p>
-  <div >
-    <div >
-      <h3 >📊 豆包：快速搭建汇报框架</h3>
-      <p ><strong>核心理念：先搭骨架，后填血肉</strong><br>① 设计汇报框架<br>② 生成PPT提纲（6-8页）<br>③ 一键转PPT：粘贴Markdown大纲至AI PPT工具，自动生成完整PPT初稿</p>
+  <div>
+    <div>
+      <h3>📊 豆包：快速搭建汇报框架</h3>
+      <p><strong>核心理念：先搭骨架，后填血肉</strong><br>① 设计汇报框架<br>② 生成PPT提纲（6-8页）<br>③ 一键转PPT：粘贴Markdown大纲至AI PPT工具，自动生成完整PPT初稿</p>
     </div>
-    <div >
-      <h3 >✍️ DeepSeek：公文润色与合规校验</h3>
-      <p ><strong>优化方向：</strong><br>🔤 语言优化：口语化→正式公文语言<br>🔍 逻辑闭环：问题→原因→措施链条清晰<br>✅ 合规校验：统一术语与口径，识别敏感表述</p>
+    <div>
+      <h3>✍️ DeepSeek：公文润色与合规校验</h3>
+      <p><strong>优化方向：</strong><br>🔤 语言优化：口语化→正式公文语言<br>🔍 逻辑闭环：问题→原因→措施链条清晰<br>✅ 合规校验：统一术语与口径，识别敏感表述</p>
     </div>
   </div>
-  <div ><strong>💡 两种高效交付形态：</strong>结构化PPT提纲（详细汇报）+ 一页纸决策汇报（快速传达）</div>
+  <div><strong>💡 两种高效交付形态：</strong>结构化PPT提纲（详细汇报）+ 一页纸决策汇报（快速传达）</div>
   
+<div class="page-footer"><span>安康邮政AI培训 · Day1</span><span>27</span></div>
 </div>
 
-<!-- S26: 标准化话术（一）: 对上汇报四步法 -->
 <!-- ====== S26: 标准化话术（一）: 对上汇报四步法 ====== -->
-<div class="slide content" data-slide="26" data-title="对上汇报四步法" 
-  
-  <div class="section-tag">标准化话术</div>
+<div class="slide content" data-slide="26" data-title="对上汇报四步法" >
+
+  <div class="left-bar"></div>  <div class="section-tag">标准化话术</div>
   <h2>标准化话术（一）：对上汇报四步法</h2>
   <p class="h2-sub">效率与事实并重，体现专业的业务判断力</p>
-  <div >
-    <h3 >黄金结构：先说结论 → 再说依据 → 客观说明问题 → 最后提出措施</h3>
+  <div>
+    <h3>黄金结构：先说结论 → 再说依据 → 客观说明问题 → 最后提出措施</h3>
   </div>
   <div class="steps">
     <div class="step"><div class="step-num">1</div><div><h3>先说结论</h3><p>"本月部分网点服务质量波动，客户投诉环比上升15%。"</p></div></div>
@@ -769,17 +670,18 @@
   </div>
   <div class="idea-banner"><strong>🎯 用AI辅助：</strong>输入要点 → AI生成标准化汇报话术 → 人工复核调整</div>
   
+<div class="page-footer"><span>安康邮政AI培训 · Day1</span><span>28</span></div>
 </div>
 
-<!-- S27: 标准化话术（二）: 客户沟通四步法 -->
 <!-- ====== S27: 标准化话术（二）: 客户沟通四步法 ====== -->
-<div class="slide content" data-slide="27" data-title="客户沟通四步法" 
-  
-  <div class="section-tag">标准化话术</div>
+<div class="slide content" data-slide="27" data-title="客户沟通四步法" >
+
+  <div class="left-bar"></div>  <div class="section-tag">标准化话术</div>
   <h2>标准化话术（二）：客户沟通四步法</h2>
   <p class="h2-sub">温度与边界平衡，建立客户信任</p>
-  <div >
-    <h3 >黄金结构：诚恳致歉 → 正视问题 → 说明流程 → 保留边界</h3>
+  <div class="left-bar"></div>
+  <div>
+    <h3>黄金结构：诚恳致歉 → 正视问题 → 说明流程 → 保留边界</h3>
   </div>
   <div class="steps">
     <div class="step"><div class="step-num">1</div><div><h3>诚恳致歉</h3><p>"非常抱歉给您带来不佳体验。"</p></div></div>
@@ -788,692 +690,723 @@
   </div>
   <div class="idea-banner accent-banner"><strong>⚠️ 红线提醒：</strong>涉及赔付、重大投诉等敏感事项，AI仅供参考，必须人工处理</div>
   
+<div class="page-footer"><span>安康邮政AI培训 · Day1</span><span>29</span></div>
 </div>
 
-<!-- S28: 模块三小结 -->
 <!-- ====== S28: 模块三小结 ====== -->
-<div class="slide content" data-slide="28" data-title="模块三小结" 
-  
-  <div class="section-tag">模块三小结</div>
+<div class="slide content" data-slide="28" data-title="模块三小结" >
+
+  <div class="left-bar"></div>  <div class="section-tag">模块三小结</div>
   <h2>AI辅助公文与汇报 · 核心回顾</h2>
   <div class="cols-3">
-    <div ><span class="icon">🔄</span><h3>六步提效法</h3><p>脱敏→整理→分析→汇报→优化→复核</p></div>
-    <div ><span class="icon">🤝</span><h3>工具协作</h3><p>豆包整理 + DeepSeek润色 + 豆包呈现</p></div>
-    <div ><span class="icon">📐</span><h3>标准化话术</h3><p>对上汇报四步法<br>+ 客户沟通四步法</p></div>
+    <div><span class="icon">🔄</span><h3>六步提效法</h3><p>脱敏→整理→分析→汇报→优化→复核</p></div>
+    <div><span class="icon">🤝</span><h3>工具协作</h3><p>豆包整理 + DeepSeek润色 + 豆包呈现</p></div>
+    <div><span class="icon">📐</span><h3>标准化话术</h3><p>对上汇报四步法<br>+ 客户沟通四步法</p></div>
   </div>
-  <div ><strong>✅ 核心能力：</strong>从"写不出来"到"会建流程"，效率提升10倍</div>
-  <div ><strong>✅ 模块三核心收获：</strong>掌握了六步提效法的全流程；学会了五步分析法快速看数据；有四步法话术模板可以直接套用。从此汇报不再是负担。</div>
+  <div><strong>✅ 核心能力：</strong>从"写不出来"到"会建流程"，效率提升10倍</div>
+  <div><strong>✅ 模块三核心收获：</strong>掌握了六步提效法的全流程；学会了五步分析法快速看数据；有四步法话术模板可以直接套用。从此汇报不再是负担。</div>
 
+<div class="page-footer"><span>安康邮政AI培训 · Day1</span><span>30</span></div>
 </div>
 
-<!-- S29: 模块四分隔页 -->
 <!-- ====== S29: 模块四分隔页 ====== -->
-<div class="slide divider" data-slide="29" data-title="模块四" 
-  
+<div class="slide divider" data-slide="29" data-title="模块四" style="background-image:url('assets/generated/tea_closeup.png');background-size:cover;background-position:center">
+  <div class="slide-bg-overlay" style="background:linear-gradient(135deg,rgba(20,77,48,.8) 0%,rgba(13,58,32,.78) 100%)">
+  </div>
   <div class="mod-num">模块四</div>
   <h2>AI赋能网点宣传</h2>
   <p class="mod-desc">用豆包写文案 + 即梦做设计，一个人也能快速做出一套宣传物料</p>
   
   <div class="page-num">29</div>
 
-      <!-- S29 divider note --><div ><span class="tn-icon">🎤</span>模块四最受欢迎——因为最接地气。强调：豆包写"说什么"、即梦画"长什么样"，文图双轨。万能公式四个变量（受众+场景+优势+行动），替换即可用。</div>
-    </div>
+      <!-- S29 divider note --><div class="trainer-note"><span class="tn-icon">🎤</span>模块四最受欢迎——因为最接地气。强调：豆包写"说什么"、即梦画"长什么样"，文图双轨。万能公式四个变量（受众+场景+优势+行动），替换即可用。</div>
 
-<!-- S30: 网点宣传痛点 -->
+  <div class="marquee"><span>安康邮政 · AI赋能实战培训 &nbsp;&nbsp; Day 1 &nbsp;&nbsp; 安康邮政 · AI赋能实战培训 &nbsp;&nbsp; Day 1 &nbsp;&nbsp; 安康邮政 · AI赋能实战培训 &nbsp;&nbsp; Day 1 &nbsp;&nbsp;</span></div><div class="page-footer"><span>安康邮政AI培训 · Day1</span><span>31</span></div>
+</div>
+
 <!-- ====== S30: 网点宣传痛点 ====== -->
-<div class="slide content" data-slide="30" data-title="宣传痛点"
-  
+<div class="slide content" data-slide="30" data-title="宣传痛点"  
+  <div class="slide-bg-overlay" style="background:linear-gradient(180deg,rgba(245,242,237,.65) 0%,rgba(245,242,237,.55) 100%)">
+  </div>style="background-image:url('assets/generated/postal_rural.png');background-size:cover;background-position:center">
   <h2>网点宣传的真实痛点</h2>
   <p class="h2-sub">为什么我们需要改变？——会做业务但不会做宣传、想做海报但没人会设计、想做活动但不会写方案和邀约、临时需求多时间总不够用</p>
-  <div >
-    <div ><span class="icon">✍️</span><h3>没人写</h3><p>网点员工不擅长文案<br>写出来的东西不专业<br>反复修改耗时费力</p></div>
-    <div ><span class="icon">🎨</span><h3>没人设计</h3><p>请不起专业设计师<br>自己做不好看<br>外包成本高周期长</p></div>
-    <div ><span class="icon">💰</span><h3>没预算</h3><p>宣传经费有限<br>物料制作单价高<br>想做但做不起</p></div>
+  <div class="cols-4">
+    <div class="card"><span class="icon">✍️</span><h3>没人写</h3><p>网点员工不擅长文案<br>写出来的东西不专业<br>反复修改耗时费力</p></div>
+    <div><span class="icon">🎨</span><h3>没人设计</h3><p>请不起专业设计师<br>自己做不好看<br>外包成本高周期长</p></div>
+    <div><span class="icon">💰</span><h3>没预算</h3><p>宣传经费有限<br>物料制作单价高<br>想做但做不起</p></div>
   </div>
-  <div ><strong>💡 破局之道：</strong>构建"轻量化营销"体系——无需专业设备，无需高额预算</div>
+  <div><strong>💡 破局之道：</strong>构建"轻量化营销"体系——无需专业设备，无需高额预算</div>
   
+<div class="page-footer"><span>安康邮政AI培训 · Day1</span><span>32</span></div>
 </div>
 
-<!-- S31: 轻量化营销体系 -->
 <!-- ====== S31: 轻量化营销体系 ====== -->
-<div class="slide content" data-slide="31" data-title="轻量化营销体系" 
-  
+<div class="slide content" data-slide="31" data-title="轻量化营销体系"  
+  <div class="slide-bg-overlay" style="background:linear-gradient(180deg,rgba(245,242,237,.65) 0%,rgba(245,242,237,.55) 100%)">
+  </div>style="background-image:url('assets/generated/postal_service.png');background-size:cover;background-position:center">
   <h2>破局之道：轻量化营销体系</h2>
   <p class="h2-sub">让每一位柜员都能成为宣传的主角</p>
-  <div >
-    <p ><strong>核心理念：</strong>把"我想做宣传但没人写、没人设计、没预算"的难题，变成"我一个人也能快速做出一套宣传物料"的新能力。</p>
+  <div>
+    <p><strong>核心理念：</strong>把"我想做宣传但没人写、没人设计、没预算"的难题，变成"我一个人也能快速做出一套宣传物料"的新能力。</p>
   </div>
   <div class="cols-3">
-    <div ><span class="icon">📝</span><h3>AI文案赋能</h3><p>用豆包快速产出宣传文案、活动邀约及完整的活动策划方案</p></div>
-    <div ><span class="icon">🎨</span><h3>AI视觉设计</h3><p>用即梦快速生成高质量海报、产品宣传图及活动预告图</p></div>
-    <div ><span class="icon">🔄</span><h3>全流程闭环</h3><p>整合AI工具链，低成本、高效率生成一整套宣传物料</p></div>
+    <div><span class="icon">📝</span><h3>AI文案赋能</h3><p>用豆包快速产出宣传文案、活动邀约及完整的活动策划方案</p></div>
+    <div><span class="icon">🎨</span><h3>AI视觉设计</h3>
+  <div class="left-bar"></div><p>用即梦快速生成高质量海报、产品宣传图及活动预告图</p></div>
+    <div><span class="icon">🔄</span><h3>全流程闭环</h3><p>整合AI工具链，低成本、高效率生成一整套宣传物料</p></div>
   </div>
-  <div ><strong>🎯 核心目标：</strong>从"难题"到"能力"的转变</div>
+  <div><strong>🎯 核心目标：</strong>从"难题"到"能力"的转变</div>
   
+<div class="page-footer"><span>安康邮政AI培训 · Day1</span><span>34</span></div>
 </div>
 
-<!-- S32: 工具分工 -->
 <!-- ====== S32: 工具分工 ====== -->
-<div class="slide content" data-slide="32" data-title="宣传工具分工"
-  
-  <h2>工具分工：豆包写脑子，即梦画脸</h2>
-  <div >
-    <div >
-      <div >
-        <span >📝</span>
-        <h3 >豆包</h3>
-        <p >负责"说什么"</p>
-        <p >文案/标题/邀约/脚本</p>
+<div class="slide content" data-slide="32" data-title="宣传工具分工" >
+
+  <div class="left-bar"></div>  <h2>工具分工：豆包写脑子，即梦画脸</h2>
+  <div>
+    <div>
+      <div>
+        <span>📝</span>
+        <h3>豆包</h3>
+        <p>负责"说什么"</p>
+        <p>文案/标题/邀约/脚本</p>
       </div>
-    </div>
-    <div >
-      <div >
-        <span >🎨</span>
-        <h3 >即梦</h3>
-        <p >负责"长什么样"</p>
-        <p >海报/宣传图/视觉设计</p>
-      </div>
-    </div>
   </div>
+    <div>
+      <div>
+        <span>🎨</span>
+        <h3>即梦</h3>
+        <p>负责"长什么样"</p>
+        <p>海报/宣传图/视觉设计</p>
+      </div>
+    </div>
+  </div><div class="page-footer"><span>安康邮政AI培训 · Day1</span><span>33</span></div>
+
   
 </div>
 
-<!-- S33: 业务目标先于宣传内容 -->
 <!-- ====== S33: 业务目标先于宣传内容 ====== -->
-<div class="slide content" data-slide="33" data-title="业务目标为先"
-  
-  <h2>核心原则：先有业务目标，再有宣传内容</h2>
+<div class="slide content" data-slide="33" data-title="业务目标为先" >
+
+  <div class="left-bar"></div>  <h2>核心原则：先有业务目标，再有宣传内容</h2>
   <p class="h2-sub">宣传不是瞎发图，而是围绕业务目标实现引流、触达、转化</p>
   <div class="cols-3">
-    <div ><span class="icon">🎯</span><h3>推什么？</h3><p>聚焦具体产品与服务场景<br>助农产品/节日营销<br>金融知识普及/客户答谢</p></div>
-    <div ><span class="icon">👥</span><h3>给谁看？</h3><p>精准定位客群，有效触达<br>村镇居民/高净值老客户<br>快递流动客群/线上观众</p></div>
-    <div ><span class="icon">🎬</span><h3>什么动作？</h3><p>设计清晰转化路径<br>到店咨询/参与活动/添加社群<br>预约服务/转发宣传</p></div>
+    <div><span class="icon">🎯</span><h3>推什么？</h3><p>聚焦具体产品与服务场景<br>助农产品/节日营销<br>金融知识普及/客户答谢</p></div>
+    <div><span class="icon">👥</span><h3>给谁看？</h3><p>精准定位客群，有效触达<br>村镇居民/高净值老客户<br>快递流动客群/线上观众</p></div>
+    <div><span class="icon">🎬</span><h3>什么动作？</h3><p>设计清晰转化路径<br>到店咨询/参与活动/添加社群<br>预约服务/转发宣传</p></div>
   </div>
-  <div ><strong>⚡ 牢记：</strong>先回答这三个问题，再动手做物料，方向才不会偏</div>
+  <div><strong>⚡ 牢记：</strong>先回答这三个问题，再动手做物料，方向才不会偏</div><div class="page-footer"><span>安康邮政AI培训 · Day1</span><span>34</span></div>
+
   
 </div>
 
-<!-- S34: 豆包实战万能公式 -->
 <!-- ====== S34: 豆包实战万能公式 ====== -->
-<div class="slide content" data-slide="34" data-title="豆包万能公式" 
-  
+<div class="slide content" data-slide="34" data-title="豆包万能公式"  
+  <div class="slide-bg-overlay" style="background:linear-gradient(180deg,rgba(245,242,237,.75) 0%,rgba(245,242,237,.7) 100%)">
+  </div>style="background-image:url('assets/generated/ai_tools_mockup.png');background-size:cover;background-position:center">
   <div class="section-tag">豆包实战</div>
   <h2>快速生成宣传文案的万能公式</h2>
-  <div >
-    <h3 >万能公式：明确受众 + 贴合场景 + 突出优势 + 引导行动</h3>
+  <div>
+    <h3>万能公式：明确受众 + 贴合场景 + 突出优势 + 引导行动</h3>
   </div>
-  <div >
-    <p >"你是一名熟悉邮政网点营销宣传的<strong>文案助手</strong>，擅长撰写贴近居民生活的推广内容。现在需要为<strong>乡镇邮政网点</strong>撰写宣传文案，主题聚焦于"便民服务+助农产品推广"。目标客户为<strong>乡镇居民</strong>，语言要求<strong>通俗、接地气、可信赖</strong>。请按以下四点分别输出：① 宣传标题 ② 海报短文案 ③ 朋友圈宣传文案 ④ 客户转发短文案"</p>
+  <div>
+    <p>"你是一名熟悉邮政网点营销宣传的<strong>文案助手</strong>，擅长撰写贴近居民生活的推广内容。现在需要为<strong>乡镇邮政网点</strong>撰写宣传文案，主题聚焦于"便民服务+助农产品推广"。目标客户为<strong>乡镇居民</strong>，语言要求<strong>通俗、接地气、可信赖</strong>。请按以下四点分别输出：① 宣传标题 ② 海报短文案 ③ 朋友圈宣传文案 ④ 客户转发短文案"</p>
   </div>
   <div class="idea-banner"><strong>📝 豆包能力：</strong>标题/海报文案/朋友圈推文/客户转发语/直播脚本——一份指令全部搞定</div>
-  <div class="page-footer"><span>34</span>
-<div class="trainer-note"><span class="tn-icon">🎤</span>讲师提示：这个模板今天用得最多，直接投屏让大家扫码保存。强调：替换【】中的内容就行，不需要从零写。</div></div>
-</div>
+  <div class="page-footer"><span>安康邮政AI培训 · Day1</span><span>34</span></div>
+<div class="trainer-note"><span class="tn-icon">🎤</span>讲师提示：这个模板今天用得最多，直接投屏让大家扫码保存。强调：替换【】中的内容就行，不需要从零写。</div>
+  </div>
 
-<!-- S35: 客户邀约文案演示 -->
 <!-- ====== S35: 客户邀约文案演示 ====== -->
-<div class="slide content" data-slide="35" data-title="客户邀约"
-  
-  <div class="section-tag">场景演示</div>
+<div class="slide content" data-slide="35" data-title="客户邀约" >
+
+  <div class="left-bar"></div>  <div class="section-tag">场景演示</div>
   <h2>场景演示：客户邀约文案</h2>
   <p class="h2-sub">简短清晰，直击利益点，降低沟通门槛</p>
-  <div >
+  <div>
     <div>
-      <h3 >撰写要点</h3>
-      <div ><p>✅ 简短清晰，直击利益点</p></div>
-      <div ><p>✅ 包含明确行动指令（时间/地点/做什么）</p></div>
-      <div ><p>✅ 语言亲切自然，避免过于官方</p></div>
+      <h3>撰写要点</h3>
+      <div><p>✅ 简短清晰，直击利益点</p></div>
+      <div><p>✅ 包含明确行动指令（时间/地点/做什么）</p></div>
+      <div><p>✅ 语言亲切自然，避免过于官方</p></div>
       <div class="card good"><p>✅ 核心目标：重点不是"文采"，而是"转化"</p></div>
     </div>
     <div class="card">
-      <h3 >AI生成示例</h3>
-      <p >"本周六上午9点，安康邮政XX网点开展助农惠民活动，现场有特色农产品展示、便民服务咨询及到店福利，欢迎到店了解参与。"</p>
-      <p ><strong>可扩展产出：</strong>邀约话术（电话版）+ 微信群通知版 + 朋友圈海报配文版</p>
+      <h3>AI生成示例</h3>
+      <p>"本周六上午9点，安康邮政XX网点开展助农惠民活动，现场有特色农产品展示、便民服务咨询及到店福利，欢迎到店了解参与。"</p>
+      <p><strong>可扩展产出：</strong>邀约话术（电话版）+ 微信群通知版 + 朋友圈海报配文版</p>
     </div>
   </div>
-  <div ><strong>📱 实战：</strong>打开豆包，输入你的网点活动信息，30秒生成邀约文案</div>
+  <div><strong>📱 实战：</strong>打开豆包，输入你的网点活动信息，30秒生成邀约文案</div>
   
+<div class="page-footer">
+  <div class="left-bar"></div><span>安康邮政AI培训 · Day1</span><span>38</span></div>
 </div>
 
-<!-- S36: 即梦AI设计 -->
 <!-- ====== S36: 即梦AI设计 ====== -->
-<div class="slide content" data-slide="36" data-title="即梦AI设计" 
-  
-  <div class="section-tag">设计利器</div>
+<div class="slide content" data-slide="36" data-title="即梦AI设计" >
+
+  <div class="left-bar"></div>  <div class="section-tag">设计利器</div>
   <h2>即梦AI：把文案变成宣传图</h2>
   <p class="h2-sub">助农海报 + 节气海报 + 网点宣传图 + 直播预告图</p>
   <div class="cols-4">
-    <div ><span class="icon">🌾</span><h3>助农海报</h3><p >接地气有共鸣<br>突出产品卖点与活动信息</p></div>
-    <div ><span class="icon">🌸</span><h3>节气海报</h3><p >高频次实用性强<br>营造节气氛围，融入邮政元素</p></div>
-    <div ><span class="icon">🏪</span><h3>网点宣传图</h3><p >信息一眼看明白<br>清晰网点名称/服务/活动</p></div>
-    <div ><span class="icon">📺</span><h3>直播预告图</h3><p >标注直播时间与主题<br>突出亮点，指引进入方式</p></div>
+    <div><span class="icon">🌾</span><h3>助农海报</h3><p>接地气有共鸣<br>突出产品卖点与活动信息</p></div>
+    <div><span class="icon">🌸</span><h3>节气海报</h3><p>高频次实用性强<br>营造节气氛围，融入邮政元素</p></div>
+    <div><span class="icon">🏪</span><h3>网点宣传图</h3><p>信息一眼看明白<br>清晰网点名称/服务/活动</p></div>
+    <div><span class="icon">📺</span>
+  <div class="left-bar"></div><h3>直播预告图</h3><p>标注直播时间与主题<br>突出亮点，指引进入方式</p></div>
   </div>
-  <div ><strong>🎨 设计核心：</strong>重点不是"艺术感"，而是"信息清晰 + 促进行动"</div>
+  <div><strong>🎨 设计核心：</strong>重点不是"艺术感"，而是"信息清晰 + 促进行动"</div>
   
+<div class="page-footer"><span>安康邮政AI培训 · Day1</span><span>39</span></div>
 </div>
 
-<!-- S37: 低成本营销物料制作方法 -->
 <!-- ====== S37: 低成本营销物料制作方法 ====== -->
-<div class="slide content" data-slide="37" data-title="低成本方法论" 
-  
-  <h2>低成本营销物料制作方法</h2>
+<div class="slide content" data-slide="37" data-title="低成本方法论" >
+
+  <div class="left-bar"></div>  <h2>低成本营销物料制作方法</h2>
   <p class="h2-sub">低成本 ≠ 低质量，而是少花钱、少依赖、高效率</p>
   <div class="cols-3">
-    <div ><span class="icon">🤖</span><h3>AI直接生成基础物料</h3><p >利用即梦等AI工具快速生成活动海报底图和宣传图，无需外包设计，大幅降低制作成本与周期</p></div>
-    <div ><span class="icon">🖼️</span><h3>旧图AI修复再利用</h3><p >将模糊、破损的旧照片进行AI清晰化修复和背景优化，变废为宝，赋予旧素材全新的使用价值</p></div>
-    <div ><span class="icon">🔄</span><h3>一套内容多渠道复用</h3><p >围绕一个核心活动主题衍生出海报、朋友圈文案、邀约话术、直播预告、社群通知，实现内容价值最大化</p></div>
+    <div><span class="icon">🤖</span><h3>AI直接生成基础物料</h3><p>利用即梦等AI工具快速生成活动海报底图和宣传图，无需外包设计，大幅降低制作成本与周期</p></div>
+    <div><span class="icon">🖼️</span><h3>旧图AI修复再利用</h3><p>将模糊、破损的旧照片进行AI清晰化修复和背景优化，变废为宝，赋予旧素材全新的使用价值</p></div>
+    <div><span class="icon">🔄</span><h3>一套内容多渠道复用</h3><p>围绕一个核心活动主题衍生出海报、朋友圈文案、邀约话术、直播预告、社群通知，实现内容价值最大化</p></div>
   </div>
-  <div ><strong>🔑 核心：</strong>一次策划，多次复用；一次生成，多端使用</div>
+  <div><strong>🔑 核心：</strong>一次策划，多次复用；一次生成，多端使用</div>
   
+<div class="page-footer"><span>安康邮政AI培训 · Day1</span><span>40</span></div>
 </div>
 
-<!-- S38: 模块四小结 -->
 <!-- ====== S38: 模块四小结 ====== -->
-<div class="slide content" data-slide="38" data-title="模块四小结" 
-  
-  <div class="section-tag">模块四小结</div>
+<div class="slide content" data-slide="38" data-title="模块四小结" >
+
+  <div class="left-bar"></div>  <div class="section-tag">模块四小结</div>
   <h2>AI赋能网点宣传 · 核心回顾</h2>
   <div class="cols-3">
-    <div ><span class="icon">📝</span><h3>豆包写文案</h3><p>标题/海报配文/邀约话术<br>活动方案/朋友圈推文</p></div>
-    <div ><span class="icon">🎨</span><h3>即梦做设计</h3><p>助农海报/节气海报<br>直播预告图/宣传图</p></div>
-    <div ><span class="icon">💡</span><h3>低成本方法论</h3><p>AI生成+旧图修复+一材多用<br>一个人也能快速做出一套物料</p></div>
+    <div><span class="icon">📝</span><h3>豆包写文案</h3><p>标题/海报配文/邀约话术<br>活动方案/朋友圈推文</p></div>
+    <div><span class="icon">🎨</span><h3>即梦做设计</h3><p>助农海报/节气海报<br>直播预告图/宣传图</p></div>
+    <div><span class="icon">💡</span><h3>低成本方法论</h3><p>AI生成+旧图修复+一材多用<br>一个人也能快速做出一套物料</p></div>
   </div>
-  <div ><strong>✅ 从"不可能"到"可能"：</strong>让宣传变成一个人也能快速做、低成本做、持续做</div>
-  <div ><strong>✅ 模块四核心收获：</strong>豆包负责"说什么"、即梦负责"长什么样"——文图双轨。掌握了万能公式，一个人半小时就能出一套宣传物料。</div>
+  <div><strong>✅ 从"不可能"到"可能"：</strong>让宣传变成一个人也能快速做、低成本做、持续做</div>
+  <div><strong>✅ 模块四核心收获：</strong>豆包负责"说什么"、即梦负责"长什么样"——文图双轨。掌握了万能公式，一个人半小时就能出一套宣传物料。</div>
 
+<div class="page-footer"><span>安康邮政AI培训 · Day1</span>
+  <div class="left-bar"></div><span>41</span></div>
 </div>
 
-<!-- S39: 模块五分隔页 -->
 <!-- ====== S39: 模块五分隔页 ====== -->
-<div class="slide divider" data-slide="39" data-title="模块五" 
-  
+<div class="slide divider" data-slide="39" data-title="模块五" style="background-image:url('assets/generated/ai_agent.png');background-size:cover;background-position:center">
+  <div class="slide-bg-overlay" style="background:linear-gradient(135deg,rgba(20,77,48,.8) 0%,rgba(13,58,32,.78) 100%)"></div>
   <div class="mod-num">模块五</div>
   <h2>智能体认知</h2>
   <p class="mod-desc">理解智能体的价值——从会聊天的AI到能协助推进工作的数字助手</p>
   
   <div class="page-num">39</div>
 
-      <!-- S39 divider note --><div ><span class="tn-icon">🎤</span>模块五不要讲太深——认知即可。让学员知道智能体不是遥不可及的高科技，而是把知识、流程和工具封装起来的AI工作单元。重点讲两个离县区最近的场景：任务督办和物料统一。</div>
-    </div>
+      <!-- S39 divider note --><div class="trainer-note"><span class="tn-icon">
+  <div class="left-bar"></div>🎤</span>模块五不要讲太深——认知即可。让学员知道智能体不是遥不可及的高科技，而是把知识、流程和工具封装起来的AI工作单元。重点讲两个离县区最近的场景：任务督办和物料统一。</div>
 
-<!-- S40: 一句话理解智能体 -->
+  <div class="marquee"><span>安康邮政 · AI赋能实战培训 &nbsp;&nbsp; Day 1 &nbsp;&nbsp; 安康邮政 · AI赋能实战培训 &nbsp;&nbsp; Day 1 &nbsp;&nbsp; 安康邮政 · AI赋能实战培训 &nbsp;&nbsp; Day 1 &nbsp;&nbsp;</span></div><div class="page-footer"><span>安康邮政AI培训 · Day1</span><span>42</span></div>
+</div>
+
 <!-- ====== S40: 一句话理解智能体 ====== -->
-<div class="slide content" data-slide="40" data-title="理解智能体"
-  
-  <h2>一句话理解智能体</h2>
-  <div >
+<div class="slide content" data-slide="40" data-title="理解智能体" >
+
+  <div class="left-bar"></div>  <h2>一句话理解智能体</h2>
+  <div>
     <div class="left-col">
-      <div >
-        <p >不拿工资、24小时在线、能够调用知识和流程的<strong >数字化管理助手</strong></p>
+      <div>
+        <p>不拿工资、24小时在线、能够调用知识和流程的<strong >数字化管理助手</strong></p>
       </div>
-      <p >把某类岗位经验、制度资料、业务流程和工具能力封装起来，形成一个可反复调用的AI工作单元</p>
+      <p>把某类岗位经验、制度资料、业务流程和工具能力封装起来，形成一个可反复调用的AI工作单元</p>
     </div>
+  <div class="left-bar"></div>
     <div class="right-col">
-      <div >
-        <span >🤖</span>
-        <span >知识 + 流程 + 工具</span>
-        <span >封装 → 可反复调用的AI工作单元</span>
+      <div>
+        <span>🤖</span>
+        <span>知识 + 流程 + 工具</span>
+        <span>封装 → 可反复调用的AI工作单元</span>
       </div>
     </div>
   </div>
   <div class="idea-banner"><strong>💡 核心认知：</strong>智能体的好坏，取决于它对业务问题的解决程度，而非技术表现</div>
   
+<div class="page-footer"><span>安康邮政AI培训 · Day1</span><span>40</span></div>
 </div>
 
-<!-- S41: 三种AI工作模式 -->
 <!-- ====== S41: 三种AI工作模式 ====== -->
-<div class="slide content" data-slide="41" data-title="三种模式" 
-  
-  <h2>三种AI工作模式的本质区别</h2>
+<div class="slide content" data-slide="41" data-title="三种模式" >
+
+  <div class="left-bar"></div>  <h2>三种AI工作模式的本质区别</h2>
   <p class="h2-sub">🎯 价值跃迁：从AI"被动回答问题"→ 智能体"主动协助完成一整项工作"</p>
-  <div >
-    <div ><span class="icon">💬</span><h3>问答式AI</h3><p class="card-tag">Level 1 · 一问一答</p><p >被动回应，每次都要重新输入背景，只能输出文字结果，无法推进后续动作</p></div>
-    <div ><span class="icon">⚙️</span><h3>自动化工作流</h3><p class="card-tag">Level 2 · 自动执行</p><p >定时抓取数据→生成报表→分发，但缺乏判断力和风险识别能力</p></div>
-    <div ><span class="icon">🤖</span><h3>AI智能体</h3><p class="card-tag">Level 3 · 全流程闭环</p><p >识别风险→检索方案→生成建议→推送负责人→跟踪反馈，全流程管理</p></div>
+  <div class="cols-4">
+    <div class="card"><span class="icon">💬</span><h3>问答式AI</h3><p class="card-tag">Level 1 · 一问一答</p><p>被动回应，每次都要重新输入背景，只能输出文字结果，无法推进后续动作</p></div>
+    <div><span class="icon">⚙️</span><h3>自动化工作流</h3><p class="card-tag">Level 2 · 自动执行</p><p>定时抓取数据→生成报表→分发，但缺乏判断力和风险识别能力</p></div>
+    <div><span class="icon">
+  <div class="left-bar"></div>🤖</span><h3>AI智能体</h3><p class="card-tag">Level 3 · 全流程闭环</p><p>识别风险→检索方案→生成建议→推送负责人→跟踪反馈，全流程管理</p></div>
   </div>
   
+<div class="page-footer"><span>安康邮政AI培训 · Day1</span><span>44</span></div>
 </div>
 
-<!-- S42: 案例对比 -->
 <!-- ====== S42: 案例对比 ====== -->
-<div class="slide content" data-slide="42" data-title="案例对比" 
-  
-  <h2>案例对比：旺季生产调度的三种做法</h2>
+<div class="slide content" data-slide="42" data-title="案例对比" >
+
+  <div class="left-bar"></div>  <h2>案例对比：旺季生产调度的三种做法</h2>
   <p class="h2-sub">同一个场景，三种模式的价值差异一目了然</p>
   <div class="cols-3">
-    <div >
-      <h3 >问答式AI ✗</h3>
+    <div>
+      <h3>问答式AI ✗</h3>
       <p class="card-tag">只写不动</p>
-      <p >指令："帮我写一篇双11旺季生产动员讲话"<br><br>结果：生成一篇文采斐然的文字，仅停留在文字产出，实际调度未推进</p>
+      <p>指令："帮我写一篇双11旺季生产动员讲话"<br><br>结果：生成一篇文采斐然的文字，仅停留在文字产出，实际调度未推进</p>
     </div>
-    <div >
-      <h3 >自动化工作流 ✗</h3>
+    <div>
+      <h3>自动化工作流 ✗</h3>
       <p class="card-tag">只传不处</p>
-      <p >自动：定时抓取网点数据→生成报表→发邮件<br><br>结果：报表自动生成分发，但缺乏风险识别和深度业务处理</p>
+      <p>自动：定时抓取网点数据→生成报表→发邮件<br><br>结果：报表自动生成分发，但缺乏风险识别和深度业务处理</p>
     </div>
-    <div >
-      <h3 >AI智能体 ✓</h3>
+    <div>
+      <h3>AI智能体 ✓</h3>
       <p class="card-tag">全流程闭环</p>
-      <p >全链路：识别积压风险→检索历史方案→生成应急建议→推送负责人→跟踪反馈<br><br>结果：从风险识别到任务闭环，《交办-督办-汇报》全流程</p>
+      <p>全链路：识别积压风险→检索历史方案→生成应急建议→推送负责人→跟踪反馈<br><br>结果：从风险识别到任务闭环，《交办-督办-汇报》全流程</p>
     </div>
   </div>
-  <div ><strong>⚡ 价值跨越：</strong>从单一环节提效 → 全流程智能闭环管理</div>
+  <div><strong>⚡ 价值跨越：</strong>从单一环节提效 → 全流程智能闭环管理</div>
   
+<div class="page-footer"><span>安康邮政AI培训 · Day1</span><span>45</span></div>
 </div>
 
-<!-- S43: 场景一：任务督办智能体 -->
 <!-- ====== S43: 场景一：任务督办智能体 ====== -->
-<div class="slide content" data-slide="43" data-title="任务督办智能体" 
-  
+<div class="slide content" data-slide="43" data-title="任务督办智能体"  
+  <div class="slide-bg-overlay" style="background:linear-gradient(180deg,rgba(245,242,237,.75) 0%,rgba(245,242,237,.7) 100%)">
+  </div>style="background-image:url('assets/generated/ai_agent.png');background-size:cover;background-position:center">
   <div class="section-tag">落地场景一</div>
   <h2>离县区最近的场景：任务督办智能体</h2>
   <p class="h2-sub">自动提取任务 → 明确责任 → 智能提醒 → 汇总反馈</p>
-  <div >
+  <div>
     <div>
-      <div ><h3 >🎯 解决什么痛点？</h3><p >会议开了，任务布置了，但缺少跟踪；谁负责哪件事不清楚；到期了没人提醒；反馈材料要一个个催——每个县区都面临这个真实问题。</p></div>
-      <div class="card"><h3 >🤖 智能体能做什么？</h3><p >从纪要提取任务 → 匹配责任部门 → 设置时间节点 → 到期智能提醒 → 自动汇总反馈 → 生成督办台账</p></div>
+      <div><h3>🎯 解决什么痛点？</h3><p>会议开了，任务布置了，但缺少跟踪；谁负责哪件事不清楚；到期了没人提醒；反馈材料要一个个催——每个县区都面临这个真实问题。</p></div>
+      <div class="card"><h3>🤖 智能体能做什么？</h3><p>从纪要提取任务 → 匹配责任部门 → 设置时间节点 → 到期智能提醒 → 自动汇总反馈 → 生成督办台账</p></div>
     </div>
     <div>
-      <div >
-        <h3 >📊 落地价值</h3>
-        <div >
-          <div ><div >+50%</div><div class="stat-label">会议纪要及时整理率</div></div>
-          <div ><div >+80%</div><div class="stat-label">任务到期提醒及时率</div></div>
-          <div ><div >-70%</div><div class="stat-label">反馈汇总时间</div></div>
+      <div>
+        <h3>📊 落地价值</h3>
+        <div>
+          <div><div>+50%</div><div class="stat-label">会议纪要及时整理率</div></div>
+          <div><div>+80%</div><div class="stat-label">任务到期提醒及时率</div></div>
+          <div><div>-70%</div><div class="stat-label">反馈汇总时间</div></div>
         </div>
       </div>
     </div>
   </div>
-  <div ><strong>✅ 高频刚需、风险低、成效直观——最适合作为县区智能体落地第一站</strong></div>
+  <div><strong>✅ 高频刚需、风险低、成效直观——最适合作为县区智能体落地第一站</strong>
+  </div>
   
+<div class="page-footer"><span>安康邮政AI培训 · Day1</span><span>46</span></div>
 </div>
 
-<!-- S44: 场景二：物料统一智能体 -->
 <!-- ====== S44: 场景二：物料统一智能体 ====== -->
-<div class="slide content" data-slide="44" data-title="物料统一智能体" 
-  
-  <div class="section-tag">落地场景二</div>
+<div class="slide content" data-slide="44" data-title="物料统一智能体" >
+
+  <div class="left-bar"></div>  <div class="section-tag">落地场景二</div>
   <h2>物料统一智能体</h2>
   <p class="h2-sub">统一对外表达口径，高效生成各类公文与宣传物料</p>
-  <div >
+  <div>
     <div class="left-col">
-      <div ><h3 >🎯 解决什么痛点？</h3><p >通知、方案、总结反复撰写，格式口径不一；历史好材料散落各处；不同人写的材料风格差异大，领导花大量时间改格式、统口径。</p></div>
-      <div class="card"><h3 >🤖 智能体能做什么？</h3><p >调用标准模板 → 复用优秀历史材料 → 自动生成符合规范的初稿 → 格式合规检查 → 人工审核定稿</p></div>
+      <div><h3>🎯 解决什么痛点？</h3><p>通知、方案、总结反复撰写，格式口径不一；历史好材料散落各处；不同人写的材料风格差异大，领导花大量时间改格式、统口径。</p></div>
+      <div class="card"><h3>🤖 智能体能做什么？</h3><p>调用标准模板 → 复用优秀历史材料 → 自动生成符合规范的初稿 → 格式合规检查 → 人工审核定稿</p></div>
     </div>
     <div class="right-col">
-      <div >
-        <h3 >📊 覆盖范围</h3>
-        <div >
-          <span >通知</span>
-          <span >方案</span>
-          <span >总结</span>
-          <span >汇报</span>
-          <span >讲话稿</span>
-          <span >纪要</span>
-          <span >新闻稿</span>
-          <span >宣传文案</span>
+      <div>
+        <h3>📊 覆盖范围</h3>
+        <div>
+          <span>通知</span>
+          <span>方案</span>
+          <span>总结</span>
+          <span>汇报</span>
+          <span>讲话稿</span>
+          <span>纪要</span>
+          <span>新闻稿</span>
+          <span>宣传文案</span>
         </div>
       </div>
     </div>
   </div>
-  <div ><strong>✅ 统一格式、复用优质素材、守住合规口径——让每个人写的材料都像"一个单位出的"</strong></div>
+  <div class="left-bar"></div>
+  <div><strong>✅ 统一格式、复用优质素材、守住合规口径——让每个人写的材料都像"一个单位出的"</strong></div>
   
+<div class="page-footer"><span>安康邮政AI培训 · Day1</span><span>47</span></div>
 </div>
 
-<!-- S45: 智能体安全六大护栏 -->
 <!-- ====== S45: 智能体安全六大护栏 ====== -->
-<div class="slide content" data-slide="45" data-title="安全六大护栏" 
-  
-  <h2>智能体安全管控：六大护栏</h2>
+<div class="slide content" data-slide="45" data-title="安全六大护栏" >
+
+  <div class="left-bar"></div>  <h2>智能体安全管控：六大护栏</h2>
   <p class="h2-sub">可控、可审、可追溯——让大家敢用、会用、规范用</p>
-  <div >
-    <h3 >🛡️ 总原则：人能看什么，智能体才能查什么；人不能做的事，智能体也不能做</h3>
+  <div>
+    <h3>🛡️ 总原则：人能看什么，智能体才能查什么；人不能做的事，智能体也不能做</h3>
   </div>
   <div class="guardrails">
     <div class="grail"><span class="g-icon">🔐</span><h4>权限管控</h4><p>角色权限严格对应，智能体权限≤人的权限</p></div>
     <div class="grail"><span class="g-icon">🔄</span><h4>操作审计</h4><p>所有操作留痕，可追溯每个智能体行为记录</p></div>
     <div class="grail"><span class="g-icon">👁️</span><h4>人工复核</h4><p>关键节点必须人工审批，不可全自动化放行</p></div>
     <div class="grail"><span class="g-icon">🌐</span><h4>数据隔离</h4><p>不同岗位间数据隔离，防止越权访问信息</p></div>
-    <div class="grail"><span class="g-icon">⏰</span><h4>时效控制</h4><p>设定调用频率和有效期，防止滥用或过期使用</p></div>
+    <div class="grail"><span class="g-icon">
+  <div class="left-bar"></div>⏰</span><h4>时效控制</h4><p>设定调用频率和有效期，防止滥用或过期使用</p></div>
     <div class="grail"><span class="g-icon">⚠️</span><h4>熔断机制</h4><p>异常行为自动熔断，防止失控或错误扩散</p></div>
   </div>
   
+<div class="page-footer"><span>安康邮政AI培训 · Day1</span><span>48</span></div>
 </div>
 
-<!-- S46: 模块五小结 -->
 <!-- ====== S46: 模块五小结 ====== -->
-<div class="slide content" data-slide="46" data-title="模块五小结" 
-  
-  <div class="section-tag">模块五小结</div>
+<div class="slide content" data-slide="46" data-title="模块五小结" >
+
+  <div class="left-bar"></div>  <div class="section-tag">模块五小结</div>
   <h2>智能体认知 · 核心回顾</h2>
   <div class="cols-4">
-    <div ><span class="icon">💡</span><h3>理解智能体</h3><p>不是聊天工具，而是能协助推进工作的数字助手</p></div>
-    <div ><span class="icon">📊</span><h3>三种模式</h3><p>问答式→工作流→智能体，能力逐步升级</p></div>
-    <div ><span class="icon">🎯</span><h3>两大场景</h3><p>任务督办 + 物料统一，县区最贴近的切入点</p></div>
-    <div ><span class="icon">🛡️</span><h3>安全底线</h3><p>六大护栏确保可控、可审、可追溯</p></div>
+    <div><span class="icon">💡</span><h3>理解智能体</h3><p>不是聊天工具，而是能协助推进工作的数字助手</p></div>
+    <div><span class="icon">📊</span><h3>三种模式</h3><p>问答式→工作流→智能体，能力逐步升级</p></div>
+    <div><span class="icon">🎯</span><h3>两大场景</h3><p>任务督办 + 物料统一，县区最贴近的切入点</p></div>
+    <div><span class="icon">🛡️</span><h3>安全底线</h3><p>六大护栏确保可控、可审、可追溯</p></div>
   </div>
-  <div ><strong>💡 核心认知：</strong>智能体就是把知识、流程和工具组合起来，形成能反复调用的AI工作单元</div>
-  <div ><strong>✅ 模块五核心收获：</strong>智能体不是遥不可及的高科技——它是把制度、流程、模板封装起来的工作单元。任务督办和物料统一两个场景，回去就能用。</div>
+  <div><strong>💡 核心认知：</strong>智能体就是把知识、流程和工具组合起来，形成能反复调用的AI工作单元</div>
+  <div><strong>✅ 模块五核心收获：</strong>智能体不是遥不可及的高科技——它是把制度、流程、模板封装起来的工作单元。任务督办和物料统一两个场景，回去就能用。</div>
 
+<div class="page-footer"><span>安康邮政AI培训 · Day1</span><span>49</span></div>
+<div class="page-footer"><span>安康邮政AI培训 · Day1</span><span>50</span></div>
 </div>
 
-<!-- S47: 上午内容回顾 -->
 <!-- ====== S47: 上午内容回顾 ====== -->
-<div class="slide content" data-slide="47" data-title="上午回顾" 
-  
+<div class="slide content" data-slide="47" data-title="上午回顾"  
+  <div class="slide-bg-overlay" style="background:linear-gradient(180deg,rgba(245,242,237,.65) 0%,rgba(245,242,237,.55) 100%)"></div>style="background-image:url('assets/generated/rural_harvest.png');background-size:cover;background-position:center">
   <div class="section-tag">中场回顾</div>
   <h2>☀️ 上午内容回顾</h2>
   <p class="h2-sub">理论认知：从AI破冰到智能体认知，五大模块全覆盖</p>
   <div class="analyze-5">
     <div class="a-step"><div class="a-num">一</div><h4>AI认知破冰</h4><p>能力边界<br>工具定位<br>合规红线</p></div>
-    <div class="a-step"><div class="a-num">二</div><h4>指挥AI的艺术</h4><p>提示词五要素<br>清晰vs模糊对比<br>互动练习</p></div>
+    <div class="a-step"><div class="a-num">二</div><h4>指挥AI的艺术</h4><p>提示词五要素<br>清晰vs模糊对比<br>互动练习</p>
+  </div>
     <div class="a-step"><div class="a-num">三</div><h4>公文与汇报</h4><p>六步提效法<br>经营分析五步法<br>标准化话术</p></div>
     <div class="a-step"><div class="a-num">四</div><h4>网点宣传赋能</h4><p>豆包写文案<br>即梦做设计<br>低成本方法论</p></div>
     <div class="a-step"><div class="a-num">五</div><h4>智能体认知</h4><p>三种模式对比<br>两大落地场景<br>安全六大护栏</p></div>
   </div>
-  <div ><strong>🍜 午餐休息后，下午开始动手实操，把知识变成能力！</strong></div>
+  <div><strong>🍜 午餐休息后，下午开始动手实操，把知识变成能力！</strong></div>
   
+<div class="page-footer"><span>安康邮政AI培训 · Day1</span><span>51</span></div>
 </div>
 
-<!-- S48: 模块六分隔页 -->
 <!-- ====== S48: 模块六分隔页 ====== -->
-<div class="slide divider" data-slide="48" data-title="模块六"
-  
+<div class="slide divider" data-slide="48" data-title="模块六" style="background-image:url('assets/generated/training_scene.png');background-size:cover;background-position:center">
+  <div class="slide-bg-overlay" style="background:linear-gradient(135deg,rgba(20,77,48,.8) 0%,rgba(13,58,32,.78) 100%)">
+  </div>
   <div class="mod-num">模块六</div>
   <h2>工具准备</h2>
   <p class="mod-desc">注册登录、熟悉界面、准备实操环境</p>
   
   <div class="page-num">48</div>
+
+  <div class="marquee"><span>安康邮政 · AI赋能实战培训 &nbsp;&nbsp; Day 1 &nbsp;&nbsp; 安康邮政 · AI赋能实战培训 &nbsp;&nbsp; Day 1 &nbsp;&nbsp; 安康邮政 · AI赋能实战培训 &nbsp;&nbsp; Day 1 &nbsp;&nbsp;</span></div><div class="page-footer"><span>安康邮政AI培训 · Day1</span><span>52</span></div>
 </div>
 
-<!-- S49: 注册指南 -->
 <!-- ====== S49: 注册指南 ====== -->
-<div class="slide content" data-slide="49" data-title="注册指南"
-  
-  <div class="section-tag">环境准备</div>
+<div class="slide content" data-slide="49" data-title="注册指南" >
+
+  <div class="left-bar"></div>  <div class="section-tag">环境准备</div>
   <h2>豆包/即梦 注册指南</h2>
-  <div ><strong>📱 现在请拿出手机，跟着以下步骤完成注册——需要帮助请举手示意！</strong></div>
+  <div><strong>📱 现在请拿出手机，跟着以下步骤完成注册——需要帮助请举手示意！</strong></div>
   <div class="psteps">
     <div class="pstep"><div class="ps-num">1</div><h3>应用商店搜索</h3><p>在手机应用商店搜索"豆包"或"即梦AI"</p></div>
-    <div class="pstep"><div class="ps-num">2</div><h3>手机号注册</h3><p>输入手机号获取验证码，或微信/抖音一键登录</p></div>
+    <div class="pstep"><div class="ps-num">2</div><h3>手机号注册</h3><p>输入手机号获取验证码，或微信/抖音一键登录</p>
+  </div>
     <div class="pstep"><div class="ps-num">3</div><h3>基础功能验证</h3><p>试用对话/生图功能，确认可正常使用</p></div>
     <div class="pstep"><div class="ps-num">4</div><h3>熟悉操作界面</h3><p>了解核心功能区：对话/生图/文件上传等入口</p></div>
   </div>
   
+<div class="page-footer"><span>安康邮政AI培训 · Day1</span><span>53</span></div>
 </div>
 
-<!-- S50: 提示词模板卡 -->
 <!-- ====== S50: 提示词模板卡 ====== -->
-<div class="slide content" data-slide="50" data-title="提示词模板卡" 
-  
-  <div class="section-tag">速查工具</div>
+<div class="slide content" data-slide="50" data-title="提示词模板卡" >
+
+  <div class="left-bar"></div>  <div class="section-tag">速查工具</div>
   <h2>提示词模板卡</h2>
   <p class="h2-sub">预制5个高频场景的提示词模板，即拿即用</p>
-  <div >
-    <div ><h4 >📝 公文撰写</h4><p >"作为政企公文写作助手，根据以下素材生成一份工作简报。语言正式规范，结构按'总体情况-主要问题-下一步措施'输出。"</p></div>
-    <div ><h4 >📊 经营分析</h4><p >"作为经营分析助手，对以下脱敏数据进行分析。概括总体情况，找出主要异常，分析可能原因，提出改进建议。"</p></div>
+  <div>
+    <div><h4 >📝 公文撰写</h4><p>"作为政企公文写作助手，根据以下素材生成一份工作简报。语言正式规范，结构按'总体情况-主要问题-下一步措施'输出。"</p></div>
+    <div><h4 >📊 经营分析</h4><p>"作为经营分析助手，对以下脱敏数据进行分析。概括总体情况，找出主要异常，分析可能原因，提出改进建议。"</p></div>
   </div>
-  <div >
-    <div ><h4 >📢 宣传文案</h4><p >"作为网点宣传文案助手，针对助农产品推广撰写宣传标题、海报文案、朋友圈推文和客户转发短文案。语言接地气。"</p></div>
-    <div ><h4 >💬 客户邀约</h4><p >"为XX活动撰写客户邀约文案，包含活动时间、地点、亮点，语言亲切自然，包含明确行动指引。"</p></div>
+  <div>
+    <div><h4 >📢 宣传文案</h4><p>"作为网点宣传文案助手，针对助农产品推广撰写宣传标题、海报文案、朋友圈推文和客户转发短文案。语言接地气。"</p></div>
+    <div><h4 >💬 客户邀约</h4><p>"为XX活动撰写客户邀约文案，包含活动时间、地点、亮点，语言亲切自然，包含明确行动指引。"</p></div>
   </div>
-  <div ><h4 >📋 任务督办</h4><p >"从以下会议纪要中提取任务项，匹配责任部门与截止时间，生成督办清单与提醒通知。"</p></div>
-  <div ><strong>💡 课上直接复制使用，课后打印出来贴在工位上。<br>👨‍🏫 <strong>讲师提示：</strong>每个模板预留了【替换内容】标记，使用时把【】中的内容替换为自己网点的实际情况即可。</strong></div>
+  <div><h4 >📋 任务督办</h4><p>"从以下会议纪要中提取任务项，匹配责任部门与截止时间，生成督办清单与提醒通知。"</p></div>
+  <div><strong>💡 课上直接复制使用，课后打印出来贴在工位上。<br>👨‍🏫 <strong>讲师提示：</strong>每个模板预留了【替换内容】标记，使用时把【】中的内容替换为自己网点的实际情况即可。</strong></div>
   
+<div class="page-footer"><span>安康邮政AI培训 · Day1</span><span>54</span></div>
 </div>
 
-<!-- S51: 实操前准备检查 -->
 <!-- ====== S51: 实操前准备检查 ====== -->
-<div class="slide content" data-slide="51" data-title="准备检查"
-  
-  <div class="section-tag">实操准备</div>
+<div class="slide content" data-slide="51" data-title="准备检查" >
+
+  <div class="left-bar"></div>  <div class="section-tag">实操准备</div>
   <h2>实操前准备检查清单</h2>
   <p class="h2-sub">确保每位学员都能顺利参与动手实操</p>
-  <div >
+  <div>
     <div class="step"><div class="step-num">✓</div><div><h3>① 已安装"豆包"APP，并完成注册登录</h3><p>手机端和电脑端均可，确保版本最新</p></div></div>
     <div class="step"><div class="step-num">✓</div><div><h3>② 已安装"即梦"APP，并完成注册登录</h3><p>建议使用手机端操作，即梦生图更便捷</p></div></div>
-    <div class="step"><div class="step-num">✓</div><div><h3>③ 网络连接正常</h3><p>WiFi或4G/5G均可，确保稳定连接</p></div></div>
+    <div class="step"><div class="step-num">✓</div><div><h3>
+  <div class="left-bar"></div>③ 网络连接正常</h3><p>WiFi或4G/5G均可，确保稳定连接</p></div></div>
     <div class="step"><div class="step-num">✓</div><div><h3>④ 已领取"提示词模板卡"</h3><p>纸质版或保存图片至手机相册</p></div></div>
     <div class="step"><div class="step-num">✓</div><div><h3>⑤ 已加入课程微信交流群</h3><p>课后答疑与素材分享</p></div></div>
   </div>
-  <div class="idea-banner accent-banner"><strong>如有任何问题，请举手示意，助教会逐一协助解决！</strong></div>
+  <div class="idea-banner accent-banner"><strong>如有任何问题，请举手示意，助教会逐一协助解决！</strong></div><div class="page-footer"><span>安康邮政AI培训 · Day1</span><span>52</span></div>
+
   
 </div>
 
-<!-- S52: 模块七分隔页 -->
 <!-- ====== S52: 模块七分隔页 ====== -->
-<div class="slide divider" data-slide="52" data-title="模块七"
-  
+<div class="slide divider" data-slide="52" data-title="模块七" style="background-image:url('assets/generated/ai_office.png');background-size:cover;background-position:center">
+  <div class="slide-bg-overlay" style="background:linear-gradient(135deg,rgba(20,77,48,.8) 0%,rgba(13,58,32,.78) 100%)"></div>
   <div class="mod-num">模块七</div>
   <h2>实操任务一</h2>
   <p class="mod-desc">公文与汇报实战<br>分组完成一份工作简报初稿，体验AI辅助办公全流程</p>
   
   <div class="page-num">52</div>
 
-      <!-- S52 divider note --><div ><span class="tn-icon">🎤</span>实操一关键：提前把素材页（第54页）准备好投屏。遇到学员说"我不会"——先让他把第55页的提示词原样复制粘贴试试。大多数人试一次就有信心了。</div>
-    </div>
+      <!-- S52 divider note -->
+  <div class="left-bar"></div><div class="trainer-note"><span class="tn-icon">🎤</span>实操一关键：提前把素材页（第54页）准备好投屏。遇到学员说"我不会"——先让他把第55页的提示词原样复制粘贴试试。大多数人试一次就有信心了。</div>
 
-<!-- S53: 实操任务一说明 -->
+  <div class="marquee"><span>安康邮政 · AI赋能实战培训 &nbsp;&nbsp; Day 1 &nbsp;&nbsp; 安康邮政 · AI赋能实战培训 &nbsp;&nbsp; Day 1 &nbsp;&nbsp; 安康邮政 · AI赋能实战培训 &nbsp;&nbsp; Day 1 &nbsp;&nbsp;</span></div><div class="page-footer"><span>安康邮政AI培训 · Day1</span><span>55</span></div>
+</div>
+
 <!-- ====== S53: 实操任务一说明 ====== -->
-<div class="slide content" data-slide="53" data-title="任务一说明" 
-  
-  <div class="section-tag">实操任务</div>
+<div class="slide content" data-slide="53" data-title="任务一说明" >
+
+  <div class="left-bar"></div>  <div class="section-tag">实操任务</div>
   <h2>实操任务一：公文与汇报实战</h2>
   <p class="h2-sub">目标明确，步骤清晰，产出可衡量</p>
-  <div >
+  <div>
     <div class="left-col">
-      <div ><h3 >📋 任务内容</h3><p >帮助安康邮政XX县区分公司完成一份<strong>季度工作简报初稿</strong></p></div>
-      <div ><h3 >📦 提供素材</h3><p >• 脱敏后的网点反馈文字<br>• 经营数据截图（模糊处理）<br>• 会议纪要片段<br>• 客户投诉摘要</p></div>
+      <div><h3>📋 任务内容</h3><p>帮助安康邮政XX县区分公司完成一份<strong>季度工作简报初稿</strong></p></div>
+      <div><h3>📦 提供素材</h3><p>• 脱敏后的网点反馈文字<br>• 经营数据截图（模糊处理）<br>• 会议纪要片段<br>• 客户投诉摘要</p></div>
     </div>
     <div class="right-col">
-      <div class="card"><h3 >⚙️ 操作步骤</h3><p >① 豆包整理素材（5分钟）<br>② 生成简报初稿（8分钟）<br>③ 优化定稿（5分钟）<br>④ 小组互评（5分钟）</p><p ><strong>📊 产出标准：</strong>结构化简报含总体概况+工作亮点+存在问题+改进建议</p><p >⏱ 总时长：25分钟 | 按县区分组，每组4-6人</p></div>
+      <div class="card"><h3>⚙️ 操作步骤</h3><p>① 豆包整理素材（5分钟）<br>② 生成简报初稿（8分钟）<br>③ 优化定稿（5分钟）<br>④ 小组互评（5分钟）</p><p><strong>📊 产出标准：</strong>结构化简报含总体概况+工作亮点+存在问题+改进建议</p><p>⏱ 总时长：25分钟 | 按县区分组，每组4-6人</p></div>
     </div>
   </div>
-  <div class="page-footer"><span>53</span>
-<div class="trainer-note"><span class="tn-icon">🎤</span>讲师提示：实操环节最容易卡在"素材在哪"，提前把素材页设置成下一张，快速切换。遇到学员说"不会"就让他先复制提示词模板粘贴试试。</div></div>
+  <div class="page-footer"><span>安康邮政AI培训 · Day1</span><span>53</span></div>
+<div class="trainer-note"><span class="tn-icon">
+  <div class="left-bar"></div>🎤</span>讲师提示：实操环节最容易卡在"素材在哪"，提前把素材页设置成下一张，快速切换。遇到学员说"不会"就让他先复制提示词模板粘贴试试。</div>
 </div>
 
-<!-- S54: 实操素材展示 -->
 <!-- ====== S54: 实操素材展示 ====== -->
-<div class="slide content" data-slide="54" data-title="实操素材" 
-  
+<div class="slide content" data-slide="54" data-title="实操素材"  
+  <div class="slide-bg-overlay" style="background:linear-gradient(180deg,rgba(245,242,237,.75) 0%,rgba(245,242,237,.7) 100%)"></div>style="background-image:url('assets/generated/postal_rural.png');background-size:cover;background-position:center">
   <h2>实操素材展示</h2>
   <p class="h2-sub">以下是模拟的各网点原始素材（已脱敏）</p>
-  <div >
-    <div >
-      <h3 >🔴 素材一：网点反馈</h3>
-      <p >"最近来办业务的人说排队时间太长，有些新员工业务不熟，一个号要等半小时。上周还有客户因为快递没及时送达而投诉。不过助农那块做得还行，尤其是富硒茶的宣传效果不错。"</p>
+  <div>
+    <div>
+      <h3>🔴 素材一：网点反馈</h3>
+      <p>"最近来办业务的人说排队时间太长，有些新员工业务不熟，一个号要等半小时。上周还有客户因为快递没及时送达而投诉。不过助农那块做得还行，尤其是富硒茶的宣传效果不错。"</p>
     </div>
-    <div >
-      <h3 >🔵 素材二：经营数据</h3>
-      <p >一季度：储蓄余额较年初增长<strong >8.2%</strong>，新增储蓄客户<strong >420户</strong>；快递业务量同比增长<strong >12%</strong>，但客户投诉率上升<strong >2.3个百分点</strong>（集中在A、B、C三个网点）；助农产品销售环比增长<strong >15%</strong>，其中<strong>富硒茶叶</strong>、<strong>木耳</strong>销量突出（分别增长32%和18%）；网点客户平均等待时间从<strong >12分钟上升至18分钟</strong>，新员工占比较高的网点问题尤为明显。</p>
+    <div>
+      <h3>🔵 素材二：经营数据</h3>
+      <p>一季度：储蓄余额较年初增长<strong >
+  <div class="left-bar"></div>8.2%</strong>，新增储蓄客户<strong >420户</strong>；快递业务量同比增长<strong >12%</strong>，但客户投诉率上升<strong >2.3个百分点</strong>（集中在A、B、C三个网点）；助农产品销售环比增长<strong >15%</strong>，其中<strong>富硒茶叶</strong>、<strong>木耳</strong>销量突出（分别增长32%和18%）；网点客户平均等待时间从<strong >12分钟上升至18分钟</strong>，新员工占比较高的网点问题尤为明显。</p>
     </div>
-    <div >
-      <h3 >🟠 素材三：会议纪要</h3>
-      <p >"二季度重点：① 加强新员工业务培训，缩短客户等待时间；② 持续推进助农产品推广，打造特色服务品牌；③ 优化网点服务流程，降低客户投诉率；④ 配合市公司开展夏季安全生产检查。"</p>
+    <div>
+      <h3>🟠 素材三：会议纪要</h3>
+      <p>"二季度重点：① 加强新员工业务培训，缩短客户等待时间；② 持续推进助农产品推广，打造特色服务品牌；③ 优化网点服务流程，降低客户投诉率；④ 配合市公司开展夏季安全生产检查。"</p>
     </div>
   </div>
-  <div ><strong>📌 请将以上素材输入豆包，开始整理——记得检查信息已脱敏！</strong></div>
+  <div><strong>📌 请将以上素材输入豆包，开始整理——记得检查信息已脱敏！</strong></div>
   
+<div class="page-footer"><span>安康邮政AI培训 · Day1</span><span>58</span></div>
 </div>
 
-<!-- S55: 操作指引（一）: 整理素材 -->
 <!-- ====== S55: 操作指引（一）: 整理素材 ====== -->
-<div class="slide content" data-slide="55" data-title="操作指引一"
-  
+<div class="slide content" data-slide="55" data-title="操作指引一" >
+  <div class="left-bar"></div>
   <div class="section-tag">第一步</div>
   <h2>用豆包整理素材</h2>
   <p class="h2-sub">第一步：让AI帮你把零散素材变成结构化信息</p>
-  <div >
-    <p >📝 <strong>复制以下提示词到豆包（可微调）：</strong><br>"请将以下多模态素材整理为管理汇报素材。要求：1. 按"经营发展、网点服务、客户投诉、助农成效、存在问题、下一步建议"分类；2. 只提取材料中已有信息，不编造内容；3. 不确定内容标注"需核实"；4. 保留关键数据和问题现象；5. 输出为可用于后续写汇报的素材清单。"</p>
+  <div>
+    <p>📝 <strong>复制以下提示词到豆包（可微调）：</strong><br>"请将以下多模态素材整理为管理汇报素材。要求：1. 按"经营发展、网点服务、客户投诉、助农成效、存在问题、下一步建议"分类；2. 只提取材料中已有信息，不编造内容；3. 不确定内容标注"需核实"；4. 保留关键数据和问题现象；5. 输出为可用于后续写汇报的素材清单。"</p>
   </div>
-  <div >
-    <div ><span class="icon">🔍</span><h4 >观察一</h4><p >豆包如何自动分类？</p></div>
-    <div ><span class="icon">❓</span><h4 >观察二</h4><p >是否遗漏关键信息？</p></div>
-    <div ><span class="icon">⚠️</span><h4 >观察三</h4><p >标注"需核实"的部分是否合理？</p></div>
+  <div class="cols-4">
+    <div class="card"><span class="icon">🔍</span><h4 >观察一</h4><p>豆包如何自动分类？</p></div>
+    <div><span class="icon">❓</span><h4 >观察二</h4><p>是否遗漏关键信息？</p></div>
+    <div><span class="icon">⚠️</span><h4 >观察三</h4><p>标注"需核实"的部分是否合理？</p></div>
   </div>
-  <div ><strong>⏱ 用时约5分钟 | 完成后截图保存，用于下轮操作</strong></div>
+  <div><strong>⏱ 用时约5分钟 | 完成后截图保存，用于下轮操作</strong></div><div class="page-footer"><span>安康邮政AI培训 · Day1</span><span>56</span></div>
+
   
 </div>
 
-<!-- S56: 操作指引（二）: 生成简报初稿 -->
 <!-- ====== S56: 操作指引（二）: 生成简报初稿 ====== -->
-<div class="slide content" data-slide="56" data-title="操作指引二" 
-  
-  <div class="section-tag">第二步</div>
+<div class="slide content" data-slide="56" data-title="操作指引二" >
+
+  <div class="left-bar"></div>  <div class="section-tag">第二步</div>
   <h2>生成简报初稿</h2>
   <p class="h2-sub">基于整理好的素材，让AI生成完整的工作简报</p>
-  <div >
-    <p >📝 <strong>在豆包中继续对话（把上一步的素材清单作为输入）：</strong><br>"请你作为政企单位工作简报撰写助手，根据以上结构化素材清单，生成一份规范的季度工作简报初稿。要求：1. 语言正式、简洁、稳妥；2. 结构按'总体情况概览 → 主要工作亮点 → 存在问题梳理 → 改进建议与下一步计划'输出；3. 使用邮政系统专业表达但避免过于晦涩；4. 数据引用保持原样不夸大；5. 建议要具体可执行。"</p>
+  <div>
+    <p>📝 <strong>在豆包中继续对话（把上一步的素材清单作为输入）：</strong><br>"请你作为政企单位工作简报撰写助手，根据以上结构化素材清单，生成一份规范的季度工作简报初稿。要求：1. 语言正式、简洁、稳妥；2. 结构按'总体情况概览 → 主要工作亮点 → 存在问题梳理 → 改进建议与下一步计划'输出；3. 使用邮政系统专业表达但避免过于晦涩；4. 数据引用保持原样不夸大；5. 建议要具体可执行。"</p>
   </div>
   <div class="cols-3">
-    <div ><h4 >结构完整？</h4></div>
-    <div ><h4 >数据准确？</h4></div>
-    <div ><h4 >语言规范？</h4></div>
+    <div><h4 >结构完整？</h4></div>
+    <div><h4 >数据准确？</h4></div>
+    <div><h4 >语言规范？</h4></div>
   </div>
-  <div ><strong>⏱ 用时约8分钟 | 生成后仔细阅读全文，标记需要修改的地方</strong></div>
+  <div><strong>⏱ 用时约8分钟 | 生成后仔细阅读全文，标记需要修改的地方</strong></div>
   
+<div class="page-footer"><span>安康邮政AI培训 · Day1</span><span>60</span></div>
 </div>
 
-<!-- S57: 操作指引（三）: 优化定稿+互评 -->
 <!-- ====== S57: 操作指引（三）: 优化定稿+互评 ====== -->
-<div class="slide content" data-slide="57" data-title="优化互评"
-  
-  <div class="section-tag">第三步</div>
+<div class="slide content" data-slide="57" data-title="优化互评" >
+
+  <div class="left-bar"></div>  <div class="section-tag">第三步</div>
   <h2>优化定稿 + 小组互评</h2>
   <p class="h2-sub">人工优化 + 组内互评，打磨最终产出</p>
-  <div >
+  <div>
     <div>
-      <h3 >🔧 优化定稿（5分钟）</h3>
+      <h3>🔧 优化定稿（5分钟）</h3>
       <div class="steps">
         <div class="step"><div class="step-num">1</div><div><p>通读全文，核验关键事实</p></div></div>
         <div class="step"><div class="step-num">2</div><div><p>调整不符合实际的表述</p></div></div>
         <div class="step"><div class="step-num">3</div><div><p>补充AI遗漏的业务细节</p></div></div>
         <div class="step"><div class="step-num">4</div><div><p>确定最终版本，准备展示</p></div></div>
       </div>
-      <div ><strong>记住：AI只做初稿，最终质量由人把关！</strong></div>
+      <div><strong>记住：AI只做初稿，最终质量由人把关！</strong></div>
     </div>
     <div>
-      <h3 >👥 小组互评（5分钟）</h3>
-      <p >每组代表展示简报（2分钟）</p>
-      <div ><strong>互评维度：</strong><br>⭐ 结构是否清晰完整<br>⭐ 数据引用是否准确<br>⭐ 语言是否正式规范<br>⭐ 建议是否具体可执行<br>⭐ 哪些地方还可以更好</div>
+      <h3>👥 小组互评（5分钟）</h3>
+      <p>每组代表展示简报（2分钟）</p>
+      <div><strong>互评维度：</strong><br>⭐ 结构是否清晰完整<br>⭐ 数据引用是否准确<br>⭐ 语言是否正式规范<br>⭐ 建议是否具体可执行<br>⭐ 哪些地方还可以更好</div>
     </div>
   </div>
-  <div ><strong>🎯 讲师点评：</strong>选出最佳简报，分析各组亮点与改进空间</div>
+  <div><strong>🎯 讲师点评：</strong>选出最佳简报，分析各组亮点与改进空间</div>
   
+<div class="page-footer"><span>安康邮政AI培训 · Day1</span><span>61</span></div>
 </div>
 
-<!-- S58: 任务一产出标准 -->
 <!-- ====== S58: 任务一产出标准 ====== -->
-<div class="slide content" data-slide="58" data-title="任务一评分" 
-  
-  <div class="section-tag">评分标准</div>
+<div class="slide content" data-slide="58" data-title="任务一评分" >
+
+  <div class="left-bar"></div>  <div class="section-tag">评分标准</div>
   <h2>实操任务一：产出标准与评分</h2>
   <p class="h2-sub">确保学有成果、评有标准</p>
-  <div >
-    <div class="card"><h3 >✅ 产出物清单（每组需提交）</h3><p >📄 1份 结构化工作简报初稿<br>📸 2张 豆包操作过程截图<br>📝 1份 小组互评记录</p></div>
-    <div class="card"><h3 >评分维度（满分10分）</h3><p >结构完整性（3分）<br>数据准确性（2分）<br>语言规范性（2分）<br>建议可执行性（2分）<br>整体可用性（1分）</p></div>
+  <div>
+    <div class="card"><h3>✅ 产出物清单（每组需提交）</h3><p>📄 1份 结构化工作简报初稿<br>📸 2张 豆包操作过程截图<br>📝 1份 小组互评记录</p></div>
+    <div class="card"><h3>评分维度（满分10分）</h3><p>结构完整性（3分）<br>数据准确性（2分）<br>语言规范性（2分）<br>建议可执行性（2分）<br>整体可用性（1分）</p></div>
   </div>
-  <div ><strong>🏆 得分最高的小组将获得"AI应用先锋团队"称号！</strong></div>
+  <div><strong>🏆 得分最高的小组将获得"AI应用先锋团队"称号！</strong></div>
   
 </div>
 
-<!-- S59: 模块八分隔页 -->
 <!-- ====== S59: 模块八分隔页 ====== -->
-<div class="slide divider" data-slide="59" data-title="模块八"
-  
+<div class="slide divider" data-slide="59" data-title="模块八" style="background-image:url('assets/generated/duanwu_bg.png');background-size:cover;background-position:center">
+  <div class="slide-bg-overlay" style="background:linear-gradient(135deg,rgba(20,77,48,.8) 0%,rgba(13,58,32,.78) 100%)"></div>
   <div class="mod-num">模块八</div>
-  <h2>实操任务二</h2>
+  <h2>
+  <div class="left-bar"></div>实操任务二</h2>
   <p class="mod-desc">宣传物料包制作<br>用豆包+即梦，产出一整套网点宣传物料</p>
   
   <div class="page-num">59</div>
 
-      <!-- S59 divider note --><div ><span class="tn-icon">🎤</span>实操二最热闹——海报生成出来大家都很兴奋。注意管控时间：明确目标3分钟 + 写文案8分钟 + 做海报8分钟 + 互评5分钟 = 24分钟。强调先回答三个问题再动手。</div>
-    </div>
+      <!-- S59 divider note --><div class="trainer-note"><span class="tn-icon">🎤</span>实操二最热闹——海报生成出来大家都很兴奋。注意管控时间：明确目标3分钟 + 写文案8分钟 + 做海报8分钟 + 互评5分钟 = 24分钟。强调先回答三个问题再动手。</div>
 
-<!-- S60: 任务二说明 -->
+  <div class="marquee"><span>安康邮政 · AI赋能实战培训 &nbsp;&nbsp; Day 1 &nbsp;&nbsp; 安康邮政 · AI赋能实战培训 &nbsp;&nbsp; Day 1 &nbsp;&nbsp; 安康邮政 · AI赋能实战培训 &nbsp;&nbsp; Day 1 &nbsp;&nbsp;</span></div><div class="page-footer"><span>安康邮政AI培训 · Day1</span><span>60</span></div>
+</div>
+
 <!-- ====== S60: 任务二说明 ====== -->
-<div class="slide content" data-slide="60" data-title="任务二说明" 
-  
+<div class="slide content" data-slide="60" data-title="任务二说明"  
+  <div class="slide-bg-overlay" style="background:linear-gradient(180deg,rgba(245,242,237,.75) 0%,rgba(245,242,237,.7) 100%)">
+  </div>style="background-image:url('assets/generated/duanwu_bg.png');background-size:cover;background-position:center">
   <div class="section-tag">实操任务</div>
   <h2>宣传物料包制作</h2>
   <p class="h2-sub">一组产出3件宣传物料，体验完整的AI宣传制作流程</p>
-  <div >
+  <div>
     <div class="left-col">
-      <div ><h3 >🎨 所需产出（3件）</h3><p >① 一张助农/业务宣传海报<br>② 一段客户邀约文案<br>③ 一条朋友圈宣传文案</p></div>
-      <div class="card"><h3 >⏱ 流程与时长（25分钟）</h3><p >明确业务目标（3分钟）→ 豆包写文案（8分钟）→ 即梦做海报（8分钟）→ 组内互评（5分钟）</p></div>
+      <div><h3>🎨 所需产出（3件）</h3><p>① 一张助农/业务宣传海报<br>② 一段客户邀约文案<br>③ 一条朋友圈宣传文案</p></div>
+      <div class="card"><h3>⏱ 流程与时长（25分钟）</h3><p>明确业务目标（3分钟）→ 豆包写文案（8分钟）→ 即梦做海报（8分钟）→ 组内互评（5分钟）</p></div>
     </div>
     <div class="right-col">
-      <div class="card"><h3 >📌 选题参考（任选其一）</h3><p >A. 助农产品推广（富硒茶/木耳/腊肉等）<br>B. 端午节社区活动<br>C. 邮政储蓄业务推广<br>D. 快递寄递优惠活动</p></div>
+      <div class="card"><h3>📌 选题参考（任选其一）</h3><p>A. 助农产品推广（富硒茶/木耳/腊肉等）<br>B. 端午节社区活动<br>C. 邮政储蓄业务推广<br>D. 快递寄递优惠活动</p></div>
     </div>
   </div>
-  <div ><strong>⚡ 记住：</strong>先回答三个问题——推什么？给谁看？要什么动作？</div>
+  <div><strong>⚡ 记住：</strong>先回答三个问题——推什么？给谁看？要什么动作？</div>
   
+<div class="page-footer"><span>安康邮政AI培训 · Day1</span><span>65</span>
+  </div>
+<div class="page-footer"><span>安康邮政AI培训 · Day1</span><span>62</span></div>
 </div>
 
-<!-- S61: 第一步: 明确业务目标 -->
 <!-- ====== S61: 第一步: 明确业务目标 ====== -->
-<div class="slide content" data-slide="61" data-title="业务目标"
-  
-  <div class="section-tag">第一步</div>
+<div class="slide content" data-slide="61" data-title="业务目标" >
+
+  <div class="left-bar"></div>  <div class="section-tag">第一步</div>
   <h2>明确业务目标（3分钟）</h2>
   <p class="h2-sub">宣传不是瞎发图，先想清楚这三个问题</p>
-  <div >
-    <div ><span class="icon">🎯</span><h3 >推什么？</h3><p >_________________</p><p >具体产品/服务/活动名称</p></div>
-    <div ><span class="icon">👥</span><h3 >给谁看？</h3><p >_________________</p><p >目标客群画像</p></div>
-    <div ><span class="icon">🎬</span><h3 >什么动作？</h3><p >_________________</p><p >到店/加群/预约/购买</p></div>
+  <div class="cols-4">
+    <div class="card"><span class="icon">🎯</span><h3>推什么？</h3><p>_________________</p><p>具体产品/服务/活动名称</p></div>
+    <div><span class="icon">👥</span><h3>给谁看？</h3><p>_________________</p><p>目标客群画像</p></div>
+    <div><span class="icon">🎬</span><h3>什么动作？</h3><p>_________________</p><p>到店/加群/预约/购买</p></div>
   </div>
-  <div ><strong>✏️ 请将答案写在纸上或手机备忘录——这将是后续写提示词的依据</strong></div>
+  <div><strong>✏️ 请将答案写在纸上或手机备忘录——这将是后续写提示词的依据</strong></div>
   
+<div class="page-footer"><span>安康邮政AI培训 · Day1</span><span>66</span></div>
 </div>
 
-<!-- S62: 第二步: 豆包写文案 -->
 <!-- ====== S62: 第二步: 豆包写文案 ====== -->
-<div class="slide content" data-slide="62" data-title="豆包写文案"
-  
+<div class="slide content" data-slide="62" data-title="豆包写文案" >
+  <div class="left-bar"></div>
   <div class="section-tag">第二步</div>
   <h2>用豆包写文案（8分钟）</h2>
   <p class="h2-sub">使用万能公式，生成宣传标题+邀约文案+朋友圈文案</p>
-  <div >
-    <p >📝 <strong>提示词模板（替换【】中内容）：</strong><br>"你是一名熟悉邮政网点营销宣传的文案助手，擅长撰写贴近居民生活的推广内容。现在需要为<strong>【你的网点名称】</strong>撰写宣传文案，主题聚焦于<strong>"【你的活动/产品主题】"</strong>。目标客户为<strong>【你的目标客群】</strong>，语言要求<strong>【接地气/亲切自然/专业可信】</strong>。请按以下四点分别输出：① 宣传标题 ② 海报短文案 ③ 朋友圈宣传文案 ④ 客户转发短文案。"</p>
+  <div>
+    <p>📝 <strong>提示词模板（替换【】中内容）：</strong><br>"你是一名熟悉邮政网点营销宣传的文案助手，擅长撰写贴近居民生活的推广内容。现在需要为<strong>【你的网点名称】</strong>撰写宣传文案，主题聚焦于<strong>"【你的活动/产品主题】"</strong>。目标客户为<strong>【你的目标客群】</strong>，语言要求<strong>【接地气/亲切自然/专业可信】</strong>。请按以下四点分别输出：① 宣传标题 ② 海报短文案 ③ 朋友圈宣传文案 ④ 客户转发短文案。"</p>
   </div>
-  <div >
-    <div class="card"><h4 >💡 加分技巧</h4><p >• 增加具体利益点（优惠/福利/特色）<br>• 加入时间地点等行动指引<br>• 适当加入安康地方特色元素<br>• 不满意可以追加指令修改</p></div>
-    <div ><p >⏱ 8分钟 | 生成后复制文案，准备下一步做海报</p></div>
+  <div>
+    <div class="card"><h4 >💡 加分技巧</h4><p>• 增加具体利益点（优惠/福利/特色）<br>• 加入时间地点等行动指引<br>• 适当加入安康地方特色元素<br>• 不满意可以追加指令修改</p></div>
+    <div><p>⏱ 8分钟 | 生成后复制文案，准备下一步做海报</p></div>
   </div>
   
+<div class="page-footer"><span>安康邮政AI培训 · Day1</span><span>67</span></div>
 </div>
 
-<!-- S63: 第三步: 即梦做海报 -->
 <!-- ====== S63: 第三步: 即梦做海报 ====== -->
-<div class="slide content" data-slide="63" data-title="即梦做海报"
-  
-  <div class="section-tag">第三步</div>
+<div class="slide content" data-slide="63" data-title="即梦做海报" >
+
+  <div class="left-bar"></div>  <div class="section-tag">第三步</div>
   <h2>用即梦做海报（8分钟）</h2>
   <p class="h2-sub">将文案转化为视觉宣传图，让AI帮你设计</p>
   <div class="psteps">
-    <div class="pstep"><div class="ps-num">1</div><h3>打开即梦APP</h3><p>点击"AI生图"→ 选择"文生图"</p></div>
+    <div class="pstep">
+  <div class="left-bar"></div><div class="ps-num">1</div><h3>打开即梦APP</h3><p>点击"AI生图"→ 选择"文生图"</p></div>
     <div class="pstep"><div class="ps-num">2</div><h3>输入画面描述</h3><p>将豆包生成的海报文案+视觉效果描述组合</p></div>
     <div class="pstep"><div class="ps-num">3</div><h3>选择风格比例</h3><p>建议16:9横版，适合朋友圈传播</p></div>
     <div class="pstep"><div class="ps-num">4</div><h3>叠加文案标题</h3><p>使用手机编辑功能或美图秀秀叠加文字</p></div>
   </div>
-  <div >
-    <p ><strong>示例描述：</strong>"安康乡村丰收场景，新鲜富硒茶叶特写，清新自然色调，海报设计风格，留白区域适合添加文字，画面温暖有生活气息，16:9比例"</p>
+  <div>
+    <p><strong>示例描述：</strong>"安康乡村丰收场景，新鲜富硒茶叶特写，清新自然色调，海报设计风格，留白区域适合添加文字，画面温暖有生活气息，16:9比例"</p>
   </div>
-  <div ><strong>🎨 设计核心：</strong>不是追求艺术感，而是"信息一眼看明白，有行动欲望"</div>
+  <div><strong>🎨 设计核心：</strong>不是追求艺术感，而是"信息一眼看明白，有行动欲望"</div>
   
+<div class="page-footer"><span>安康邮政AI培训 · Day1</span><span>68</span></div>
 </div>
+  <div class="left-bar"></div>
 
-<!-- S64: 第四步: 互评 -->
 <!-- ====== S64: 第四步: 互评 ====== -->
-<div class="slide content" data-slide="64" data-title="互评优化"
-  
-  <div class="section-tag">第四步</div>
+<div class="slide content" data-slide="64" data-title="互评优化" >
+
+  <div class="left-bar"></div>  <div class="section-tag">第四步</div>
   <h2>组内互评与优化（5分钟）</h2>
   <p class="h2-sub">互相欣赏，互相学习，共同提升</p>
-  <div >
+  <div>
     <div>
-      <h3 >👥 互评流程</h3>
+      <h3>👥 互评流程</h3>
       <div class="steps">
         <div class="step"><div class="step-num">1</div><div><p>每组将3件产出展示出来（海报图片+文案截图）</p></div></div>
         <div class="step"><div class="step-num">2</div><div><p>其他组用2分钟打分并写一句话点评</p></div></div>
@@ -1481,142 +1414,151 @@
       </div>
     </div>
     <div class="card">
-      <h3 >⭐ 互评维度</h3>
-      <p >• 文案吸引力（是否让人想看？）<br>• 视觉质量（海报是否专业美观？）<br>• 信息清晰度（一眼看明白吗？）<br>• 行动引导性（看完知道做什么？）<br>• 整体协调性（文案+海报风格统一？）<br>• 合规性（是否夸大宣传泄露隐私？）</p>
+      <h3>⭐ 互评维度</h3>
+      <p>• 文案吸引力（是否让人想看？）<br>• 视觉质量（海报是否专业美观？）<br>• 信息清晰度（一眼看明白吗？）<br>• 行动引导性（看完知道做什么？）<br>• 整体协调性（文案+海报风格统一？）<br>• 合规性（是否夸大宣传泄露隐私？）</p>
     </div>
   </div>
-  <div ><strong>💡 互相学习：</strong>看看其他组的创意，思考"这个思路我回去也可以用"</div>
+  <div><strong>💡 互相学习：</strong>看看其他组的创意，思考"这个思路我回去也可以用"</div>
   
+<div class="page-footer"><span>安康邮政AI培训 · Day1</span><span>69</span></div>
 </div>
 
-<!-- S65: 任务二产出标准 -->
 <!-- ====== S65: 任务二产出标准 ====== -->
-<div class="slide content" data-slide="65" data-title="任务二评分" 
-  
-  <div class="section-tag">产出标准</div>
+<div class="slide content" data-slide="65" data-title="任务二评分" >
+
+  <div class="left-bar"></div>  <div class="section-tag">产出标准</div>
   <h2>实操任务二：产出标准</h2>
   <p class="h2-sub">确保每组的宣传物料包完整可用</p>
   <div class="cols-3">
-    <div ><span class="icon">🖼️</span><h3>宣传海报</h3><p>即梦生成<br>画面清晰、主题突出<br>适合朋友圈传播</p></div>
-    <div ><span class="icon">💬</span><h3>邀约文案</h3><p>豆包生成<br>亲切自然、包含行动指引<br>适合微信群/电话邀约</p></div>
-    <div ><span class="icon">📱</span><h3>朋友圈文案</h3><p>豆包生成<br>简短有力、吸引点击<br>适合客户转发</p></div>
+    <div><span class="icon">🖼️</span><h3>宣传海报</h3><p>即梦生成<br>画面清晰、主题突出<br>适合朋友圈传播</p></div>
+    <div><span class="icon">💬</span><h3>邀约文案</h3><p>豆包生成<br>亲切自然、包含行动指引<br>适合微信群/电话邀约</p></div>
+    <div><span class="icon">📱</span><h3>朋友圈文案</h3><p>豆包生成<br>简短有力、吸引点击<br>适合客户转发</p></div>
   </div>
-  <div ><strong>🏆 每组最佳作品将在大屏幕上展示，讲师逐一点评</strong></div>
+  <div><strong>🏆 每组最佳作品将在大屏幕上展示，讲师逐一点评</strong></div>
   
+<div class="page-footer">
+  <div class="left-bar"></div><span>安康邮政AI培训 · Day1</span><span>70</span></div><div class="page-footer"><span>安康邮政AI培训 · Day1</span><span>67</span></div>
+
 </div>
 
-<!-- S66: 各组展示区 -->
 <!-- ====== S66: 各组展示区 ====== -->
-<div class="slide content" data-slide="66" data-title="展示区"
-  
-  <div class="section-tag">成果展示</div>
+<div class="slide content" data-slide="66" data-title="展示区" >
+
+  <div class="left-bar"></div>  <div class="section-tag">成果展示</div>
   <h2>各组展示区</h2>
   <p class="h2-sub">分享成果，互相学习</p>
-  <div >
-    <div ><h3 >第一组</h3><p >海报 + 邀约文案<br>+ 朋友圈文案</p></div>
-    <div ><h3 >第二组</h3><p >海报 + 邀约文案<br>+ 朋友圈文案</p></div>
-    <div ><h3 >第三组</h3><p >海报 + 邀约文案<br>+ 朋友圈文案</p></div>
+  <div>
+    <div><h3>第一组</h3><p>海报 + 邀约文案<br>+ 朋友圈文案</p></div>
+    <div><h3>第二组</h3><p>海报 + 邀约文案<br>+ 朋友圈文案</p></div>
+    <div><h3>第三组</h3><p>海报 + 邀约文案<br>+ 朋友圈文案</p></div>
   </div>
-  <div >
-    <div ><h3 >第四组</h3><p >海报 + 邀约文案<br>+ 朋友圈文案</p></div>
-    <div ><h3 >第五组</h3><p >海报 + 邀约文案<br>+ 朋友圈文案</p></div>
-    <div ><h3 >第六组</h3><p >海报 + 邀约文案<br>+ 朋友圈文案</p></div>
+  <div>
+    <div><h3>第四组</h3><p>海报 + 邀约文案<br>+ 朋友圈文案</p></div>
+    <div><h3>第五组</h3><p>海报 + 邀约文案<br>+ 朋友圈文案</p></div>
+    <div><h3>第六组</h3><p>海报 + 邀约文案<br>+ 朋友圈文案</p></div>
   </div>
-  <div ><strong>📸 请各组将最终作品截图发到课程微信群，讲师实时投屏点评</strong></div>
+  <div><strong>📸 请各组将最终作品截图发到课程微信群，讲师实时投屏点评</strong></div>
   
+<div class="page-footer"><span>安康邮政AI培训 · Day1</span><span>71</span></div>
 </div>
 
-<!-- S67: 模块九分隔页 -->
 <!-- ====== S67: 模块九分隔页 ====== -->
-<div class="slide divider" data-slide="67" data-title="模块九"
-  
+<div class="slide divider" data-slide="67" data-title="模块九" style="background-image:url('assets/generated/shaanxi_village.png');background-size:cover;background-position:center">
+
+  <div class="left-bar-white"></div>  <div class="left-bar"></div>
+  <div class="slide-bg-overlay" style="background:linear-gradient(135deg,rgba(20,77,48,.8) 0%,rgba(13,58,32,.78) 100%)"></div>
   <div class="mod-num">模块九</div>
   <h2>总结与行动</h2>
   <p class="mod-desc">课程回顾 + 课后30天行动卡 + 持续支持</p>
   
   <div class="page-num">67</div>
 
-      <!-- S67 divider note --><div ><span class="tn-icon">🎤</span>最后环节：回顾+行动卡+合影。让每个人写下"我回去第一个要落地的AI场景"。告诉大家群不会解散——30天打卡互相监督。这是培训效果的延续保障。</div>
-    </div>
+      <!-- S67 divider note --><div class="trainer-note"><span class="tn-icon">🎤</span>最后环节：回顾+行动卡+合影。让每个人写下"我回去第一个要落地的AI场景"。告诉大家群不会解散——30天打卡互相监督。这是培训效果的延续保障。</div>
 
-<!-- S68: 课程核心要点回顾 -->
+  <div class="marquee"><span>安康邮政 · AI赋能实战培训 &nbsp;&nbsp; Day 1 &nbsp;&nbsp; 安康邮政 · AI赋能实战培训 &nbsp;&nbsp; Day 1 &nbsp;&nbsp; 安康邮政 · AI赋能实战培训 &nbsp;&nbsp; Day 1 &nbsp;&nbsp;</span>
+  </div><div class="page-footer"><span>安康邮政AI培训 · Day1</span><span>72</span></div>
+</div>
+
 <!-- ====== S68: 课程核心要点回顾 ====== -->
-<div class="slide content" data-slide="68" data-title="要点回顾" 
-  
+<div class="slide content" data-slide="68" data-title="要点回顾"  
+  <div class="slide-bg-overlay" style="background:linear-gradient(180deg,rgba(245,242,237,.75) 0%,rgba(245,242,237,.7) 100%)"></div>style="background-image:url('assets/generated/training_scene.png');background-size:cover;background-position:center">
   <h2>课程核心要点回顾</h2>
   <p class="h2-sub">一张图记住一天的精华</p>
-  <div >
-    <div ><span class="icon">🚀</span><h3>效率提升</h3><p >六步提效法<br>让办公效率提升10倍</p></div>
-    <div ><span class="icon">🎯</span><h3>精准表达</h3><p >五要素提示词法<br>让AI听懂你的需求</p></div>
-    <div ><span class="icon">🎨</span><h3>视觉赋能</h3><p >豆包+即梦组合<br>一个人搞定宣传物料</p></div>
-    <div ><span class="icon">🤖</span><h3>智能进化</h3><p >理解智能体价值<br>为数字化管理铺路</p></div>
+  <div class="cols-4">
+    <div class="card"><span class="icon">🚀</span><h3>效率提升</h3><p>六步提效法<br>让办公效率提升10倍</p></div>
+    <div><span class="icon">🎯</span><h3>精准表达</h3><p>五要素提示词法<br>让AI听懂你的需求</p></div>
+    <div><span class="icon">🎨</span><h3>视觉赋能</h3><p>豆包+即梦组合<br>一个人搞定宣传物料</p></div>
+    <div>
+  <div class="left-bar"></div><span class="icon">🤖</span><h3>智能进化</h3><p>理解智能体价值<br>为数字化管理铺路</p></div>
   </div>
-  <div ><strong>✅ 今天你掌握了：</strong>① AI能帮什么、不能帮什么 ② 五要素提示词法让AI听懂你 ③ 六步提效法从素材到公文 ④ 豆包+即梦一个人搞定宣传物料 ⑤ 智能体不是遥不可及——任务督办和物料统一马上能用</div>
+  <div><strong>✅ 今天你掌握了：</strong>① AI能帮什么、不能帮什么 ② 五要素提示词法让AI听懂你 ③ 六步提效法从素材到公文 ④ 豆包+即梦一个人搞定宣传物料 ⑤ 智能体不是遥不可及——任务督办和物料统一马上能用</div><div class="page-footer"><span>安康邮政AI培训 · Day1</span><span>69</span></div>
+
       
 </div>
 
-<!-- S69: 课后30天行动卡 -->
 <!-- ====== S69: 课后30天行动卡 ====== -->
-<div class="slide content" data-slide="69" data-title="30天行动卡"
-  
-  <div class="section-tag">行动落地</div>
+<div class="slide content" data-slide="69" data-title="30天行动卡" >
+
+  <div class="left-bar"></div>  <div class="section-tag">行动落地</div>
   <h2>课后30天行动卡</h2>
   <p class="h2-sub">培训不是终点，行动才是——写下你回去要落地的第一个AI场景</p>
-  <div >
-    <h3 >📌 我的第一个AI落地场景</h3>
-    <div >
-      <div ><h4 >🎯 我要用AI做什么？</h4><p >________________________________</p></div>
-      <div ><h4 >📅 什么时候开始？</h4><p >________________________________</p></div>
-      <div ><h4 >📊 怎么衡量效果？</h4><p >________________________________</p></div>
-      <div ><h4 >🆘 遇到困难找谁？</h4><p >________________________________</p></div>
+  <div>
+    <h3>📌 我的第一个AI落地场景</h3>
+    <div>
+      <div><h4 >🎯 我要用AI做什么？</h4><p>________________________________</p></div>
+      <div><h4 >📅 什么时候开始？</h4><p>________________________________</p></div>
+      <div><h4 >📊 怎么衡量效果？</h4><p>________________________________</p></div>
+      <div><h4 >🆘 遇到困难找谁？</h4><p>________________________________</p></div>
     </div>
   </div>
-  <div ><strong>📌 填写后拍照发到课程群，30天后我们一起复盘！</strong></div>
+  <div><strong>📌 填写后拍照发到课程群，30天后我们一起复盘！</strong></div><div class="page-footer"><span>安康邮政AI培训 · Day1</span><span>71</span></div>
+
   
 </div>
 
-<!-- S70: 持续支持 -->
 <!-- ====== S70: 持续支持 ====== -->
-<div class="slide content" data-slide="70" data-title="持续支持" 
-  
+<div class="slide content" data-slide="70" data-title="持续支持"  
+  <div class="slide-bg-overlay" style="background:linear-gradient(180deg,rgba(245,242,237,.75) 0%,rgba(245,242,237,.7) 100%)"></div>style="background-image:url('assets/generated/tea_mountain_bg.png');background-size:cover;background-position:center">
   <h2>持续支持：你不是一个人在战斗</h2>
-  <div >
-    <div ><span class="icon">📱</span><h3>课程微信群</h3><p >课后答疑<br>经验分享<br>素材共享</p></div>
-    <div ><span class="icon">📦</span><h3>电子资料包</h3><p >课件PDF<br>提示词模板卡<br>操作演示录屏</p></div>
-    <div ><span class="icon">🔄</span><h3>30天打卡</h3><p >每周分享一次<br>AI使用心得<br>互相监督进步</p></div>
-    <div ><span class="icon">📞</span><h3>讲师答疑</h3><p >课后两周内<br>群内答疑<br>典型问题集中回复</p></div>
+  <div class="cols-4">
+    <div class="card"><span class="icon">📱</span><h3>课程微信群</h3><p>课后答疑<br>经验分享<br>素材共享</p></div>
+    <div><span class="icon">📦</span><h3>电子资料包</h3><p>课件PDF<br>提示词模板卡<br>操作演示录屏</p></div>
+    <div><span class="icon">🔄</span><h3>30天打卡</h3><p>每周分享一次<br>AI使用心得<br>互相监督进步</p></div>
+    <div><span class="icon">📞</span><h3>讲师答疑</h3><p>课后两周内<br>群内答疑<br>典型问题集中回复</p></div>
   </div>
-  <div ><p >💬 扫码入群 | 群名：安康邮政AI赋能交流群</p></div>
+  <div><p>💬 扫码入群 | 群名：安康邮政AI赋能交流群</p></div><div class="page-footer"><span>安康邮政AI培训 · Day1</span><span>72</span></div>
+
   
 </div>
 
-<!-- S71: 现场答疑 -->
 <!-- ====== S71: 现场答疑 ====== -->
-<div class="slide content" data-slide="71" data-title="现场答疑"
-  
-  <div class="section-tag">Q&A</div>
+<div class="slide content" data-slide="71" data-title="现场答疑" >
+
+  <div class="left-bar"></div>  <div class="section-tag">Q&A</div>
   <h2>现场答疑与交流</h2>
   <p class="h2-sub">任何疑问，欢迎随时提出</p>
-  <div >
-    <div ><span class="icon">💰</span><h3 >AI工具需要付费吗？</h3><p >豆包和即梦的基础功能均免费，足够满足日常使用。</p></div>
-    <div ><span class="icon">✅</span><h3 >AI生成内容可直接用？</h3><p >建议AI生成初稿后人工复核，特别是涉及数据和合规的内容。</p></div>
-    <div ><span class="icon">📖</span><h3 >回去忘了怎么用？</h3><p >电子资料包里有操作指南和提示词模板，群里随时问。</p></div>
+  <div class="cols-4">
+    <div class="card"><span class="icon">💰</span><h3>AI工具需要付费吗？</h3><p>豆包和即梦的基础功能均免费，足够满足日常使用。</p></div>
+    <div><span class="icon">✅</span><h3>AI生成内容可直接用？</h3><p>建议AI生成初稿后人工复核，特别是涉及数据和合规的内容。</p></div>
+    <div><span class="icon">📖</span><h3>回去忘了怎么用？</h3><p>电子资料包里有操作指南和提示词模板，群里随时问。</p></div>
   </div>
-  <div ><strong>🙋 还有问题？请举手或在群里留言！</strong></div>
+  <div><strong>🙋 还有问题？请举手或在群里留言！</strong></div>
   
 </div>
 
-<!-- S72: 结尾 -->
 <!-- ====== S72: 结尾 ====== -->
-<div class="slide cover" data-slide="72" data-title="感谢聆听" 
+<div class="slide cover" data-slide="72" data-title="感谢聆听" style="background-image:url('assets/generated/shaanxi_village.png');background-size:cover;background-position:center">
+  <div class="left-bar"></div>
+  <div class="slide-bg-overlay" style="background:linear-gradient(180deg,rgba(245,242,237,.65) 0%,rgba(245,242,237,.55) 100%)"></div>
   <div class="org-tag">安康邮政 · AI赋能实战培训</div>
   <h1 >感谢<em>聆听</em></h1>
-  <p >让AI成为每一位邮政人的超级助手</p>
-  <div >
+  <p>让AI成为每一位邮政人的超级助手</p>
+  <div>
     <span>交流研讨 · 共同进步</span>
   </div>
-  <div >安康邮政AI赋能实战培训 · Day1</div>
-  <div class="page-num">72</div>
+  <div>安康邮政AI赋能实战培训 · Day1</div>
+  <div <div class="page-footer"><span>安康邮政AI培训 · Day1</span></div>
+  class="page-num">72</div>
 </div>
 
 <!-- ====== END OF SLIDES ====== -->
@@ -1627,6 +1569,7 @@
 </div><!-- /deck-wrap -->
 </div><!-- /stage -->
 
+<div><div>
 <div id="controls">
   <button id="btnPrev" title="←">←</button>
   <span id="pageInfo">1 / 72</span>

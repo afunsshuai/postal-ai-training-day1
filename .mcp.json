@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "codepptx": {
+      "command": "codepptx",
+      "args": [],
+      "type": "stdio"
+    }
+  }
+}
